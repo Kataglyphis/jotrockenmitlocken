@@ -1,0 +1,22 @@
+name: Lint gates
+
+# The hub's lint gates on every push and pull request; web.yml runs them again to gate its deploys.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
+    with:
+      # The same inputs as web.yml's lint job, so both grade the same tree.
+      submodules: 'true'
+      exclude: third_party
+      ratchets: true
