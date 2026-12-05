@@ -20,3 +20,4 @@ jobs:
       submodules: 'true'
       exclude: third_party
       ratchets: true
+      agents-drift: true

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-05 (AGENTS.md held to the family template)
+- `AGENTS.md` § 5 names every workflow and the app; the hub's `agents-drift` gate is on in `web.yml`,
+  `lint-gates.yml` and `scripts/run-lint-gates.sh`, reading the guide list from `quality-report.toml`.
+  `BACKLOG.md` joins the family layout, and the README links it and the changelog.
+
 ### 2026-11-28 (the pin suite runs under Pester 6.2.0)
 - `submodule-pins.yml` passes `pester-version: '6.2.0'`, the hub's `:latest` copy, instead of 3.4.0: the hub's
   `run-pester-suite` runs Pester 5 and later since hub 4b8353a00, and the pin suite asserts with `throw`.

@@ -21,6 +21,7 @@ jobs:
       exclude: third_party
       # The freeze files are committed, so CI grades as much as the dev box does.
       ratchets: true
+      agents-drift: true
 
   build:
     name: 🚀 Deploy website on push
