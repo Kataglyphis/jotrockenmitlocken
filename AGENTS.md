@@ -170,7 +170,7 @@ and its exact Git-mode companion live at `scripts/lib/` per `.antfrastructure-sh
 - **No real content locally:** local runs show the anthology package's bundled sample blog and empty tables until `scripts/sync-webdav-content.sh` populates `assets/` (needs the four WebDAV repository secrets).
 - **SQLite on web:** `bash scripts/setup-sqlite3-wasm.sh` downloads `sqlite3.wasm` into `web/` for web targets; the file is untracked, so run it once before `flutter run -d chrome`. The CI phases that test or build the web app run it themselves. It takes no arguments: the version and its SHA256 come from ANTfrastructure's `linux/scripts/01-core/versions.env` (`SQLITE3_WASM_VERSION`), and the download is verified against it.
 - **Platform directories:** do not touch `ios/`, `macos/`, `android/`, `windows/`, `linux/` unless asked; they hold platform-specific boilerplate.
-- **Android follows OmniAccelerANT's setup:** AGP 9.4.1, Gradle 9.8.1 and AGP's built-in Kotlin (`android.builtInKotlin=true`, no `kotlin-android` plugin; the KGP in `android/settings.gradle.kts` is declared, never applied, to clear Flutter's Kotlin floor). The image's `/opt/android-sdk` is read-only, so `android/build.gradle.kts` pins compileSdk, build-tools and NDK to what it ships, for every plugin too; Flutter's own NDK default is not in it. No CI lane builds the APK: `flutter build apk --release` in the family image is the check (passed 2026-10-13).
+- **Android follows OmniAccelerANT's setup:** AGP 9.4.1, Gradle 9.8.1 and AGP's built-in Kotlin (`android.builtInKotlin=true`, no `kotlin-android` plugin; the KGP in `android/settings.gradle.kts` is declared, never applied, to clear Flutter's Kotlin floor). The image's `/opt/android-sdk` is read-only, so `android/build.gradle.kts` pins compileSdk, build-tools and NDK to what it ships, for every plugin too; Flutter's own NDK default is not in it. No CI lane builds the APK: `flutter build apk --release` in the family image is the check.
 - **Historical Markdown patch notes:** [docs/getting-started.md](docs/getting-started.md#known-issues).
 - **ARM64 browser automation:** Playwright's `playwright install chromium` fails on ARM64; flatpak Chromium works everywhere. The prerequisites and the four failures worth recognising are ANTfrastructure's — § E2E prerequisites below.
 
@@ -232,20 +232,15 @@ dart format --output=none --set-exit-if-changed $(git ls-files '*.dart')   # not
 # CI's first gates on every commit, by reference (the hub's hook, never a copy)
 git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks
 
-# The whole lint gate; which gates and why is the header of
-# third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh. CI's `lint` job
-# (ANTfrastructure's reusable lint lane) runs that same aggregator with the same
-# arguments, not this wrapper, and `build` (the deploy job) will not start until
-# it passes.
+# The lint gates CI's `lint` job runs (the hub's run-lint-gates.sh); the deploy waits for it
 bash scripts/run-lint-gates.sh
 
-# Dependency upgrades, not a gate; Dependabot is off, so this is the only dependency watch.
+# Dependency upgrades, not a gate (Dependabot is off)
 bash scripts/renovate-local.sh                    # report what is behind
 bash scripts/renovate-local.sh --apply --dry-run  # the plan
 bash scripts/renovate-local.sh --apply            # move the gitlinks, edit the manifests
 
-# Pull the private blog content off WebDAV into assets/ (needs the four
-# credentials CI holds as repository secrets), in the family image as CI runs it.
+# Pull the private blog content into assets/ (CI's four WebDAV secrets), in the family image
 WEBDAV_HOSTNAME=... WEBDAV_USERNAME=... WEBDAV_PASSWORD=... WEBDAV_REMOTE_BASE_PATH=... \
   docker run --rm -e WEBDAV_HOSTNAME -e WEBDAV_USERNAME -e WEBDAV_PASSWORD -e WEBDAV_REMOTE_BASE_PATH \
   -v "$PWD:/workspace" -w /workspace ghcr.io/kataglyphis/kataglyphis_beschleuniger:latest \
@@ -269,6 +264,12 @@ flutter gen-l10n
 bash scripts/ci-container-steps.sh dart-doc
 bash third_party/ANTfrastructure/linux/scripts/docs-site.sh stage doc/api
 ```
+
+| Workflow | What it runs |
+| --- | --- |
+| `web.yml` | Dart checks, the `jotrockenmitlocken` web build and deploy, the docs site |
+| `lint-gates.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml` | Hub gates and reports |
+| `security-audit.yml`, `submodule-pins.yml`, `renovate-entrypoint.yml` | Audit, pin suite, Renovate check |
 
 > **MANDATORY for agents:** after any code change, `bash scripts/run-dart-checks.sh` must pass
 > with zero errors; fix and re-run until it does. CI runs the same script with zero tolerance on

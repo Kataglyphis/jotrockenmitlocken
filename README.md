@@ -26,17 +26,9 @@ entry, so new content needs no code. The content is private and fetched from Web
 time; the code is open source, its reusable widgets live in
 [ANThology](https://github.com/Kataglyphis/ANThology). Targets: web, Linux, Windows, Android, iOS.
 
-The shared Flutter artifact gate checks the Android manifest and launcher resources alongside
-the web assets; this repository does not currently build an APK in CI.
-
-Dependency updates: run `bash scripts/renovate-local.sh` to report, `--apply --dry-run` to plan,
-and `--apply` to update. CI checks the wrapper and config; see
-[the shared Renovate guide](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md).
-
 ## Highlights
 
-- **Posts without code:** Markdown files, pages configured in JSON.
-- **Reviews:** books and films, each a post.
+- **Posts without code:** Markdown files, pages configured in JSON; book and film reviews are posts too.
 - **Rendering:** Markdown pages, `.csv` data as tables.
 - **Downloads:** CV, thesis and other files to open or save.
 - **Three languages:** de, en, fr.
@@ -63,6 +55,8 @@ the tests: [docs/getting-started.md](https://github.com/Kataglyphis/jotrockenmit
 | Quality reports, Ruff, ty | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Posts: layout, blog posts, books, locales | [publishing-posts.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/publishing-posts.md) |
 | Rules for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/AGENTS.md) |
+| Known work | [BACKLOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/BACKLOG.md) |
+| Changes | [CHANGELOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
 
