@@ -63,7 +63,8 @@ the tests: [docs/getting-started.md](https://github.com/Kataglyphis/jotrockenmit
 | Quality reports, Ruff, ty | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Posts: layout, blog posts, books, locales | [publishing-posts.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/publishing-posts.md) |
 | Rules for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/AGENTS.md) |
-| Known work; changes | [BACKLOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/BACKLOG.md), [CHANGELOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/CHANGELOG.md) |
+| Known work | [BACKLOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/BACKLOG.md) |
+| Changes | [CHANGELOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
 
