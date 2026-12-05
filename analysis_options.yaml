@@ -2,3 +2,8 @@
 include: third_party/ANTfrastructure/shared/config/analysis_options.yaml
 
 # See https://dart.dev/guides/language/analysis-options
+
+analyzer:
+  exclude:
+    # The submodules lint themselves; their test probes are not this app's code.
+    - "third_party/**"
