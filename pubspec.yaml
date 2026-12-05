@@ -17,6 +17,9 @@ dependencies:
   anthology:
     path: third_party/ANThology
   cupertino_icons: ^2.0.0
+  # Flutter 3.50 deprecates package:flutter/material.dart; ANThology's widgets take material_ui's types.
+  material_ui: ^1.6.0
+  cupertino_ui: ^1.1.2
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2

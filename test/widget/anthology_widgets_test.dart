@@ -1,5 +1,5 @@
 // Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anthology/Pages/ErrorPage/error_page_widget.dart';
 import 'package:anthology/Decoration/component_group_decoration.dart';
