@@ -206,6 +206,8 @@ eyeballing the site by hand; nothing here drives Firefox.
 
 ## 5. Build, run, test
 
+Prefer local runs: [how](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md#run-it-locally-first).
+
 The `flutter` and `dart` commands below need Flutter on PATH. Without it, run a step in the
 family Linux image, as CI does:
 `bash third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh . -- bash scripts/ci-container-steps.sh dart-checks`
