@@ -20,4 +20,5 @@ HUB_LINT_GATES_RELATIVE="linux/scripts/run-lint-gates.sh"
 antfrastructure_exec "${HUB_LINT_GATES_RELATIVE}" \
   "${KATAGLYPHIS_REPO_ROOT}" \
   --exclude third_party \
-  --ratchets
+  --ratchets \
+  --agents-drift
