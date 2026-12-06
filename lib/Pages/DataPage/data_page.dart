@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:anthology/Decoration/row_divider.dart';
 import 'package:anthology/Pages/data_page_entry.dart';
