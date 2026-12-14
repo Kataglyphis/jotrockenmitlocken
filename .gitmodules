@@ -6,3 +6,7 @@
 	path = third_party/ANTfrastructure
 	url = https://github.com/Kataglyphis/ANTfrastructure.git
 	branch = develop
+[submodule "third_party/Kataglyphis"]
+	path = third_party/Kataglyphis
+	url = https://github.com/Kataglyphis/Kataglyphis.git
+	branch = develop

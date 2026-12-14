@@ -71,7 +71,9 @@ flutter:
     - assets/documents/cv/
     - assets/data/
     - assets/settings/
-    - assets/settings/user_settings/
+    # The owner's details, photo and skills: the Kataglyphis repository is their one source.
+    - third_party/Kataglyphis/profile/
+    - third_party/Kataglyphis/profile/skills/
     - assets/licenses/
     # The digit net's int8 weights and test accuracy (scripts/train_digit_model.py).
     - assets/models/

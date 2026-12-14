@@ -23,6 +23,7 @@ import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configuration
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
 import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+import 'package:jotrockenmitlocken/profile.dart';
 import 'package:jotrockenmitlocken/project_license.dart';
 
 /// Everything read off the asset bundle before the first frame: the shared three and the media reviews.
@@ -33,30 +34,26 @@ typedef SettingsLoadResult = (
   List<MyTwoCentsConfig>,
 );
 
-const String userSettingsFilePath =
-    "assets/settings/user_settings/global_user_settings.json";
 const String appSettingsFilePath = "assets/settings/app_settings.json";
 const String blogSettingsFilePath = "assets/settings/blog_settings.json";
 const String twoCentsSettingsFilePath =
     "assets/settings/my_two_cents_settings.json";
 
-/// Loads all four settings files in parallel; a bad or missing file is logged and rethrown.
+/// Loads all four files in parallel; a bad or missing file is logged and rethrown.
+/// The owner's details come from the Kataglyphis repository ([profilePath]), not from this one.
 Future<SettingsLoadResult> loadAppSettings([SettingsLoader? loader]) async {
   final SettingsLoader settings = loader ?? SettingsLoader();
   final List<Object> results = await Future.wait<Object>([
-    settings.loadShared(
-      userSettingsPath: userSettingsFilePath,
-      appSettingsPath: appSettingsFilePath,
-      blogSettingsPath: blogSettingsFilePath,
-    ),
+    settings.load(appSettingsFilePath, parseAppSettings),
+    settings.load(profilePath, parseKataglyphisProfile),
+    settings.load(blogSettingsFilePath, parseBlogPageConfigs),
     settings.load(twoCentsSettingsFilePath, parseMyTwoCentsConfigs),
   ]);
-  final (appSettings, userSettings, blogConfigs) = results[0] as SharedSettings;
   return (
-    appSettings,
-    userSettings,
-    blogConfigs,
-    results[1] as List<MyTwoCentsConfig>,
+    results[0] as AppSettings,
+    results[1] as UserSettings,
+    results[2] as List<BlogPageConfig>,
+    results[3] as List<MyTwoCentsConfig>,
   );
 }
 

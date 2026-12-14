@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-15 (the profile comes from Kataglyphis)
+- The owner's name, email, quotation, photo, links and skills come from the Kataglyphis repository, now a
+  submodule at `third_party/Kataglyphis`; `lib/profile.dart` maps its `profile/profile.json` onto ANThology's
+  user settings. `assets/settings/user_settings/` and its skills files are gone.
+
 ### 2026-12-14 (an ant colony)
 - A new page, `/colony`, linked under the home page's title and in the palette: 600 ants find food by scent alone,
   drawn as trails in the theme's colours. A tap puts down food. Without scent the same colony brings home a
