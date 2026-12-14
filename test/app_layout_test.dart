@@ -13,6 +13,7 @@ void main() {
       '/aboutMe',
       '/data',
       '/documents',
+      '/underTheHood',
       '/privacyPolicy',
       '/openSourceLicenses',
       '/aiBlog',

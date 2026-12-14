@@ -50,6 +50,12 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
         labelBuilder: (context) => AppLocalizations.of(context)!.documents,
         routingName: '/documents',
       ),
+      GenericNavBarPageConfig(
+        icon: Icons.engineering_outlined,
+        selectedIcon: Icons.engineering,
+        labelBuilder: (context) => AppLocalizations.of(context)!.underTheHood,
+        routingName: '/underTheHood',
+      ),
     ];
   }
 

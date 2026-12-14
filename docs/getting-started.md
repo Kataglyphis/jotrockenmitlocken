@@ -54,6 +54,11 @@ place is a guess from the time zone. The page asks for no location. A slider run
 Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
 the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`.
 
+The page "Under the hood" (`/underTheHood`) shows real numbers about the work. On every deploy,
+`web.yml` runs `scripts/collect_engineering_stats.py`. It reads the public repositories from GitHub
+and counts the hub's mutations and test suites. The result is `assets/settings/engineering_stats.json`.
+A failed fetch keeps the committed file. Run the script by hand to refresh it locally.
+
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use
 ANThology's browser actions or native open/save dialogs and show feedback if an action fails.
