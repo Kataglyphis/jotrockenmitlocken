@@ -48,5 +48,14 @@
   "neuronsSees": "Was das Netz sieht",
   "neuronsHidden": "{count} versteckte Neuronen",
   "neuronsGuess": "Es liest",
-  "neuronsLoadError": "Das Netz ließ sich nicht laden: {error}"
+  "neuronsLoadError": "Das Netz ließ sich nicht laden: {error}",
+  "colonyTitle": "Eine Ameisenkolonie",
+  "colonyTry": "Einer Kolonie beim Suchen zusehen",
+  "colonyIntro": "{count} Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen.",
+  "colonyFieldLabel": "Das Ameisenfeld. Tippen legt Futter ab.",
+  "colonyRun": "Starten",
+  "colonyPause": "Anhalten",
+  "colonyReset": "Neu beginnen",
+  "colonyDelivered": "{count, plural, =0{Noch kein Futter im Nest} =1{1 Stück Futter im Nest} other{{count} Stück Futter im Nest}}",
+  "colonyCataglyphis": "Cataglyphis, die Wüstenameise, nach der diese Seite heißt, macht das nicht. Auf heißem Sand verfliegt Duft in Sekunden. Sie zählt stattdessen ihre Schritte, liest Sonne und polarisierten Himmel und läuft geradewegs heim. Die Startseite zeichnet diese Spur."
 }

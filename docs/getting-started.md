@@ -65,6 +65,11 @@ inputs, 64 hidden neurons and 10 outputs. `lib/Pages/DigitPage/digit_net.dart` r
 `assets/models/`. It also writes `test/fixtures/digit_samples.json`. A test checks the Dart port
 against it. Retrain only to change the net. The MNIST licence (CC BY-SA 3.0) covers the weights.
 
+The page "An ant colony" (`/colony`) runs 600 ants in plain Dart. The model is in
+`lib/Pages/ColonyPage/colony_sim.dart`. Each ant smells three spots ahead and lays scent. It walks
+straight to what it sees close by. Scent fades and blurs, so only busy trails last. The page starts
+paused when the system asks for less motion. A tap puts down food.
+
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use
 ANThology's browser actions or native open/save dialogs and show feedback if an action fails.

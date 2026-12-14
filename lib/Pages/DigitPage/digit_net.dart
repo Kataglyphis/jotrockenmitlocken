@@ -165,8 +165,9 @@ Float32List? strokesToMnist(List<List<Offset>> strokes) {
         for (int sx = 0; sx < ss; sx++) {
           final int cx = ((x + (sx + 0.5) / ss - ox) / f).floor();
           final int cy = ((y + (sy + 0.5) / ss - oy) / f).floor();
-          if (cx >= 0 && cx < n && cy >= 0 && cy < n)
+          if (cx >= 0 && cx < n && cy >= 0 && cy < n) {
             sum += canvas[cy * n + cx];
+          }
         }
       }
       small[y * 28 + x] = sum / (ss * ss);

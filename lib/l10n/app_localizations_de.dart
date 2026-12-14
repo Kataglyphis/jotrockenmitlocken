@@ -185,4 +185,43 @@ class AppLocalizationsDe extends AppLocalizations {
   String neuronsLoadError(String error) {
     return 'Das Netz ließ sich nicht laden: $error';
   }
+
+  @override
+  String get colonyTitle => 'Eine Ameisenkolonie';
+
+  @override
+  String get colonyTry => 'Einer Kolonie beim Suchen zusehen';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen.';
+  }
+
+  @override
+  String get colonyFieldLabel => 'Das Ameisenfeld. Tippen legt Futter ab.';
+
+  @override
+  String get colonyRun => 'Starten';
+
+  @override
+  String get colonyPause => 'Anhalten';
+
+  @override
+  String get colonyReset => 'Neu beginnen';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stück Futter im Nest',
+      one: '1 Stück Futter im Nest',
+      zero: 'Noch kein Futter im Nest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, die Wüstenameise, nach der diese Seite heißt, macht das nicht. Auf heißem Sand verfliegt Duft in Sekunden. Sie zählt stattdessen ihre Schritte, liest Sonne und polarisierten Himmel und läuft geradewegs heim. Die Startseite zeichnet diese Spur.';
 }
