@@ -13,5 +13,11 @@
   "quotationsDescription": "Collection de diverses citations qui m'inspirent ou qui me font simplement rire",
   "aiPlayground": "Terrain de jeu IA",
   "renderingPlayground": "Terrain de jeu de rendu",
-  "follow": "Voir la page"
+  "follow": "Voir la page",
+  "homeIntro": "J'écris sur le rendu et l'apprentissage automatique, et je garde ici ce qui en sort.",
+  "homeReadBlog": "Lire le blog",
+  "homeDocuments": "CV et documents",
+  "homeEntriesHeading": "Extraits du blog",
+  "homeSourceCode": "Code source",
+  "homeSkyCaption": "Le ciel tel que le lit une fourmi du désert Cataglyphis : les traits montrent la polarisation de sa lumière, et c'est ainsi que la fourmi retrouve son nid. Pointez ou touchez le ciel pour déplacer le soleil."
 }

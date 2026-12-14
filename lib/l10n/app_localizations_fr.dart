@@ -55,4 +55,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get follow => 'Voir la page';
+
+  @override
+  String get homeIntro =>
+      'J\'écris sur le rendu et l\'apprentissage automatique, et je garde ici ce qui en sort.';
+
+  @override
+  String get homeReadBlog => 'Lire le blog';
+
+  @override
+  String get homeDocuments => 'CV et documents';
+
+  @override
+  String get homeEntriesHeading => 'Extraits du blog';
+
+  @override
+  String get homeSourceCode => 'Code source';
+
+  @override
+  String get homeSkyCaption =>
+      'Le ciel tel que le lit une fourmi du désert Cataglyphis : les traits montrent la polarisation de sa lumière, et c\'est ainsi que la fourmi retrouve son nid. Pointez ou touchez le ciel pour déplacer le soleil.';
 }

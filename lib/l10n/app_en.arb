@@ -13,5 +13,11 @@
   "quotationsDescription": "Collection of various quotations I am inspired by or just can laugh about",
   "aiPlayground": "AI Playground",
   "renderingPlayground": "Rendering Playground",
-  "follow": "Visit page"
+  "follow": "Visit page",
+  "homeIntro": "I write about rendering and machine learning, and keep what comes out of it here.",
+  "homeReadBlog": "Read the blog",
+  "homeDocuments": "CV and documents",
+  "homeEntriesHeading": "From the blog",
+  "homeSourceCode": "Source code",
+  "homeSkyCaption": "The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun."
 }

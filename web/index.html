@@ -22,7 +22,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta content="IE=Edge" http-equiv="X-UA-Compatible">
     <meta name="description" content="Personal blog of Jonas Heinle — programming, books, films, and more.">
-    <meta name="theme-color" content="#0175C2">
+    <meta name="theme-color" content="#0F2A4A">
     <meta name="color-scheme" content="light dark">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:">
@@ -52,7 +52,36 @@
     <link rel="stylesheet" type="text/css" href="css/loading_animation.css">
     <style>
         :root {
-            --kPrimaryColor: rgb(105, 240, 174);
+            --kPrimaryColor: rgb(240, 180, 60);
+        }
+
+        /* The home page's sky: zenith blue under the loader and the notice, gold for the action. */
+        #background-animation {
+            background: linear-gradient(160deg, #0f2a4a, #16365e 55%, #2c5d8f);
+        }
+
+        #loading-message {
+            color: #fff7e0;
+        }
+
+        .loader {
+            border-color: #16365e;
+            border-top-color: var(--kPrimaryColor);
+            border-bottom-color: var(--kPrimaryColor);
+        }
+
+        #cookie-notice {
+            background-color: #16365e;
+            color: #fff7e0;
+        }
+
+        #message {
+            color: #fff7e0;
+        }
+
+        #cookie-consent {
+            color: #0f2a4a;
+            border-radius: 4px;
         }
     </style>
 

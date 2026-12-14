@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-12-14 (the sky-compass home page)
+- A new home page replaces ANThology's landing page: the name in Bricolage Grotesque, a fisheye of the
+  sky's polarization pattern as a fragment shader whose sun follows the pointer, and the path an ant
+  integrates home drawn once on load (skipped under reduced motion). The blog's entries follow as rows.
+- Its own light and dark theme through ANThology's new `themeBuilder`: zenith blue, sun white, trail gold;
+  the loading screen and the cookie notice take the same colours.
+- `go_router` moves from the dev to the runtime dependencies; the home page navigates with it.
+
 ### 2026-12-05 (AGENTS.md held to the family template)
 - `AGENTS.md` § 5 names every workflow and the app; the hub's `agents-drift` gate is on in `web.yml`,
   `lint-gates.yml` and `scripts/run-lint-gates.sh`, reading the guide list from `quality-report.toml`.

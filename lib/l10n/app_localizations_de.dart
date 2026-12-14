@@ -56,4 +56,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get follow => 'Hier geht\'s weiter';
+
+  @override
+  String get homeIntro =>
+      'Ich schreibe über Rendering und maschinelles Lernen und lege hier ab, was dabei entsteht.';
+
+  @override
+  String get homeReadBlog => 'Blog lesen';
+
+  @override
+  String get homeDocuments => 'Lebenslauf und Dokumente';
+
+  @override
+  String get homeEntriesHeading => 'Aus dem Blog';
+
+  @override
+  String get homeSourceCode => 'Quellcode';
+
+  @override
+  String get homeSkyCaption =>
+      'Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben.';
 }
