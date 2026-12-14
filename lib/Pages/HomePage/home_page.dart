@@ -149,7 +149,13 @@ class _HeroText extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(title, style: text.headlineSmall?.copyWith(color: scheme.primary)),
-        const SizedBox(height: 16),
+        TextButton.icon(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
+          onPressed: () => context.go('/neurons'),
+          icon: const Icon(Icons.draw_outlined),
+          label: Text(l10n.neuronsTry),
+        ),
+        const SizedBox(height: 8),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Text(

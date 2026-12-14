@@ -59,6 +59,12 @@ The page "Under the hood" (`/underTheHood`) shows real numbers about the work. O
 and counts the hub's mutations and test suites. The result is `assets/settings/engineering_stats.json`.
 A failed fetch keeps the committed file. Run the script by hand to refresh it locally.
 
+The page "Neurons you can touch" (`/neurons`) reads a drawn digit in the browser. The net has 784
+inputs, 64 hidden neurons and 10 outputs. `lib/Pages/DigitPage/digit_net.dart` runs it in Dart.
+`scripts/train_digit_model.py` trains it on MNIST in the CI image. It writes int8 weights to
+`assets/models/`. It also writes `test/fixtures/digit_samples.json`. A test checks the Dart port
+against it. Retrain only to change the net. The MNIST licence (CC BY-SA 3.0) covers the weights.
+
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use
 ANThology's browser actions or native open/save dialogs and show feedback if an action fails.

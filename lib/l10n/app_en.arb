@@ -77,5 +77,35 @@
         "type": "String"
       }
     }
+  },
+  "neuronsTitle": "Neurons you can touch",
+  "neuronsTry": "Try them yourself",
+  "neuronsIntro": "Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads {accuracy} of the test digits correctly.",
+  "@neuronsIntro": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "neuronsDrawHere": "Draw a digit here",
+  "neuronsClear": "Clear",
+  "neuronsSees": "What the net sees",
+  "neuronsHidden": "{count} hidden neurons",
+  "@neuronsHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "neuronsGuess": "It reads",
+  "neuronsLoadError": "The net could not be loaded: {error}",
+  "@neuronsLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

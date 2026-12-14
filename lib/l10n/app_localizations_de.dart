@@ -152,4 +152,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String hoodLoadError(String error) {
     return 'Die Zahlen ließen sich nicht laden: $error';
   }
+
+  @override
+  String get neuronsTitle => 'Neuronen zum Anfassen';
+
+  @override
+  String get neuronsTry => 'Selbst ausprobieren';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Zeichne eine Ziffer. Ein Netz mit 64 versteckten Neuronen liest sie, direkt in deinem Browser, ohne Server. Trainiert wurde es mit scripts/train_digit_model.py auf MNIST; es liest $accuracy der Testziffern richtig.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Hier eine Ziffer zeichnen';
+
+  @override
+  String get neuronsClear => 'Löschen';
+
+  @override
+  String get neuronsSees => 'Was das Netz sieht';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count versteckte Neuronen';
+  }
+
+  @override
+  String get neuronsGuess => 'Es liest';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'Das Netz ließ sich nicht laden: $error';
+  }
 }

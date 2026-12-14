@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-14 (neurons you can touch)
+- A new page, `/neurons`, linked under the home page's title and in the palette: draw a digit and a 784-64-10 net
+  reads it in plain Dart, showing what it sees, its 64 hidden activations and every digit's probability.
+- `scripts/train_digit_model.py` trains it on MNIST with numpy (97.2 % of the test digits, int8 weights of 51 KB) and
+  writes a fixture the Dart test compares against. The MNIST notice is on the licences page.
+
 ### 2026-12-14 (under the hood)
 - A new page, "Under the hood", in the navigation and the palette: the public repositories, the hub's mutations
   and test suites, the CI checks green on each default branch, and the languages as ranked bars. The numbers come

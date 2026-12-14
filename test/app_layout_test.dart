@@ -14,6 +14,7 @@ void main() {
       '/data',
       '/documents',
       '/underTheHood',
+      '/neurons',
       '/privacyPolicy',
       '/openSourceLicenses',
       '/aiBlog',
