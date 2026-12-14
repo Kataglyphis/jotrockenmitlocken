@@ -8,13 +8,11 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
-import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
-import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
@@ -37,15 +35,7 @@ class HomePage extends StatelessWidget {
         .getBlogPagesConfig();
     return ListView(
       children: <Widget>[
-        // The hero keeps the night sky in both themes, so its controls take the dark scheme.
-        Theme(
-          data: skyCompassTheme(
-            Brightness.dark,
-            SkyCompassColors.zenith,
-            kAppShellFontFamily,
-          ),
-          child: _Hero(appAttributes: appAttributes),
-        ),
+        _Hero(appAttributes: appAttributes),
         _Entries(entries: entries, appAttributes: appAttributes),
         // A medium or large layout shows the footer beside the page, as ANThology's pages do.
         if (!appAttributes.appSettings.disableFooter &&
@@ -66,7 +56,7 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     return ColoredBox(
-      color: SkyCompassColors.zenith,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           final bool wide = constraints.maxWidth >= 840;
@@ -84,7 +74,7 @@ class _Hero extends StatelessWidget {
                 child: Text(
                   l10n.homeSkyCaption,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: SkyCompassColors.horizon,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     height: 1.5,
                   ),
                 ),
@@ -138,6 +128,7 @@ class _HeroText extends StatelessWidget {
     final double width = MediaQuery.sizeOf(context).width;
     final double nameSize = (width / 7).clamp(52, 120);
     final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
     final String name =
         '${appAttributes.userSettings.firstName}\n${appAttributes.userSettings.lastName}';
     return Column(
@@ -147,30 +138,23 @@ class _HeroText extends StatelessWidget {
           header: true,
           child: Text(
             name,
-            style: skyCompassDisplay(
-              size: nameSize,
-              weight: 800,
-              width: 75,
-              color: SkyCompassColors.sunWhite,
-            ).copyWith(height: 0.92, letterSpacing: -nameSize * 0.02),
+            style: text.displayLarge?.copyWith(
+              fontSize: nameSize,
+              fontWeight: FontWeight.w800,
+              color: scheme.onSurface,
+              height: 0.95,
+            ),
           ),
         ),
         const SizedBox(height: 24),
-        Text(
-          title,
-          style: skyCompassDisplay(
-            size: 24,
-            weight: 450,
-            color: SkyCompassColors.trailGold,
-          ),
-        ),
+        Text(title, style: text.headlineSmall?.copyWith(color: scheme.primary)),
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Text(
             l10n.homeIntro,
             style: text.bodyLarge?.copyWith(
-              color: SkyCompassColors.sunWhite,
+              color: scheme.onSurface,
               height: 1.55,
             ),
           ),

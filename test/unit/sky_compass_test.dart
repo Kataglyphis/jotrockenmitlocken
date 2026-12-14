@@ -1,7 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/polarization.dart';
-import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
+import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Contrast ratio after WCAG 2.x, for the theme's text-on-surface pairs.
@@ -9,16 +8,6 @@ double _contrast(Color a, Color b) {
   final double la = a.computeLuminance(), lb = b.computeLuminance();
   final double hi = la > lb ? la : lb, lo = la > lb ? lb : la;
   return (hi + 0.05) / (lo + 0.05);
-}
-
-class _TextBundle extends CachingAssetBundle {
-  _TextBundle(this.text);
-
-  final String text;
-
-  @override
-  Future<ByteData> load(String key) async =>
-      ByteData.sublistView(Uint8List.fromList(text.codeUnits));
 }
 
 void main() {
@@ -82,61 +71,23 @@ void main() {
     });
   });
 
-  group('theme', () {
+  group('colours', () {
     for (final Brightness brightness in Brightness.values) {
-      test('$brightness text meets 4.5:1 on its surfaces', () {
-        final ColorScheme s = skyCompassTheme(
-          brightness,
-          Colors.blue,
-          'Roboto',
-        ).colorScheme;
-        expect(s.brightness, brightness);
-        for (final Color surface in <Color>[
-          s.surface,
-          s.surfaceContainerLow,
-          s.surfaceContainer,
-          s.surfaceContainerHigh,
-        ]) {
-          expect(_contrast(s.onSurface, surface), greaterThan(4.5));
-          expect(_contrast(s.onSurfaceVariant, surface), greaterThan(4.5));
-          expect(_contrast(s.primary, surface), greaterThan(4.5));
-        }
-        expect(_contrast(s.onPrimary, s.primary), greaterThan(4.5));
-      });
+      test(
+        '$brightness: the disc takes the Kataglyphis theme and its bars stand out',
+        () {
+          final ColorScheme s = ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: brightness,
+          );
+          final SkyColors c = SkyColors.of(s);
+          expect(c.zenith, s.primaryContainer);
+          expect(c.horizon, s.secondaryContainer);
+          expect(c.sun, s.primary);
+          expect(_contrast(c.stroke, c.zenith), greaterThan(4.5));
+          expect(_contrast(c.stroke, c.horizon), greaterThan(3));
+        },
+      );
     }
-
-    test('headlines use the display face, body text the shell font', () {
-      final TextTheme t = skyCompassTheme(
-        Brightness.dark,
-        Colors.blue,
-        'Roboto',
-      ).textTheme;
-      expect(t.displayLarge?.fontFamily, skyCompassDisplayFamily);
-      expect(t.headlineMedium?.fontFamily, skyCompassDisplayFamily);
-      expect(t.bodyLarge?.fontFamily, 'Roboto');
-    });
-
-    test('skyCompassDisplay maps the variable weight to the nearest step', () {
-      final TextStyle s = skyCompassDisplay(size: 40, weight: 800, width: 75);
-      expect(s.fontWeight, FontWeight.w800);
-      expect(s.fontVariations, contains(const FontVariation('wdth', 75)));
-    });
   });
-
-  test('the display font licence entry names the family', () async {
-    final entries = await displayFontLicenses(_TextBundle('OFL')).toList();
-    expect(entries.single.packages, <String>[skyCompassDisplayFamily]);
-    expect(entries.single.paragraphs.single.text, 'OFL');
-  });
-
-  test(
-    'the bundled notice is the OFL of Bricolage Grotesque',
-    () async {
-      final String text = await rootBundle.loadString(displayFontLicensePath);
-      expect(text, contains('Bricolage Grotesque Project Authors'));
-      expect(text, contains('SIL OPEN FONT LICENSE Version 1.1'));
-    },
-    // Chrome's asset server is not what this pins.
-    testOn: 'vm',
-  );
 }

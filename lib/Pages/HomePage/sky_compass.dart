@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart' show PointerHoverEvent;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jotrockenmitlocken/Pages/HomePage/polarization.dart';
-import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
 
 const String _shaderAsset = 'shaders/sky_compass.frag';
 
@@ -63,7 +62,11 @@ class _SkyCompassState extends State<SkyCompass> {
               child: RepaintBoundary(
                 child: CustomPaint(
                   size: size,
-                  painter: _SkyPainter(sun: _sun, program: _shader),
+                  painter: _SkyPainter(
+                    sun: _sun,
+                    program: _shader,
+                    colors: SkyColors.of(Theme.of(context).colorScheme),
+                  ),
                 ),
               ),
             ),
@@ -74,11 +77,45 @@ class _SkyCompassState extends State<SkyCompass> {
   }
 }
 
+/// The disc's colours, all from the Kataglyphis theme: the sky in the primary container, the bars and sun on it.
+class SkyColors {
+  const SkyColors({
+    required this.zenith,
+    required this.horizon,
+    required this.sun,
+    required this.stroke,
+  });
+
+  factory SkyColors.of(ColorScheme s) => SkyColors(
+    zenith: s.primaryContainer,
+    horizon: s.secondaryContainer,
+    sun: s.primary,
+    stroke: s.onPrimaryContainer,
+  );
+
+  final Color zenith;
+  final Color horizon;
+  final Color sun;
+  final Color stroke;
+
+  @override
+  bool operator ==(Object other) =>
+      other is SkyColors &&
+      other.zenith == zenith &&
+      other.horizon == horizon &&
+      other.sun == sun &&
+      other.stroke == stroke;
+
+  @override
+  int get hashCode => Object.hash(zenith, horizon, sun, stroke);
+}
+
 class _SkyPainter extends CustomPainter {
-  _SkyPainter({required this.sun, required this.program});
+  _SkyPainter({required this.sun, required this.program, required this.colors});
 
   final Offset sun;
   final ui.FragmentProgram? program;
+  final SkyColors colors;
 
   static const double _cell = 0.17;
 
@@ -107,10 +144,10 @@ class _SkyPainter extends CustomPainter {
       ..setFloat(i++, size.height)
       ..setFloat(i++, sun.dx)
       ..setFloat(i++, sun.dy);
-    color(SkyCompassColors.zenith);
-    color(SkyCompassColors.horizon);
-    color(SkyCompassColors.sunWhite);
-    color(SkyCompassColors.sunWhite);
+    color(colors.zenith);
+    color(colors.horizon);
+    color(colors.sun);
+    color(colors.stroke);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
@@ -126,15 +163,15 @@ class _SkyPainter extends CustomPainter {
           c + sun * radius,
           radius * 1.6,
           <Color>[
-            SkyCompassColors.sunWhite.withValues(alpha: 0.9),
-            SkyCompassColors.horizon,
-            SkyCompassColors.zenith,
+            colors.sun.withValues(alpha: 0.9),
+            colors.horizon,
+            colors.zenith,
           ],
           <double>[0, 0.12, 0.9],
         ),
     );
     final Paint bar = Paint()
-      ..color = SkyCompassColors.sunWhite
+      ..color = colors.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = radius * _cell * 0.12;
     for (double y = -1 + _cell / 2; y < 1; y += _cell) {
@@ -144,20 +181,18 @@ class _SkyPainter extends CustomPainter {
         final double dop = degreeOfPolarization(g, sun);
         final Offset t = eVectorInDisc(g, sun) * (_cell * 0.42 * dop * radius);
         final Offset at = c + g * radius;
-        bar.color = SkyCompassColors.sunWhite.withValues(
-          alpha: 0.25 + 0.6 * dop,
-        );
+        bar.color = colors.stroke.withValues(alpha: 0.25 + 0.6 * dop);
         canvas.drawLine(at - t, at + t, bar);
       }
     }
     canvas.drawCircle(
       c + sun * radius,
       radius * 0.045,
-      Paint()..color = SkyCompassColors.sunWhite,
+      Paint()..color = colors.sun,
     );
   }
 
   @override
   bool shouldRepaint(_SkyPainter old) =>
-      old.sun != sun || old.program != program;
+      old.sun != sun || old.program != program || old.colors != colors;
 }
