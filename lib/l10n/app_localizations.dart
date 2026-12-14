@@ -190,6 +190,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit page'**
   String get follow;
+
+  /// No description provided for @homeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I write about rendering and machine learning, and keep what comes out of it here.'**
+  String get homeIntro;
+
+  /// No description provided for @homeReadBlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the blog'**
+  String get homeReadBlog;
+
+  /// No description provided for @homeDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'CV and documents'**
+  String get homeDocuments;
+
+  /// No description provided for @homeEntriesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'From the blog'**
+  String get homeEntriesHeading;
+
+  /// No description provided for @homeSourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get homeSourceCode;
+
+  /// No description provided for @homeSkyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.'**
+  String get homeSkyCaption;
 }
 
 class _AppLocalizationsDelegate

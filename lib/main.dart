@@ -13,6 +13,7 @@ import 'package:anthology/user_settings.dart';
 
 import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configurations.dart';
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
+import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
 import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:jotrockenmitlocken/project_license.dart';
@@ -56,6 +57,7 @@ void main() {
   dismissBootOverlay();
   registerFallbackFontLicenses();
   registerProjectLicense();
+  registerDisplayFontLicense();
   runApp(const App());
 }
 
@@ -67,6 +69,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
+      themeBuilder: skyCompassTheme,
       appLocalizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
       ],

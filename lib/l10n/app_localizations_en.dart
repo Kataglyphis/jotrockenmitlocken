@@ -55,4 +55,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get follow => 'Visit page';
+
+  @override
+  String get homeIntro =>
+      'I write about rendering and machine learning, and keep what comes out of it here.';
+
+  @override
+  String get homeReadBlog => 'Read the blog';
+
+  @override
+  String get homeDocuments => 'CV and documents';
+
+  @override
+  String get homeEntriesHeading => 'From the blog';
+
+  @override
+  String get homeSourceCode => 'Source code';
+
+  @override
+  String get homeSkyCaption =>
+      'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.';
 }

@@ -6,9 +6,9 @@ import 'package:jotrockenmitlocken/Pages/DataPage/FilmsPage/films_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/GamesPage/games_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/data_page.dart';
 import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
+import 'package:jotrockenmitlocken/Pages/HomePage/home_page.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 
-import 'package:anthology/Pages/LandingPage/landing_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/QuotesPage/quotes_page.dart';
 import 'package:anthology/Pages/Sqlite/sqlite_test_page.dart';
 import 'package:anthology/Routing/router_creater.dart';
@@ -84,7 +84,7 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
     AppAttributes appAttributes,
   ) {
     return pairPagesWithConfigs([
-      LandingPage(
+      HomePage(
         footer: getFooter(appAttributes),
         appAttributes: appAttributes,
         blogDependentAppAttributes: blogDependentAppAttributes,

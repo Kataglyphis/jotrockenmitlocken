@@ -13,5 +13,11 @@
   "quotationsDescription": "Sammlung verschiedener Zitate, die mich inspirieren oder über die ich einfach lachen kann",
   "aiPlayground": "KI Spielwiese",
   "renderingPlayground": "Rendering Spielwiese",
-  "follow": "Hier geht's weiter"
+  "follow": "Hier geht's weiter",
+  "homeIntro": "Ich schreibe über Rendering und maschinelles Lernen und lege hier ab, was dabei entsteht.",
+  "homeReadBlog": "Blog lesen",
+  "homeDocuments": "Lebenslauf und Dokumente",
+  "homeEntriesHeading": "Aus dem Blog",
+  "homeSourceCode": "Quellcode",
+  "homeSkyCaption": "Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben."
 }
