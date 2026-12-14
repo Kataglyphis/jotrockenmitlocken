@@ -19,5 +19,11 @@
   "homeDocuments": "Lebenslauf und Dokumente",
   "homeEntriesHeading": "Aus dem Blog",
   "homeSourceCode": "Quellcode",
-  "homeSkyCaption": "Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben."
+  "homeSkyCaption": "Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben.",
+  "homeSunNote": "Die Sonne steht, wo sie jetzt steht; den Ort schätzt die Seite grob aus deiner Zeitzone.",
+  "homeSunSlider": "Uhrzeit für den Sonnenstand",
+  "homePalette": "Seite durchsuchen",
+  "paletteHint": "Zu einer Seite springen oder ein Profil öffnen",
+  "paletteNoMatch": "Nichts passt zu „{query}“.",
+  "paletteOpenProfile": "{name} öffnen"
 }

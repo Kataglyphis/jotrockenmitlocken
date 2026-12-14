@@ -19,5 +19,25 @@
   "homeDocuments": "CV and documents",
   "homeEntriesHeading": "From the blog",
   "homeSourceCode": "Source code",
-  "homeSkyCaption": "The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun."
+  "homeSkyCaption": "The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.",
+  "homeSunNote": "The sun stands where it stands now; the place is a rough guess from your time zone.",
+  "homeSunSlider": "Time of day for the sun",
+  "homePalette": "Search the site",
+  "paletteHint": "Go to a page or open a profile",
+  "paletteNoMatch": "Nothing matches “{query}”.",
+  "@paletteNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "paletteOpenProfile": "Open {name}",
+  "@paletteOpenProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

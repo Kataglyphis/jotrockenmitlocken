@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Boot/boot_overlay.dart';
+import 'package:go_router/go_router.dart';
+
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
 import 'package:anthology/Pages/Home/default_home_config.dart';
+import 'package:anthology/Pages/blog_dependent_screen_configurations.dart';
+import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_settings.dart';
+import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
@@ -11,6 +16,8 @@ import 'package:anthology/my_two_cents_config.dart';
 import 'package:anthology/settings_loader.dart';
 import 'package:anthology/user_settings.dart';
 
+import 'package:jotrockenmitlocken/CommandPalette/command_palette.dart';
+import 'package:jotrockenmitlocken/CommandPalette/site_commands.dart';
 import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configurations.dart';
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
 import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
@@ -67,6 +74,31 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
+      overlayBuilder: (BuildContext context, Widget child, GoRouter router) =>
+          CommandPalette(
+            commands: (BuildContext context) {
+              final attributes = AppAttributesScope.maybeOf(context);
+              final screens = attributes?.screenConfigurations;
+              return siteCommands(
+                context,
+                router: router,
+                blogEntries: screens is BlogDependentScreenConfigurations
+                    ? screens.getBlogPagesConfig()
+                    : const <BlogPageConfig>[],
+                socialLinks:
+                    attributes?.userSettings.socialMediaLinksConfig ??
+                    const <String, ExternalLinkConfig>{},
+              );
+            },
+            texts: (BuildContext context) {
+              final AppLocalizations l10n = AppLocalizations.of(context)!;
+              return PaletteTexts(
+                hint: l10n.paletteHint,
+                noMatch: l10n.paletteNoMatch,
+              );
+            },
+            child: child,
+          ),
       appLocalizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
       ],

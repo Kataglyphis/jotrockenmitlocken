@@ -75,4 +75,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeSkyCaption =>
       'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.';
+
+  @override
+  String get homeSunNote =>
+      'The sun stands where it stands now; the place is a rough guess from your time zone.';
+
+  @override
+  String get homeSunSlider => 'Time of day for the sun';
+
+  @override
+  String get homePalette => 'Search the site';
+
+  @override
+  String get paletteHint => 'Go to a page or open a profile';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Nothing matches “$query”.';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return 'Open $name';
+  }
 }

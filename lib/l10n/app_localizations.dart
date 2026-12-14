@@ -226,6 +226,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.'**
   String get homeSkyCaption;
+
+  /// No description provided for @homeSunNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The sun stands where it stands now; the place is a rough guess from your time zone.'**
+  String get homeSunNote;
+
+  /// No description provided for @homeSunSlider.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day for the sun'**
+  String get homeSunSlider;
+
+  /// No description provided for @homePalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the site'**
+  String get homePalette;
+
+  /// No description provided for @paletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a page or open a profile'**
+  String get paletteHint;
+
+  /// No description provided for @paletteNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”.'**
+  String paletteNoMatch(String query);
+
+  /// No description provided for @paletteOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String paletteOpenProfile(String name);
 }
 
 class _AppLocalizationsDelegate
