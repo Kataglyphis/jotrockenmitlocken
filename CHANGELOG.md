@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 2026-12-14 (the real sun and a command palette)
+- The sky compass starts with the sun where it stands now (NOAA's solar position, the place guessed from the
+  time zone, no location asked for); a slider runs the day, and below the horizon the sky turns to night.
+- Ctrl+K or Cmd+K opens a command palette over every page: the pages, the blog entries and the profiles,
+  searchable in the current language. The hero offers it as a button. It comes in through ANThology's new
+  `overlayBuilder` (Kataglyphis/ANThology#20).
+
 ### 2026-12-14 (the sky-compass home page)
 - A new home page replaces ANThology's landing page: the name in Bricolage Grotesque, a fisheye of the
   sky's polarization pattern as a fragment shader whose sun follows the pointer, and the path an ant

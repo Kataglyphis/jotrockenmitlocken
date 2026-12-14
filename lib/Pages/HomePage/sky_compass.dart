@@ -4,7 +4,9 @@ import 'package:flutter/gestures.dart' show PointerHoverEvent;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jotrockenmitlocken/Pages/HomePage/polarization.dart';
+import 'package:jotrockenmitlocken/Pages/HomePage/solar_position.dart';
 import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 const String _shaderAsset = 'shaders/sky_compass.frag';
 
@@ -17,19 +19,21 @@ Future<ui.FragmentProgram?> _loadProgram() {
   ).then<ui.FragmentProgram?>((p) => p, onError: (Object _) => null);
 }
 
-/// The sky above a desert ant as a fisheye disc; the pointer moves the sun and the polarization pattern follows it.
+/// The sky above a desert ant as a fisheye disc, with the sun where it stands now; a slider runs the day.
 class SkyCompass extends StatefulWidget {
-  const SkyCompass({super.key, this.initialSun = const Offset(0.42, -0.38)});
+  const SkyCompass({super.key, this.now = DateTime.now});
 
-  /// The sun's start, in disc coordinates: the centre is the zenith, radius 1 the horizon.
-  final Offset initialSun;
+  /// The clock the sky starts from; tests pass a fixed one.
+  final DateTime Function() now;
 
   @override
   State<SkyCompass> createState() => _SkyCompassState();
 }
 
 class _SkyCompassState extends State<SkyCompass> {
-  late Offset _sun = clampSunToDisc(widget.initialSun);
+  late final DateTime _start = widget.now();
+  late int _minuteOfDay = _start.hour * 60 + _start.minute;
+  Offset? _pointerSun;
   ui.FragmentProgram? _shader;
 
   @override
@@ -40,44 +44,120 @@ class _SkyCompassState extends State<SkyCompass> {
     });
   }
 
+  DateTime get _moment => DateTime(
+    _start.year,
+    _start.month,
+    _start.day,
+  ).add(Duration(minutes: _minuteOfDay));
+
+  SunAngles get _sunAngles {
+    final DateTime local = _moment;
+    final place = placeFromTimeZone(local.timeZoneOffset);
+    return sunAngles(local.toUtc(), place.latitude, place.longitude);
+  }
+
   void _moveSun(Offset local, Size size) {
     final double radius = size.shortestSide / 2;
     final Offset p = (local - size.center(Offset.zero)) / radius;
-    setState(() => _sun = clampSunToDisc(p));
+    setState(() => _pointerSun = clampSunToDisc(p));
   }
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final Size size = constraints.biggest;
-          return MouseRegion(
-            cursor: SystemMouseCursors.precise,
-            onHover: (PointerHoverEvent e) => _moveSun(e.localPosition, size),
-            child: GestureDetector(
-              onPanUpdate: (DragUpdateDetails d) =>
-                  _moveSun(d.localPosition, size),
-              onTapDown: (TapDownDetails d) => _moveSun(d.localPosition, size),
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: size,
-                  painter: _SkyPainter(sun: _sun, program: _shader),
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final SunAngles angles = _sunAngles;
+    final Offset sun = _pointerSun ?? sunInDisc(angles);
+    final double night = _pointerSun != null
+        ? 0
+        : (-angles.elevation / 12).clamp(0.0, 1.0);
+    final String time = MaterialLocalizations.of(context).formatTimeOfDay(
+      TimeOfDay(hour: _minuteOfDay ~/ 60, minute: _minuteOfDay % 60),
+      alwaysUse24HourFormat: true,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        AspectRatio(
+          aspectRatio: 1,
+          child: LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final Size size = constraints.biggest;
+              return MouseRegion(
+                cursor: SystemMouseCursors.precise,
+                onHover: (PointerHoverEvent e) =>
+                    _moveSun(e.localPosition, size),
+                onExit: (_) => setState(() => _pointerSun = null),
+                child: GestureDetector(
+                  onPanUpdate: (DragUpdateDetails d) =>
+                      _moveSun(d.localPosition, size),
+                  onTapDown: (TapDownDetails d) =>
+                      _moveSun(d.localPosition, size),
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      size: size,
+                      painter: _SkyPainter(
+                        sun: sun,
+                        night: night,
+                        program: _shader,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: <Widget>[
+            const Icon(
+              Icons.wb_sunny_outlined,
+              size: 18,
+              color: SkyCompassColors.horizon,
+            ),
+            Expanded(
+              child: Slider(
+                value: _minuteOfDay.toDouble(),
+                max: 24 * 60 - 1,
+                label: time,
+                semanticFormatterCallback: (_) => time,
+                onChanged: (double v) => setState(() {
+                  _minuteOfDay = v.round();
+                  _pointerSun = null;
+                }),
+              ),
+            ),
+            SizedBox(
+              width: 56,
+              child: Text(
+                time,
+                textAlign: TextAlign.end,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: SkyCompassColors.sunWhite,
+                  fontFeatures: const <ui.FontFeature>[
+                    ui.FontFeature.tabularFigures(),
+                  ],
                 ),
               ),
             ),
-          );
-        },
-      ),
+          ],
+        ),
+        Text(
+          l10n.homeSunNote,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: SkyCompassColors.horizon),
+        ),
+      ],
     );
   }
 }
 
 class _SkyPainter extends CustomPainter {
-  _SkyPainter({required this.sun, required this.program});
+  _SkyPainter({required this.sun, required this.night, required this.program});
 
   final Offset sun;
+  final double night;
   final ui.FragmentProgram? program;
 
   static const double _cell = 0.17;
@@ -111,6 +191,7 @@ class _SkyPainter extends CustomPainter {
     color(SkyCompassColors.horizon);
     color(SkyCompassColors.sunWhite);
     color(SkyCompassColors.sunWhite);
+    shader.setFloat(i++, night);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
@@ -118,6 +199,8 @@ class _SkyPainter extends CustomPainter {
   void _paintFallback(Canvas canvas, Size size) {
     final double radius = size.shortestSide / 2;
     final Offset c = size.center(Offset.zero);
+    final double day = 1 - 0.72 * night;
+    Color dim(Color color) => Color.lerp(Colors.black, color, day)!;
     canvas.drawCircle(
       c,
       radius,
@@ -126,15 +209,14 @@ class _SkyPainter extends CustomPainter {
           c + sun * radius,
           radius * 1.6,
           <Color>[
-            SkyCompassColors.sunWhite.withValues(alpha: 0.9),
-            SkyCompassColors.horizon,
-            SkyCompassColors.zenith,
+            dim(SkyCompassColors.sunWhite.withValues(alpha: 0.9)),
+            dim(SkyCompassColors.horizon),
+            dim(SkyCompassColors.zenith),
           ],
           <double>[0, 0.12, 0.9],
         ),
     );
     final Paint bar = Paint()
-      ..color = SkyCompassColors.sunWhite
       ..strokeCap = StrokeCap.round
       ..strokeWidth = radius * _cell * 0.12;
     for (double y = -1 + _cell / 2; y < 1; y += _cell) {
@@ -144,20 +226,22 @@ class _SkyPainter extends CustomPainter {
         final double dop = degreeOfPolarization(g, sun);
         final Offset t = eVectorInDisc(g, sun) * (_cell * 0.42 * dop * radius);
         final Offset at = c + g * radius;
-        bar.color = SkyCompassColors.sunWhite.withValues(
-          alpha: 0.25 + 0.6 * dop,
-        );
+        bar.color = dim(
+          SkyCompassColors.sunWhite,
+        ).withValues(alpha: 0.25 + 0.6 * dop);
         canvas.drawLine(at - t, at + t, bar);
       }
     }
-    canvas.drawCircle(
-      c + sun * radius,
-      radius * 0.045,
-      Paint()..color = SkyCompassColors.sunWhite,
-    );
+    if (sun.distance < 1) {
+      canvas.drawCircle(
+        c + sun * radius,
+        radius * 0.045,
+        Paint()..color = SkyCompassColors.sunWhite,
+      );
+    }
   }
 
   @override
   bool shouldRepaint(_SkyPainter old) =>
-      old.sun != sun || old.program != program;
+      old.sun != sun || old.night != night || old.program != program;
 }

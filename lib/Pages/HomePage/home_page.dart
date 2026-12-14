@@ -12,6 +12,7 @@ import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:jotrockenmitlocken/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
 import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
@@ -188,6 +189,21 @@ class _HeroText extends StatelessWidget {
               onPressed: () => context.go('/documents'),
               child: Text(l10n.homeDocuments),
             ),
+            TextButton.icon(
+              onPressed: () => CommandPalette.open(context),
+              icon: const Icon(Icons.search),
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Flexible(child: Text(l10n.homePalette)),
+                  // A phone has no Ctrl key, and the cap would push the label past its width.
+                  if (width >= 600) ...<Widget>[
+                    const SizedBox(width: 10),
+                    const _KeyCap('Ctrl K'),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ],
@@ -303,18 +319,18 @@ class _EntryRow extends StatelessWidget {
                 icon: const FaIcon(FontAwesomeIcons.github, size: 18),
                 label: Text(l10n.homeSourceCode),
               ),
-            // A fixed width: in a Wrap, IntrinsicWidth squeezed the file name onto three lines.
-            SizedBox(
-              width: 280,
-              child: FileTile(
-                currentDocument: File(
-                  title: entry.fileTitle,
-                  additionalInfo: entry.fileAdditionalInfo,
-                  baseDir: entry.fileBaseDir,
-                ),
-              ),
-            ),
           ],
+        ),
+        // Its own row, at most 320 wide: in the Wrap a fixed width overflowed a phone at double text size.
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: FileTile(
+            currentDocument: File(
+              title: entry.fileTitle,
+              additionalInfo: entry.fileAdditionalInfo,
+              baseDir: entry.fileBaseDir,
+            ),
+          ),
         ),
         if (entry.landingPageEntryImageCaptioning != null) ...<Widget>[
           const SizedBox(height: 8),
@@ -340,6 +356,30 @@ class _EntryRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[image, const SizedBox(height: 16), details],
             ),
+    );
+  }
+}
+
+/// A keyboard shortcut drawn as a key.
+class _KeyCap extends StatelessWidget {
+  const _KeyCap(this.keys);
+
+  final String keys;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        border: Border.all(color: SkyCompassColors.horizon),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        keys,
+        style: Theme.of(
+          context,
+        ).textTheme.labelSmall?.copyWith(color: SkyCompassColors.horizon),
+      ),
     );
   }
 }

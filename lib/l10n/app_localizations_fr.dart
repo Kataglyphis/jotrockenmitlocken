@@ -75,4 +75,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get homeSkyCaption =>
       'Le ciel tel que le lit une fourmi du désert Cataglyphis : les traits montrent la polarisation de sa lumière, et c\'est ainsi que la fourmi retrouve son nid. Pointez ou touchez le ciel pour déplacer le soleil.';
+
+  @override
+  String get homeSunNote =>
+      'Le soleil est là où il est maintenant ; le lieu est estimé à partir de votre fuseau horaire.';
+
+  @override
+  String get homeSunSlider => 'Heure pour la position du soleil';
+
+  @override
+  String get homePalette => 'Chercher sur le site';
+
+  @override
+  String get paletteHint => 'Aller à une page ou ouvrir un profil';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Rien ne correspond à « $query ».';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return 'Ouvrir $name';
+  }
 }
