@@ -1,5 +1,4 @@
-// The sky over a desert ant as an equidistant fisheye: single-scattering Rayleigh radiance and e-vector bars.
-// lib/Pages/HomePage/polarization.dart holds the same model in Dart for the fallback painter and the tests.
+// The sky over a desert ant as a fisheye (Rayleigh radiance, e-vector bars); polarization.dart is the same model in Dart.
 #version 460 core
 
 #include <flutter/runtime_effect.glsl>
