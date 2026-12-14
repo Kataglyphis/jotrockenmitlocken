@@ -81,10 +81,6 @@ flutter:
     - family: Roboto
       fonts:
         - asset: third_party/ANThology/assets/fonts/Roboto/Roboto-Regular.ttf
-    # The home page's display face, a variable font (OFL, assets/licenses/bricolage-grotesque-OFL.txt).
-    - family: Bricolage Grotesque
-      fonts:
-        - asset: assets/fonts/BricolageGrotesque/BricolageGrotesque-Variable.ttf
 
   # The home page's sky; lib/Pages/HomePage/sky_compass.dart falls back to a painter without runtime shaders.
   shaders:

@@ -45,8 +45,8 @@ The home page lives in `lib/Pages/HomePage/`. It opens on the sky a *Cataglyphis
 navigates by. `shaders/sky_compass.frag` draws the sky's polarization as a fisheye. The sun follows
 the pointer. `polarization.dart` holds the same model in Dart, for the tests and for engines without
 runtime shaders. The blog's entries follow in the order of `blog_settings.json`. Their
-`landingPageAlignment` no longer places them. The theme is `lib/Theme/sky_compass_theme.dart`. The app
-passes it to ANThology's shell as `themeBuilder`. Headlines use the bundled Bricolage Grotesque (OFL).
+`landingPageAlignment` no longer places them. Every page uses the Kataglyphis theme from ANThology's
+shell. The site sets no theme, font or colour of its own. The disc uses theme colours.
 
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use

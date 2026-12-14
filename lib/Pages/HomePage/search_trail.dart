@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jotrockenmitlocken/Pages/HomePage/polarization.dart';
-import 'package:jotrockenmitlocken/Theme/sky_compass_theme.dart';
 
 /// An ant's winding search for food, then the straight way home it integrated on the way: drawn once on load.
 class SearchTrail extends StatefulWidget {
@@ -49,7 +48,11 @@ class _SearchTrailState extends State<SearchTrail>
     return ExcludeSemantics(
       child: IgnorePointer(
         child: CustomPaint(
-          painter: _TrailPainter(path: _path, progress: _progress),
+          painter: _TrailPainter(
+            path: _path,
+            progress: _progress,
+            color: Theme.of(context).colorScheme.primary,
+          ),
         ),
       ),
     );
@@ -57,10 +60,16 @@ class _SearchTrailState extends State<SearchTrail>
 }
 
 class _TrailPainter extends CustomPainter {
-  _TrailPainter({required this.path, required this.progress})
-    : super(repaint: progress);
+  _TrailPainter({
+    required this.path,
+    required this.progress,
+    required this.color,
+  }) : super(repaint: progress);
 
   final List<Offset> path;
+
+  /// The theme's primary colour.
+  final Color color;
   final Animation<double> progress;
 
   /// The share of the animation spent on the search; the rest draws the way home.
@@ -84,8 +93,7 @@ class _TrailPainter extends CustomPainter {
 
     final double t = progress.value;
     final int shown = (path.length * (t / _searchShare).clamp(0, 1)).floor();
-    final Paint dot = Paint()
-      ..color = SkyCompassColors.trailGold.withValues(alpha: 0.32);
+    final Paint dot = Paint()..color = color.withValues(alpha: 0.32);
     for (int i = 0; i < shown; i += 2) {
       canvas.drawCircle(map(path[i]), 1.6, dot);
     }
@@ -93,7 +101,7 @@ class _TrailPainter extends CustomPainter {
       nest,
       5,
       Paint()
-        ..color = SkyCompassColors.trailGold.withValues(alpha: 0.7)
+        ..color = color.withValues(alpha: 0.7)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
@@ -103,7 +111,7 @@ class _TrailPainter extends CustomPainter {
       food,
       Offset.lerp(food, nest, home)!,
       Paint()
-        ..color = SkyCompassColors.trailGold.withValues(alpha: 0.55)
+        ..color = color.withValues(alpha: 0.55)
         ..strokeWidth = 1.5
         ..strokeCap = StrokeCap.round,
     );
@@ -111,5 +119,5 @@ class _TrailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TrailPainter old) =>
-      old.path != path || old.progress != progress;
+      old.path != path || old.progress != progress || old.color != color;
 }

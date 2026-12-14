@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-14 (back to the Kataglyphis style)
+- The site uses the Kataglyphis theme and layout again, as it must: the own theme, the Bricolage Grotesque font,
+  its licence and the colour overrides in `web/index.html` are gone. The home page keeps the sky compass and the
+  trail, now in the theme's colours (primary container, secondary container, primary), in light and dark.
+
 ### 2026-12-14 (the sky-compass home page)
 - A new home page replaces ANThology's landing page: the name in Bricolage Grotesque, a fisheye of the
   sky's polarization pattern as a fragment shader whose sun follows the pointer, and the path an ant
