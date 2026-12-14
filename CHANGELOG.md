@@ -5,7 +5,7 @@
 ### 2026-12-15 (projects)
 - A new page, `/projects`, in the navigation and the palette: the featured projects from the Kataglyphis profile,
   OmniAccelerANT first with a screenshot and a button to its live web app, each with its description, languages,
-  checks and links to docs and source. `scripts/collect_engineering_stats.py` fetches the images and the docs links.
+  checks and links to docs and source. BeschleunigerBallett's WebGPU renderer gets a live button too. `scripts/collect_engineering_stats.py` fetches the images and the docs links.
 - The palette now lists "Under the hood", the neurons and the colony too; their entries had not landed.
 
 ### 2026-12-15 (the profile comes from Kataglyphis)
