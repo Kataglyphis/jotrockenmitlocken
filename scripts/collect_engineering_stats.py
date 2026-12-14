@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""collect_engineering_stats.py [--offline] [--out PATH]: the numbers the "under the hood" page shows, from GitHub and the hub.
+"""collect_engineering_stats.py [--offline] [--out PATH]: what the "under the hood" and projects pages show.
 
 Online it reads the owner's public, non-forked repositories, their languages and the check runs on each default
-branch's head (GITHUB_TOKEN raises the rate limit). --offline keeps the repository part of the existing file and
-recounts only what the vendored hub holds. Standard library only, so CI needs no install.
+branch's head (GITHUB_TOKEN raises the rate limit). The featured projects come from the Kataglyphis repository's
+profile/projects.json; their images are fetched from each repository into assets/projects/. --offline keeps the
+repository part and the images of the existing file and recounts only what the vendored hub holds. Standard library
+only, so CI needs no install.
 """
 
 from __future__ import annotations
@@ -21,6 +23,9 @@ OWNER = "Kataglyphis"
 ROOT = Path(__file__).resolve().parent.parent
 HUB = ROOT / "third_party" / "ANTfrastructure"
 DEFAULT_OUT = ROOT / "assets" / "settings" / "engineering_stats.json"
+PROJECTS = ROOT / "third_party" / "Kataglyphis" / "profile" / "projects.json"
+IMAGES = ROOT / "assets" / "projects"
+RAW = "https://raw.githubusercontent.com"
 API = "https://api.github.com"
 # Imported copies of upstream projects, not the owner's code; counting their bytes would overstate the work.
 UPSTREAM_COPIES = {"onnxruntime", "onnxruntime-extensions", "onnxruntime-genai"}
@@ -65,11 +70,38 @@ def repositories() -> list[dict[str, Any]]:
                 "name": name,
                 "description": repo.get("description") or "",
                 "url": repo["html_url"],
+                "homepage": repo.get("homepage") or "",
+                "defaultBranch": branch,
                 "pushedAt": repo["pushed_at"],
                 "languages": languages,
                 "checks": checks_summary(runs),
             }
         )
+    return out
+
+
+def featured(repos: list[dict[str, Any]], *, fetch: bool) -> list[dict[str, str]]:
+    """The featured projects in profile/projects.json's order, each image fetched into assets/projects/."""
+    branches = {r["name"]: r.get("defaultBranch", "develop") for r in repos}
+    out: list[dict[str, str]] = []
+    for entry in json.loads(PROJECTS.read_text(encoding="utf-8"))["featured"]:
+        name = entry["repo"]
+        if name not in branches:
+            continue
+        item = {"repo": name}
+        image = entry.get("image")
+        if image:
+            target = IMAGES / f"{name}{Path(image).suffix}"
+            if fetch:
+                IMAGES.mkdir(parents=True, exist_ok=True)
+                url = f"{RAW}/{OWNER}/{name}/{branches[name]}/{image}"
+                with urllib.request.urlopen(url, timeout=30) as response:
+                    target.write_bytes(response.read())
+            if target.exists():
+                item["image"] = target.relative_to(ROOT).as_posix()
+        if entry.get("demo"):
+            item["demo"] = entry["demo"]
+        out.append(item)
     return out
 
 
@@ -96,6 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         "hub": hub_numbers(HUB),
         "languages": language_totals(repos),
         "repositories": repos,
+        "featured": featured(repos, fetch=not args.offline),
     }
     args.out.write_text(json.dumps(stats, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.out}: {len(repos)} repositories, {stats['hub']['mutations']} mutations")

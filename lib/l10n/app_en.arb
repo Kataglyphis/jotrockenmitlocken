@@ -130,5 +130,35 @@
       }
     }
   },
-  "colonyCataglyphis": "Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail."
+  "colonyCataglyphis": "Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.",
+  "projectsTitle": "Projects",
+  "projectsIntro": "What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.",
+  "projectsTryLive": "Try it live",
+  "projectsDocs": "Documentation",
+  "projectsSource": "Source code",
+  "projectsLiveNote": "Opens the web app on its own site.",
+  "projectsScreenshot": "Screenshot of {name}",
+  "@projectsScreenshot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLogo": "Logo of {name}",
+  "@projectsLogo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLoadError": "The projects could not be loaded: {error}",
+  "@projectsLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

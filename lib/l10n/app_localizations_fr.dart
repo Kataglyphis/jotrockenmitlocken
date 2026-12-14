@@ -225,4 +225,39 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get colonyCataglyphis =>
       'Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l\'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d\'accueil dessine ce trajet.';
+
+  @override
+  String get projectsTitle => 'Projets';
+
+  @override
+  String get projectsIntro =>
+      'Ce que je construis pendant mon temps libre, tout en open source. Les descriptions, liens et résultats de CI viennent de GitHub à chaque déploiement.';
+
+  @override
+  String get projectsTryLive => 'Essayer en direct';
+
+  @override
+  String get projectsDocs => 'Documentation';
+
+  @override
+  String get projectsSource => 'Code source';
+
+  @override
+  String get projectsLiveNote =>
+      'Ouvre l\'application web sur son propre site.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Capture d\'écran de $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo de $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'Impossible de charger les projets : $error';
+  }
 }

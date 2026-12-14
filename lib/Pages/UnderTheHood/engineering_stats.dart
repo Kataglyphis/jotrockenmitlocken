@@ -4,6 +4,7 @@ class RepoStats {
     required this.name,
     required this.description,
     required this.url,
+    this.homepage = '',
     required this.pushedAt,
     required this.languages,
     required this.checksPassed,
@@ -16,6 +17,7 @@ class RepoStats {
       name: json['name'] as String,
       description: json['description'] as String,
       url: json['url'] as String,
+      homepage: json['homepage'] as String? ?? '',
       pushedAt: DateTime.parse(json['pushedAt'] as String),
       languages: (json['languages'] as Map<String, dynamic>).map(
         (String k, dynamic v) => MapEntry<String, int>(k, (v as num).toInt()),
@@ -28,6 +30,9 @@ class RepoStats {
   final String name;
   final String description;
   final String url;
+
+  /// The repository's docs site, or empty.
+  final String homepage;
   final DateTime pushedAt;
   final Map<String, int> languages;
   final int checksPassed;
@@ -41,6 +46,26 @@ class RepoStats {
   }
 }
 
+/// One project the owner features, in `profile/projects.json`'s order.
+class FeaturedProject {
+  const FeaturedProject({required this.repo, this.image, this.demo});
+
+  factory FeaturedProject.fromJson(Map<String, dynamic> json) =>
+      FeaturedProject(
+        repo: json['repo'] as String,
+        image: json['image'] as String?,
+        demo: json['demo'] as String?,
+      );
+
+  final String repo;
+
+  /// A bundled asset: the project's screenshot or logo.
+  final String? image;
+
+  /// A live version to try, if there is one.
+  final String? demo;
+}
+
 /// A language's share of all code, for the ranked bars.
 typedef LanguageShare = ({String language, int bytes, double share});
 
@@ -52,6 +77,7 @@ class EngineeringStats {
     required this.testSuites,
     required this.languages,
     required this.repositories,
+    this.featured = const <FeaturedProject>[],
   });
 
   factory EngineeringStats.fromJson(Map<String, dynamic> json) {
@@ -66,6 +92,11 @@ class EngineeringStats {
       repositories: (json['repositories'] as List<dynamic>)
           .map((dynamic r) => RepoStats.fromJson(r as Map<String, dynamic>))
           .toList(),
+      featured: ((json['featured'] as List<dynamic>?) ?? const <dynamic>[])
+          .map(
+            (dynamic f) => FeaturedProject.fromJson(f as Map<String, dynamic>),
+          )
+          .toList(),
     );
   }
 
@@ -74,6 +105,15 @@ class EngineeringStats {
   final int testSuites;
   final Map<String, int> languages;
   final List<RepoStats> repositories;
+  final List<FeaturedProject> featured;
+
+  /// Each featured project with its repository; one GitHub no longer lists is left out.
+  List<(FeaturedProject, RepoStats)> get showcase =>
+      <(FeaturedProject, RepoStats)>[
+        for (final FeaturedProject f in featured)
+          for (final RepoStats r in repositories)
+            if (r.name == f.repo) (f, r),
+      ];
 
   int get checksPassed =>
       repositories.fold(0, (int sum, RepoStats r) => sum + r.checksPassed);

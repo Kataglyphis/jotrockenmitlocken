@@ -77,6 +77,8 @@ flutter:
     - assets/licenses/
     # The digit net's int8 weights and test accuracy (scripts/train_digit_model.py).
     - assets/models/
+    # The featured projects' screenshots and logos, fetched by scripts/collect_engineering_stats.py.
+    - assets/projects/
     # The app's own licence, listed on its licences page (lib/project_license.dart).
     - LICENSE
 

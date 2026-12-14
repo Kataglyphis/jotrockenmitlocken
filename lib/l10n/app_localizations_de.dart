@@ -224,4 +224,38 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get colonyCataglyphis =>
       'Cataglyphis, die Wüstenameise, nach der diese Seite heißt, macht das nicht. Auf heißem Sand verfliegt Duft in Sekunden. Sie zählt stattdessen ihre Schritte, liest Sonne und polarisierten Himmel und läuft geradewegs heim. Die Startseite zeichnet diese Spur.';
+
+  @override
+  String get projectsTitle => 'Projekte';
+
+  @override
+  String get projectsIntro =>
+      'Was ich in meiner Freizeit baue, alles Open Source. Beschreibungen, Links und CI-Ergebnisse kommen bei jedem Deploy frisch von GitHub.';
+
+  @override
+  String get projectsTryLive => 'Live ausprobieren';
+
+  @override
+  String get projectsDocs => 'Dokumentation';
+
+  @override
+  String get projectsSource => 'Quellcode';
+
+  @override
+  String get projectsLiveNote => 'Öffnet die Web-App auf ihrer eigenen Seite.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Bildschirmfoto von $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo von $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'Die Projekte ließen sich nicht laden: $error';
+  }
 }
