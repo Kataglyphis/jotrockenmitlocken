@@ -84,8 +84,16 @@ void main() {
           expect(c.zenith, s.primaryContainer);
           expect(c.horizon, s.secondaryContainer);
           expect(c.sun, s.primary);
-          expect(_contrast(c.stroke, c.zenith), greaterThan(4.5));
-          expect(_contrast(c.stroke, c.horizon), greaterThan(3));
+          for (int tenth = 0; tenth <= 10; tenth++) {
+            final SkyColors n = c.atNight(tenth / 10);
+            final String at = 'night ${tenth / 10}';
+            expect(_contrast(n.stroke, n.zenith), greaterThan(4.5), reason: at);
+            expect(
+              _contrast(n.stroke, n.horizon),
+              greaterThan(4.5),
+              reason: at,
+            );
+          }
         },
       );
     }
