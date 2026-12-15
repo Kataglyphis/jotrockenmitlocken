@@ -179,8 +179,8 @@ jobs:
   docs:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
-      command: bash scripts/ci-container-steps.sh dart-doc
-      site-dir: doc/api
+      builder: markdown
+      api: dartdoc
       container-args: --platform linux/amd64
     secrets:
       FTP_SERVER: ${{ secrets.DOC_WEBSITE_SERVER }}

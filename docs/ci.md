@@ -43,8 +43,8 @@ the family's lanes run: the hub's
   3 runs exist.
 - The `docs` job calls the hub's
   [`build-docs.yml`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-sites.md)
-  with `command: bash scripts/ci-container-steps.sh dart-doc`. That phase builds `doc/api` with
-  `dart doc`, the family theme and the guides in `docs/`. The hub adds its `.htaccess` and 404 page,
+  with `builder: markdown` and `api: dartdoc`: the README and `docs/` are the site, the API reference
+  sits under `api/`. The hub adds its `.htaccess` and 404 page,
   fails on a dead internal link or anchor, and publishes with the `DOC_WEBSITE_*` secrets.
 - Every Dart and Flutter step runs in the family Linux image through the hub's `prepare-linux-ci-host`
   and `run-in-linux-container` actions. No image tag is written here: the steps inherit the actions'
@@ -64,7 +64,7 @@ wrapper.
 | Wrapper | Delegates to |
 | --- | --- |
 | `build-in-container.sh` | The hub's `run-in-ci-image.sh`, with the Flutter pin and prologue, or a `FLUTTER_VERSION` override |
-| `ci-container-steps.sh` | The phases `web.yml` runs in the image, over `flutter_lane_prepare_env`, `flutter_build_web` and `dartdoc_build_main` |
+| `ci-container-steps.sh` | The phases `web.yml` runs in the image, over `flutter_lane_prepare_env` and `flutter_build_web` |
 | `run-dart-checks.sh` | The hub's Flutter gate, `flutter_checks.sh` |
 | `integration-smoke-test.sh` | The hub's Flutter-web smoke test |
 | `run-nginx-integration-test.sh` | The hub's `flutter-nginx-integration-test.sh`; builds only without `build/web`, sets the CSP hosts |

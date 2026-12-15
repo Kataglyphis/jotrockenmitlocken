@@ -1,6 +1,7 @@
 # Repo specifics for the hub's quality-report.sh and agents-drift gate.
 schema_version = 1
 
+# The site is the hub's markdown builder: the README is its index and links every docs/ page.
 [docs]
-build_list = "scripts/ci-container-steps.sh"
+build_list = "README.md"
 source = "docs"

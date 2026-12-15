@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-15 (the docs site looks like its family)
+- The hub's markdown builder makes the docs site (`builder: markdown`, `api: dartdoc`). The README is the start page, its
+  documentation table the cards and the sidebar, and the API reference sits under `api/`.
+- The `dart-doc` phase of `ci-container-steps.sh` is gone. A guide moves from `guide-<name>.html` to `docs/<name>.html`.
+
 ### 2026-12-15 (2.4 MB less to load)
 - The web build keeps only the icons the app uses: the four icon fonts shrink from 2.5 MB to 15 KB. The built
   `.htaccess` also compresses the remaining fonts.

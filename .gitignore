@@ -80,3 +80,6 @@ out/
 .perf-baseline/
 
 /logs/
+
+# The docs site the hub's markdown builder stages and builds.
+.docs-markdown/
