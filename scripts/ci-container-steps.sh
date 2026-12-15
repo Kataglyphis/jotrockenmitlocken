@@ -113,6 +113,8 @@ phase_dart_doc() {
   DARTDOC_BUILD_GUIDES=(
     "${KATAGLYPHIS_REPO_ROOT}/docs/getting-started.md|getting-started|Getting started"
     "${KATAGLYPHIS_REPO_ROOT}/docs/publishing-posts.md|publishing-posts|Publishing posts"
+    "${KATAGLYPHIS_REPO_ROOT}/docs/architecture.md|architecture|Architecture"
+    "${KATAGLYPHIS_REPO_ROOT}/docs/ci.md|ci|Continuous integration"
   )
   dartdoc_build_main
 }

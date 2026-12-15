@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://jonasheinle.de">
-    <img src="images/logo.svg" alt="jotrockenmitlocken logo: a curly-haired ant with a speech bubble" width="200" />
+    <img src="https://raw.githubusercontent.com/Kataglyphis/jotrockenmitlocken/develop/images/logo.svg" alt="A curly-haired ant, talking" width="200" />
   </a>
 
   <h1>jotrockenmitlocken</h1>
@@ -43,18 +43,20 @@ cd jotrockenmitlocken
 flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0
 ```
 
-A local run shows only the sample blog that ships with ANThology. Prerequisites, the build and
-the tests: [docs/getting-started.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/getting-started.md).
+A local run shows only the sample blog that ships with ANThology. Prerequisites and the
+local run: [docs/getting-started.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/getting-started.md).
 
 ## Documentation
 
 | Topic | Read |
 | --- | --- |
 | The API | [holdmydocs.jonasheinle.de](https://holdmydocs.jonasheinle.de) |
-| Run, build, test, upgrade, issues, literature | [getting-started.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/getting-started.md) |
+| Run it locally, app icons, literature | [getting-started.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/getting-started.md) |
 | Quality reports, Ruff, ty | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Posts: layout, blog posts, books, locales | [publishing-posts.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/publishing-posts.md) |
-| Rules for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/AGENTS.md) |
+| Pages, routing, the web shell, storage | [architecture.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/architecture.md) |
+| Workflows, the deploy and its checks | [ci.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/ci.md) |
+| Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/BACKLOG.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/CHANGELOG.md) |
 
