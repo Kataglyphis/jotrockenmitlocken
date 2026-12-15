@@ -23,6 +23,11 @@ REVALIDATE = """
         Header set Cache-Control "no-cache"
     </FilesMatch>
 </IfModule>
+# Fonts are not compressed by default. Apache never matches the ETag of a compressed file, so the date decides instead.
+<IfModule mod_deflate.c>
+    AddOutputFilter DEFLATE ttf otf
+</IfModule>
+FileETag None
 """
 PAGE_LINK = re.compile(r'((?:src|href)=")([^":?]+\.(?:js|css|png))(?:\?v=[0-9a-f]+)?(")')
 

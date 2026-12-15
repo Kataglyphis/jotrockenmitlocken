@@ -252,8 +252,8 @@ WEBDAV_HOSTNAME=... WEBDAV_USERNAME=... WEBDAV_PASSWORD=... WEBDAV_REMOTE_BASE_P
 flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0
 
 # Build web release (always --wasm; CanvasKit is the fallback bundle only)
-flutter build web --release --wasm --no-web-resources-cdn --no-tree-shake-icons
-flutter build web --release --no-web-resources-cdn --no-tree-shake-icons
+flutter build web --release --wasm --no-web-resources-cdn
+flutter build web --release --no-web-resources-cdn
 
 # E2E, both against a fresh WASM build — run both before committing, exit 0 or do not commit
 bash scripts/run-nginx-integration-test.sh   # HTTP-level smoke test, nginx in docker/nerdctl (ENGINE; --port N) (or: serve build/web on :8080, then bash scripts/integration-smoke-test.sh http://localhost:8080)

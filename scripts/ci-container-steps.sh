@@ -54,7 +54,7 @@ phase_build_web_wasm() {
   flutter config --enable-web
   fetch_sqlite3_wasm
   # Every engine file from this site, none from Google's CDN (owner, 2026-10-21).
-  flutter_build_web --wasm --no-web-resources-cdn --no-tree-shake-icons
+  flutter_build_web --wasm --no-web-resources-cdn
   fetch_fallback_fonts
   version_web_build
 }
@@ -64,7 +64,7 @@ phase_build_web_canvaskit() {
   # Drop the WASM output so the bundles never mix; no -f, since a missing build/web means the WASM build never ran.
   rm -r "${KATAGLYPHIS_REPO_ROOT}/build/web/"
   fetch_sqlite3_wasm
-  flutter_build_web --no-web-resources-cdn --no-tree-shake-icons
+  flutter_build_web --no-web-resources-cdn
   fetch_fallback_fonts
   version_web_build
 }
