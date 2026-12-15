@@ -36,7 +36,7 @@ How the pages, routing and file actions work: [architecture.md](architecture.md)
 
 ## App icons
 
-The web icons live in `web/app-icons/`, not Flutter's `web/icons/`: the production host's Apache
+The web icons live in `web/app-icons/`, not Flutter's `web/icons/`. The production host's Apache
 maps `/icons/` to its own icon directory, so every file there answered 404. The hub's web
 artefacts gate fails a `web/icons/` again ([`failure-modes.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/failure-modes.md)).
 `flutter_launcher_icons` writes only `web/icons/`, so its web generator is off. To regenerate the

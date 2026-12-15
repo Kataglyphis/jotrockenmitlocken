@@ -1,0 +1,339 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_sim.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+
+const int colonyWidth = 240;
+const int colonyHeight = 150;
+
+/// A fresh colony with two food piles, the same on every visit.
+ColonySim newColony() => ColonySim(width: colonyWidth, height: colonyHeight)
+  ..addFood(40, 30)
+  ..addFood(200, 120);
+
+/// The field's colours, all from the Kataglyphis theme.
+class ColonyColors {
+  const ColonyColors({
+    required this.ground,
+    required this.homeScent,
+    required this.foodScent,
+    required this.ant,
+  });
+
+  factory ColonyColors.of(ColorScheme s) => ColonyColors(
+    ground: s.surfaceContainerHighest,
+    homeScent: s.secondary,
+    foodScent: s.primary,
+    ant: s.onSurface,
+  );
+
+  final Color ground;
+  final Color homeScent;
+  final Color foodScent;
+  final Color ant;
+}
+
+/// Writes both scent fields into RGBA pixels over the ground: home scent in secondary, food scent in primary.
+Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
+  final Uint8List out = into ?? Uint8List(sim.width * sim.height * 4);
+  final Color base = colors.ground;
+  final Color home = colors.homeScent;
+  final Color gold = colors.foodScent;
+  int channel(double c) => (c * 255).round().clamp(0, 255);
+  for (int i = 0; i < sim.width * sim.height; i++) {
+    final double h = (sim.homeScent[i] * 1.6).clamp(0.0, 0.55);
+    final double f = (sim.foodScent[i] * 2.2).clamp(0.0, 0.9);
+    final double b = 1 - h - f * (1 - h);
+    out[i * 4] = channel(base.r * b + home.r * h + gold.r * f * (1 - h));
+    out[i * 4 + 1] = channel(base.g * b + home.g * h + gold.g * f * (1 - h));
+    out[i * 4 + 2] = channel(base.b * b + home.b * h + gold.b * f * (1 - h));
+    out[i * 4 + 3] = 255;
+  }
+  return out;
+}
+
+/// "An ant colony": hundreds of ants find food by scent alone; a tap puts down a new pile.
+class ColonyPage extends StatefulWidget {
+  const ColonyPage({
+    super.key,
+    required this.appAttributes,
+    required this.footer,
+  });
+
+  final AppAttributes appAttributes;
+  final Footer footer;
+
+  @override
+  State<ColonyPage> createState() => _ColonyPageState();
+}
+
+class _ColonyPageState extends State<ColonyPage>
+    with SingleTickerProviderStateMixin {
+  ColonySim _sim = newColony();
+  late final Ticker _ticker = createTicker(_tick);
+  final Uint8List _pixels = Uint8List(colonyWidth * colonyHeight * 4);
+  final ValueNotifier<int> _frame = ValueNotifier<int>(0);
+  ui.Image? _scent;
+  bool _decoding = false;
+  bool _running = false;
+  bool _started = false;
+  ColonyColors? _colors;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A theme switch repaints the scent in the new colours.
+    _colors = ColonyColors.of(Theme.of(context).colorScheme);
+    if (_started) _render();
+    if (!_started) {
+      _started = true;
+      // Motion only when the visitor has not asked for less.
+      _setRunning(!MediaQuery.of(context).disableAnimations);
+      _render();
+    }
+  }
+
+  void _setRunning(bool run) {
+    if (run == _running) return;
+    setState(() => _running = run);
+    run ? _ticker.start() : _ticker.stop();
+  }
+
+  void _tick(Duration _) {
+    _sim.step();
+    _render();
+  }
+
+  void _render() {
+    if (_decoding) return;
+    _decoding = true;
+    ui.decodeImageFromPixels(
+      scentPixels(_sim, _colors!, _pixels),
+      colonyWidth,
+      colonyHeight,
+      ui.PixelFormat.rgba8888,
+      (ui.Image image) {
+        _decoding = false;
+        if (!mounted) {
+          image.dispose();
+          return;
+        }
+        _scent?.dispose();
+        _scent = image;
+        _frame.value++;
+      },
+    );
+  }
+
+  void _reset() {
+    setState(() => _sim = newColony());
+    _render();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _scent?.dispose();
+    _frame.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final AppAttributes a = widget.appAttributes;
+    final TextTheme text = Theme.of(context).textTheme;
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double pad = constraints.maxWidth >= 900 ? 56 : 24;
+        return ListView(
+          children: <Widget>[
+            Padding(
+              padding: EdgeInsets.fromLTRB(pad, 48, pad, 48),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Semantics(
+                    header: true,
+                    child: Text(l10n.colonyTitle, style: text.displayMedium),
+                  ),
+                  const SizedBox(height: 16),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 680),
+                    child: Text(
+                      l10n.colonyIntro(_sim.antCount),
+                      style: text.bodyLarge?.copyWith(height: 1.55),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 960),
+                    child: AspectRatio(
+                      aspectRatio: colonyWidth / colonyHeight,
+                      child: LayoutBuilder(
+                        builder: (BuildContext context, BoxConstraints c) {
+                          return Semantics(
+                            label: l10n.colonyFieldLabel,
+                            child: GestureDetector(
+                              onTapUp: (TapUpDetails d) {
+                                _sim.addFood(
+                                  d.localPosition.dx / c.maxWidth * colonyWidth,
+                                  d.localPosition.dy /
+                                      c.maxHeight *
+                                      colonyHeight,
+                                );
+                                _render();
+                              },
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: CustomPaint(
+                                  size: Size.infinite,
+                                  painter: _ColonyPainter(
+                                    sim: _sim,
+                                    scent: () => _scent,
+                                    colors: _colors!,
+                                    repaint: _frame,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 12,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      FilledButton.icon(
+                        onPressed: () => _setRunning(!_running),
+                        icon: Icon(_running ? Icons.pause : Icons.play_arrow),
+                        label: Text(
+                          _running ? l10n.colonyPause : l10n.colonyRun,
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _reset,
+                        icon: const Icon(Icons.restart_alt),
+                        label: Text(l10n.colonyReset),
+                      ),
+                      ValueListenableBuilder<int>(
+                        valueListenable: _frame,
+                        builder: (BuildContext context, int _, Widget? _) =>
+                            Text(
+                              l10n.colonyDelivered(_sim.delivered),
+                              style: text.titleMedium,
+                            ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 680),
+                    child: Text(
+                      l10n.colonyCataglyphis,
+                      style: text.bodyMedium?.copyWith(height: 1.55),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (!a.appSettings.disableFooter &&
+                !a.showMediumSizeLayout &&
+                !a.showLargeSizeLayout)
+              widget.footer,
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ColonyPainter extends CustomPainter {
+  _ColonyPainter({
+    required this.sim,
+    required this.scent,
+    required this.colors,
+    required Listenable repaint,
+  }) : super(repaint: repaint);
+
+  final ColonySim sim;
+  final ui.Image? Function() scent;
+  final ColonyColors colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double sx = size.width / sim.width;
+    final double sy = size.height / sim.height;
+    final ui.Image? image = scent();
+    if (image == null) {
+      canvas.drawRect(Offset.zero & size, Paint()..color = colors.ground);
+    } else {
+      paintImage(
+        canvas: canvas,
+        rect: Offset.zero & size,
+        image: image,
+        fit: BoxFit.fill,
+        filterQuality: FilterQuality.medium,
+      );
+    }
+    final Paint ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = colors.ant;
+    canvas.drawCircle(
+      Offset(sim.nestX * sx, sim.nestY * sy),
+      ColonySim.nestRadius * sx,
+      ring,
+    );
+    final Paint pile = Paint()..color = colors.foodScent;
+    for (final FoodSource f in sim.food) {
+      final double r =
+          FoodSource.radius * sx * (0.5 + 0.5 * (f.amount / 3000).clamp(0, 1));
+      canvas.drawCircle(Offset(f.x * sx, f.y * sy), r, pile);
+    }
+    final int n = sim.antCount;
+    final Float32List searching = Float32List(n * 2);
+    final Float32List carrying = Float32List(n * 2);
+    int s = 0, c = 0;
+    for (int i = 0; i < n; i++) {
+      if (sim.carrying[i] == 1) {
+        carrying[c++] = sim.x[i] * sx;
+        carrying[c++] = sim.y[i] * sy;
+      } else {
+        searching[s++] = sim.x[i] * sx;
+        searching[s++] = sim.y[i] * sy;
+      }
+    }
+    final double dot = (sx * 1.2).clamp(2.0, 4.0);
+    canvas.drawRawPoints(
+      ui.PointMode.points,
+      Float32List.sublistView(searching, 0, s),
+      Paint()
+        ..color = colors.ant
+        ..strokeWidth = dot
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawRawPoints(
+      ui.PointMode.points,
+      Float32List.sublistView(carrying, 0, c),
+      Paint()
+        ..color = colors.foodScent
+        ..strokeWidth = dot + 1
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ColonyPainter old) =>
+      old.sim != sim || old.colors != colors;
+}

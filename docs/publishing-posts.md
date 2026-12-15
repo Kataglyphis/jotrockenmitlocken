@@ -34,11 +34,12 @@ the ANThology package):
 
 - data (.zip, .csv, ...)
 - documents (for example .md for blog posts)
-- and the settings directory, with the options for your own needs:
-  - **global user settings:** customize the blog for you: every user-related option (like email,
-    name, image, etc.).
-  - All entries in `user_skills_de.json`, `user_skills_en.json` and `user_skills_fr.json` (one per
-    language, named in the global user settings) show in the corresponding section.
+- and the settings directory, with the options for your own needs.
+
+The owner's details are not in this repository. Name, email, photo, links and skills live in the
+Kataglyphis repository, mounted at `third_party/Kataglyphis`. `lib/profile.dart` reads its
+`third_party/Kataglyphis/profile/profile.json`. Change a detail there, then bump the submodule here.
+
 - **app settings:** the app name and title. The footer can be disabled; the `supportedLocales`
   field takes these values:
   - `["de"]`: build a web app in pure German
@@ -124,7 +125,7 @@ the ANThology package):
 	},
 ```
 
-- The `mediaTitle` must also appear in `assets/data/Buecherliste_gelesen.csv`.
+- The `mediaTitle` must also appear in `Buecherliste_gelesen.csv`. The WebDAV sync puts it in `assets/data/`.
 
 ## Localization
 

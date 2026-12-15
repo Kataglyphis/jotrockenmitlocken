@@ -73,7 +73,7 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
 - Touch `ios/`, `macos/`, `android/`, `windows/` or `linux/` only when asked.
 - Expect no real content locally: without the WebDAV secrets the app shows ANThology's sample blog and
   empty tables.
-- Run `bash scripts/setup-sqlite3-wasm.sh` once before a web run; `web/sqlite3.wasm` is untracked.
+- Run `bash scripts/setup-sqlite3-wasm.sh` once before a web run. `sqlite3.wasm` is untracked.
 
 ## 5. Build, run, test
 
@@ -88,7 +88,7 @@ Without Flutter on the host, run a step in the image:
 | CI's whole Dart phase: coverage floor, Chrome, artefacts | `bash scripts/ci-container-steps.sh dart-checks` | CI image |
 | Lint gates | `bash scripts/run-lint-gates.sh` | host |
 | Frame timings | `bash scripts/ci-container-steps.sh perf` | CI image |
-| Web release build | `flutter build web --release --wasm --no-web-resources-cdn --no-tree-shake-icons` | CI image or host |
+| Web release build | `flutter build web --release --wasm --no-web-resources-cdn` | CI image or host |
 | Local web server | `flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0` | host |
 | HTTP smoke test | `bash scripts/run-nginx-integration-test.sh` | host with nerdctl or docker |
 | Browser console test | `python3 scripts/capture_console_errors.py` | host ([prerequisites](docs/ci.md#end-to-end-tests)) |

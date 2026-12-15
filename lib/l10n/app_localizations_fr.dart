@@ -55,4 +55,220 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get follow => 'Voir la page';
+
+  @override
+  String get homeIntro =>
+      'J\'écris sur le rendu et l\'apprentissage automatique, et je garde ici ce qui en sort.';
+
+  @override
+  String get homeReadBlog => 'Lire le blog';
+
+  @override
+  String get homeDocuments => 'CV et documents';
+
+  @override
+  String get homeEntriesHeading => 'Extraits du blog';
+
+  @override
+  String get homeSourceCode => 'Code source';
+
+  @override
+  String get homeSkyCaption =>
+      'Le ciel tel que le lit une fourmi du désert Cataglyphis : les traits montrent la polarisation de sa lumière, et c\'est ainsi que la fourmi retrouve son nid. Pointez ou touchez le ciel pour déplacer le soleil.';
+
+  @override
+  String get homeSunNote =>
+      'Le soleil est là où il est maintenant ; le lieu est estimé à partir de votre fuseau horaire.';
+
+  @override
+  String get homeSunSlider => 'Heure pour la position du soleil';
+
+  @override
+  String get homePalette => 'Chercher sur le site';
+
+  @override
+  String get paletteHint => 'Aller à une page ou ouvrir un profil';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Rien ne correspond à « $query ».';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return 'Ouvrir $name';
+  }
+
+  @override
+  String get underTheHood => 'Sous le capot';
+
+  @override
+  String get hoodIntro =>
+      'Ces chiffres sont collectés à chaque déploiement depuis GitHub et l\'outillage commun, pas écrits dans un CV.';
+
+  @override
+  String hoodAsOf(String date) {
+    return 'Au $date';
+  }
+
+  @override
+  String get hoodRepos =>
+      'dépôts publics, tous construits et vérifiés par un même hub d\'outillage';
+
+  @override
+  String get hoodMutations =>
+      'mutations : des bogues placés exprès, que chaque fois un test doit détecter';
+
+  @override
+  String get hoodTestSuites =>
+      'suites de tests pour le seul outillage commun de build et de vérification';
+
+  @override
+  String get hoodChecks =>
+      'vérifications CI au vert sur les branches principales';
+
+  @override
+  String get hoodLanguages => 'De quoi le code est fait';
+
+  @override
+  String get hoodLanguagesNote =>
+      'Part du code source de tous les dépôts, mesurée par GitHub.';
+
+  @override
+  String get hoodOther => 'Autres';
+
+  @override
+  String get hoodRepositories => 'Les dépôts';
+
+  @override
+  String hoodChecksLine(int passed, int total) {
+    return '$passed sur $total vérifications au vert';
+  }
+
+  @override
+  String get hoodNoChecks => 'aucune vérification sur la branche principale';
+
+  @override
+  String hoodLoadError(String error) {
+    return 'Impossible de charger les chiffres : $error';
+  }
+
+  @override
+  String get neuronsTitle => 'Des neurones à toucher';
+
+  @override
+  String get neuronsTry => 'Essayez vous-même';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Dessinez un chiffre. Un réseau de 64 neurones cachés le lit, directement dans votre navigateur, sans serveur. Il a été entraîné avec scripts/train_digit_model.py sur MNIST et lit correctement $accuracy des chiffres de test.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Dessinez un chiffre ici';
+
+  @override
+  String get neuronsClear => 'Effacer';
+
+  @override
+  String get neuronsSees => 'Ce que voit le réseau';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count neurones cachés';
+  }
+
+  @override
+  String get neuronsGuess => 'Il lit';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'Impossible de charger le réseau : $error';
+  }
+
+  @override
+  String get colonyTitle => 'Une colonie de fourmis';
+
+  @override
+  String get colonyTry => 'Regarder une colonie fourrager';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture.';
+  }
+
+  @override
+  String get colonyFieldLabel =>
+      'Le terrain des fourmis. Touchez pour poser de la nourriture.';
+
+  @override
+  String get colonyRun => 'Lancer';
+
+  @override
+  String get colonyPause => 'Pause';
+
+  @override
+  String get colonyReset => 'Recommencer';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux au nid',
+      one: '1 morceau au nid',
+      zero: 'Rien encore au nid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l\'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d\'accueil dessine ce trajet.';
+
+  @override
+  String get projectsTitle => 'Projets';
+
+  @override
+  String get projectsIntro =>
+      'Ce que je construis pendant mon temps libre, tout en open source. Les descriptions, liens et résultats de CI viennent de GitHub à chaque déploiement.';
+
+  @override
+  String get projectsTryLive => 'Essayer en direct';
+
+  @override
+  String get projectsDocs => 'Documentation';
+
+  @override
+  String get projectsSource => 'Code source';
+
+  @override
+  String get projectsLiveNote =>
+      'Ouvre l\'application web sur son propre site.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Capture d\'écran de $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo de $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'Impossible de charger les projets : $error';
+  }
+
+  @override
+  String get neuronsSample => 'Dessiner un exemple';
+
+  @override
+  String get neuronsNothingYet => 'Rien n\'est encore dessiné.';
+
+  @override
+  String neuronsReads(int digit, String share) {
+    return 'Le réseau lit un $digit (sûr à $share).';
+  }
 }

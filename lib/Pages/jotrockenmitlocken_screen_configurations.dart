@@ -50,6 +50,18 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
         labelBuilder: (context) => AppLocalizations.of(context)!.documents,
         routingName: '/documents',
       ),
+      GenericNavBarPageConfig(
+        icon: Icons.rocket_launch_outlined,
+        selectedIcon: Icons.rocket_launch,
+        labelBuilder: (context) => AppLocalizations.of(context)!.projectsTitle,
+        routingName: '/projects',
+      ),
+      GenericNavBarPageConfig(
+        icon: Icons.engineering_outlined,
+        selectedIcon: Icons.engineering,
+        labelBuilder: (context) => AppLocalizations.of(context)!.underTheHood,
+        routingName: '/underTheHood',
+      ),
     ];
   }
 
@@ -81,6 +93,8 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
       const SimplePageConfig('/games'),
       const SimplePageConfig('/blockEntries'),
       const SqliteTestPageConfig(),
+      const SimplePageConfig('/neurons'),
+      const SimplePageConfig('/colony'),
     ];
   }
 }

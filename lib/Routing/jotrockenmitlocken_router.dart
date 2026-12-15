@@ -6,9 +6,13 @@ import 'package:jotrockenmitlocken/Pages/DataPage/FilmsPage/films_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/GamesPage/games_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/data_page.dart';
 import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
+import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_page.dart';
+import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
+import 'package:jotrockenmitlocken/Pages/HomePage/home_page.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/projects_page.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 
-import 'package:anthology/Pages/LandingPage/landing_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/QuotesPage/quotes_page.dart';
 import 'package:anthology/Pages/Sqlite/sqlite_test_page.dart';
 import 'package:anthology/Routing/router_creater.dart';
@@ -74,6 +78,14 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
           footer: getFooter(appAttributes),
           appAttributes: appAttributes,
         ),
+        DigitPage(
+          footer: getFooter(appAttributes),
+          appAttributes: appAttributes,
+        ),
+        ColonyPage(
+          footer: getFooter(appAttributes),
+          appAttributes: appAttributes,
+        ),
       ],
       blogDependentAppAttributes.blogDependentScreenConfigurations
           .getDataPagesConfig(),
@@ -84,7 +96,7 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
     AppAttributes appAttributes,
   ) {
     return pairPagesWithConfigs([
-      LandingPage(
+      HomePage(
         footer: getFooter(appAttributes),
         appAttributes: appAttributes,
         blogDependentAppAttributes: blogDependentAppAttributes,
@@ -95,6 +107,14 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
       ),
       DataPage(footer: getFooter(appAttributes), appAttributes: appAttributes),
       DocumentPage(
+        footer: getFooter(appAttributes),
+        appAttributes: appAttributes,
+      ),
+      ProjectsPage(
+        footer: getFooter(appAttributes),
+        appAttributes: appAttributes,
+      ),
+      UnderTheHoodPage(
         footer: getFooter(appAttributes),
         appAttributes: appAttributes,
       ),

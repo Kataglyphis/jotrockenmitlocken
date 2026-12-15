@@ -2,6 +2,81 @@
 
 ## Unreleased
 
+### 2026-12-15 (2.4 MB less to load)
+- The web build keeps only the icons the app uses: the four icon fonts shrink from 2.5 MB to 15 KB. The built
+  `.htaccess` also compresses the remaining fonts.
+
+### 2026-12-15 (found and shared under the right name)
+- Search results and link previews say "Jonas Heinle" instead of the repository's name, with a German description and a
+  1200x630 picture of the home page. `robots.txt` and `sitemap.xml` are new.
+
+### 2026-12-15 (returning visitors get the new site)
+- Browsers kept `flutter_bootstrap.js` and `main.dart.wasm` for a year, though every build reuses the names.
+  `scripts/version-web-build.py` now puts each file's hash into its address. The browser asks for everything else again on
+  every visit.
+
+### 2026-12-15 (the sky disc at night)
+- The bars on the home page's sky disc stay readable at night in the light theme. Sky and bars now dim by different
+  amounts, and a test holds their contrast above 4.5 from day to night in both themes.
+
+### 2026-12-15 (sqlite3 3.9.3)
+- The hub pin now fetches the 3.9.3 build of `sqlite3.wasm`. `pubspec.yaml` and the lock follow, because the deploy
+  fails when they differ.
+
+### 2026-12-15 (polish for the new pages)
+- The colony's scent drains at the walls as it does elsewhere, so ants no longer gather along the edges (none of 600
+  after 1500 steps in three seeds, against up to 285 before); a test holds it.
+- The neurons page puts the answer right under the pad on narrow screens, offers "Draw an example" for keyboard and
+  screen-reader users, and announces each reading as a live region.
+
+### 2026-12-15 (projects)
+- A new page, `/projects`, in the navigation and the palette: the featured projects from the Kataglyphis profile,
+  OmniAccelerANT first with a screenshot and a button to its live web app, each with its description, languages,
+  checks and links to docs and source. BeschleunigerBallett's WebGPU renderer gets a live button too. `scripts/collect_engineering_stats.py` fetches the images and the docs links.
+- The palette now lists "Under the hood", the neurons and the colony too; their entries had not landed.
+
+### 2026-12-15 (the profile comes from Kataglyphis)
+- The owner's name, email, quotation, photo, links and skills come from the Kataglyphis repository, now a
+  submodule at `third_party/Kataglyphis`; `lib/profile.dart` maps its `profile/profile.json` onto ANThology's
+  user settings. `assets/settings/user_settings/` and its skills files are gone.
+
+### 2026-12-14 (an ant colony)
+- A new page, `/colony`, linked under the home page's title and in the palette: 600 ants find food by scent alone,
+  drawn as trails in the theme's colours. A tap puts down food. Without scent the same colony brings home a
+  fifth as much; a closing paragraph explains why Cataglyphis, the site's namesake, navigates by sky instead.
+
+### 2026-12-14 (neurons you can touch)
+- A new page, `/neurons`, linked under the home page's title and in the palette: draw a digit and a 784-64-10 net
+  reads it in plain Dart, showing what it sees, its 64 hidden activations and every digit's probability.
+- `scripts/train_digit_model.py` trains it on MNIST with numpy (97.2 % of the test digits, int8 weights of 51 KB) and
+  writes a fixture the Dart test compares against. The MNIST notice is on the licences page.
+
+### 2026-12-14 (under the hood)
+- A new page, "Under the hood", in the navigation and the palette: the public repositories, the hub's mutations
+  and test suites, the CI checks green on each default branch, and the languages as ranked bars. The numbers come
+  from `scripts/collect_engineering_stats.py`, which `web.yml` runs before each build; imported copies of upstream
+  projects (the onnxruntime mirrors) are left out.
+
+### 2026-12-14 (the real sun and a command palette)
+- The sky compass starts with the sun where it stands now (NOAA's solar position, the place guessed from the
+  time zone, no location asked for); a slider runs the day, and below the horizon the sky turns to night.
+- Ctrl+K or Cmd+K opens a command palette over every page: the pages, the blog entries and the profiles,
+  searchable in the current language. The hero offers it as a button. It comes in through ANThology's new
+  `overlayBuilder` (Kataglyphis/ANThology#20).
+
+### 2026-12-14 (back to the Kataglyphis style)
+- The site uses the Kataglyphis theme and layout again, as it must: the own theme, the Bricolage Grotesque font,
+  its licence and the colour overrides in `web/index.html` are gone. The home page keeps the sky compass and the
+  trail, now in the theme's colours (primary container, secondary container, primary), in light and dark.
+
+### 2026-12-14 (the sky-compass home page)
+- A new home page replaces ANThology's landing page: the name in Bricolage Grotesque, a fisheye of the
+  sky's polarization pattern as a fragment shader whose sun follows the pointer, and the path an ant
+  integrates home drawn once on load (skipped under reduced motion). The blog's entries follow as rows.
+- Its own light and dark theme through ANThology's new `themeBuilder`: zenith blue, sun white, trail gold;
+  the loading screen and the cookie notice take the same colours.
+- `go_router` moves from the dev to the runtime dependencies; the home page navigates with it.
+
 ### 2026-12-05 (AGENTS.md held to the family template)
 - `AGENTS.md` § 5 names every workflow and the app; the hub's `agents-drift` gate is on in `web.yml`,
   `lint-gates.yml` and `scripts/run-lint-gates.sh`, reading the guide list from `quality-report.toml`.

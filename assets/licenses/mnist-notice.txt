@@ -1,0 +1,5 @@
+The digit net on the "Neurons" page was trained by scripts/train_digit_model.py on the MNIST database
+of handwritten digits by Yann LeCun, Corinna Cortes and Christopher J. C. Burges
+(http://yann.lecun.com/exdb/mnist/), made available under the terms of the Creative Commons
+Attribution-Share Alike 3.0 license (https://creativecommons.org/licenses/by-sa/3.0/).
+The trained weights in assets/models/digit_mlp.bin are shared under the same license.
