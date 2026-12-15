@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

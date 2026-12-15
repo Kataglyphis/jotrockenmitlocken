@@ -127,8 +127,8 @@ void main() {
 
         final allPages = routes.getAllPagesWithConfigs(appAttributes);
 
-        // 5 navbar + 7 footer + 0 blog + 7 data + 0 media + 1 error = 20
-        expect(allPages.length, 20);
+        // 5 navbar + 7 footer + 0 blog + 8 data + 0 media + 1 error = 21
+        expect(allPages.length, 21);
       },
     );
 

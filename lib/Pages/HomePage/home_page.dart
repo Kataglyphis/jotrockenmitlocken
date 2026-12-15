@@ -155,6 +155,12 @@ class _HeroText extends StatelessWidget {
           icon: const Icon(Icons.draw_outlined),
           label: Text(l10n.neuronsTry),
         ),
+        TextButton.icon(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
+          onPressed: () => context.go('/colony'),
+          icon: const Icon(Icons.bug_report_outlined),
+          label: Text(l10n.colonyTry),
+        ),
         const SizedBox(height: 8),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),

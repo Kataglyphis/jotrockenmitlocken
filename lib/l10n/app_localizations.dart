@@ -400,6 +400,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The net could not be loaded: {error}'**
   String neuronsLoadError(String error);
+
+  /// No description provided for @colonyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An ant colony'**
+  String get colonyTitle;
+
+  /// No description provided for @colonyTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a colony forage'**
+  String get colonyTry;
+
+  /// No description provided for @colonyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.'**
+  String colonyIntro(int count);
+
+  /// No description provided for @colonyFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The ant field. Tap to put down food.'**
+  String get colonyFieldLabel;
+
+  /// No description provided for @colonyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get colonyRun;
+
+  /// No description provided for @colonyPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get colonyPause;
+
+  /// No description provided for @colonyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get colonyReset;
+
+  /// No description provided for @colonyDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}'**
+  String colonyDelivered(int count);
+
+  /// No description provided for @colonyCataglyphis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.'**
+  String get colonyCataglyphis;
 }
 
 class _AppLocalizationsDelegate

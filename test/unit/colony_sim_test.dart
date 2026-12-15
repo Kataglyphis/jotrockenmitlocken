@@ -1,0 +1,60 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_page.dart';
+import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_sim.dart';
+
+void main() {
+  test('the colony finds both piles and carries food home by scent', () {
+    final ColonySim sim = newColony();
+    for (int i = 0; i < 1000; i++) {
+      sim.step();
+    }
+    expect(sim.delivered, greaterThan(1000));
+    // Trails form: some cells hold far more food scent than the average.
+    final double peak = sim.foodScent.reduce((a, b) => a > b ? a : b);
+    final double mean =
+        sim.foodScent.reduce((a, b) => a + b) / sim.foodScent.length;
+    expect(peak, greaterThan(mean * 10));
+  });
+
+  test('the same seed walks the same way', () {
+    final ColonySim a = newColony(), b = newColony();
+    for (int i = 0; i < 200; i++) {
+      a.step();
+      b.step();
+    }
+    expect(a.x, b.x);
+    expect(a.y, b.y);
+  });
+
+  test('ants stay on the grid and scent stays in 0..1', () {
+    final ColonySim sim = ColonySim(width: 40, height: 30, ants: 200, seed: 3);
+    for (int i = 0; i < 500; i++) {
+      sim.step();
+    }
+    for (int i = 0; i < sim.antCount; i++) {
+      expect(sim.x[i], inInclusiveRange(0, 40));
+      expect(sim.y[i], inInclusiveRange(0, 30));
+    }
+    for (final double v in sim.homeScent) {
+      expect(v, inInclusiveRange(0, 1));
+    }
+  });
+
+  test('a pile is used up and removed', () {
+    final ColonySim sim = ColonySim(width: 40, height: 30, ants: 300)
+      ..addFood(20, 15, amount: 5);
+    sim.step();
+    expect(sim.food, isEmpty);
+  });
+
+  test('scent pixels are opaque RGBA for every cell', () {
+    final ColonySim sim = newColony();
+    final pixels = scentPixels(
+      sim,
+      ColonyColors.of(ColorScheme.fromSeed(seedColor: Colors.green)),
+    );
+    expect(pixels.length, colonyWidth * colonyHeight * 4);
+    expect(pixels[3], 255);
+  });
+}

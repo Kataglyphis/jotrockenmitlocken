@@ -15,6 +15,7 @@ void main() {
       '/documents',
       '/underTheHood',
       '/neurons',
+      '/colony',
       '/privacyPolicy',
       '/openSourceLicenses',
       '/aiBlog',

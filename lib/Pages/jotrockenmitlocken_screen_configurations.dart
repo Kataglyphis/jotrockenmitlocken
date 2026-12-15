@@ -88,6 +88,7 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
       const SimplePageConfig('/blockEntries'),
       const SqliteTestPageConfig(),
       const SimplePageConfig('/neurons'),
+      const SimplePageConfig('/colony'),
     ];
   }
 }

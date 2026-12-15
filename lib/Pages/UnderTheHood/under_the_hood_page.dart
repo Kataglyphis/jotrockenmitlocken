@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui' show FontFeature;
 
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';

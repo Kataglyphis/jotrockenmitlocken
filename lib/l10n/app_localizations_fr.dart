@@ -185,4 +185,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String neuronsLoadError(String error) {
     return 'Impossible de charger le réseau : $error';
   }
+
+  @override
+  String get colonyTitle => 'Une colonie de fourmis';
+
+  @override
+  String get colonyTry => 'Regarder une colonie fourrager';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture.';
+  }
+
+  @override
+  String get colonyFieldLabel =>
+      'Le terrain des fourmis. Touchez pour poser de la nourriture.';
+
+  @override
+  String get colonyRun => 'Lancer';
+
+  @override
+  String get colonyPause => 'Pause';
+
+  @override
+  String get colonyReset => 'Recommencer';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count morceaux au nid',
+      one: '1 morceau au nid',
+      zero: 'Rien encore au nid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l\'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d\'accueil dessine ce trajet.';
 }

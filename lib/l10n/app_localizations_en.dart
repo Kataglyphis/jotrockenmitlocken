@@ -184,4 +184,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String neuronsLoadError(String error) {
     return 'The net could not be loaded: $error';
   }
+
+  @override
+  String get colonyTitle => 'An ant colony';
+
+  @override
+  String get colonyTry => 'Watch a colony forage';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.';
+  }
+
+  @override
+  String get colonyFieldLabel => 'The ant field. Tap to put down food.';
+
+  @override
+  String get colonyRun => 'Run';
+
+  @override
+  String get colonyPause => 'Pause';
+
+  @override
+  String get colonyReset => 'Start over';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces of food home',
+      one: '1 piece of food home',
+      zero: 'No food home yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.';
 }

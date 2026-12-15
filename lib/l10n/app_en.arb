@@ -107,5 +107,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "colonyTitle": "An ant colony",
+  "colonyTry": "Watch a colony forage",
+  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.",
+  "@colonyIntro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colonyFieldLabel": "The ant field. Tap to put down food.",
+  "colonyRun": "Run",
+  "colonyPause": "Pause",
+  "colonyReset": "Start over",
+  "colonyDelivered": "{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}",
+  "@colonyDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colonyCataglyphis": "Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail."
 }

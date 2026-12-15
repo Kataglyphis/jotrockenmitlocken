@@ -48,5 +48,14 @@
   "neuronsSees": "Ce que voit le réseau",
   "neuronsHidden": "{count} neurones cachés",
   "neuronsGuess": "Il lit",
-  "neuronsLoadError": "Impossible de charger le réseau : {error}"
+  "neuronsLoadError": "Impossible de charger le réseau : {error}",
+  "colonyTitle": "Une colonie de fourmis",
+  "colonyTry": "Regarder une colonie fourrager",
+  "colonyIntro": "{count} fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l'aller, une autre au retour. L'odeur s'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture.",
+  "colonyFieldLabel": "Le terrain des fourmis. Touchez pour poser de la nourriture.",
+  "colonyRun": "Lancer",
+  "colonyPause": "Pause",
+  "colonyReset": "Recommencer",
+  "colonyDelivered": "{count, plural, =0{Rien encore au nid} =1{1 morceau au nid} other{{count} morceaux au nid}}",
+  "colonyCataglyphis": "Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d'accueil dessine ce trajet."
 }

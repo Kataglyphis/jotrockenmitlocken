@@ -6,6 +6,7 @@ import 'package:jotrockenmitlocken/Pages/DataPage/FilmsPage/films_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/GamesPage/games_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/data_page.dart';
 import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
+import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_page.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/home_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
@@ -77,6 +78,10 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
           appAttributes: appAttributes,
         ),
         DigitPage(
+          footer: getFooter(appAttributes),
+          appAttributes: appAttributes,
+        ),
+        ColonyPage(
           footer: getFooter(appAttributes),
           appAttributes: appAttributes,
         ),

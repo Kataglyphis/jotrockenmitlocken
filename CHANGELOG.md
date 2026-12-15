@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-14 (an ant colony)
+- A new page, `/colony`, linked under the home page's title and in the palette: 600 ants find food by scent alone,
+  drawn as trails in the theme's colours. A tap puts down food. Without scent the same colony brings home a
+  fifth as much; a closing paragraph explains why Cataglyphis, the site's namesake, navigates by sky instead.
+
 ### 2026-12-14 (neurons you can touch)
 - A new page, `/neurons`, linked under the home page's title and in the palette: draw a digit and a 784-64-10 net
   reads it in plain Dart, showing what it sees, its 64 hidden activations and every digit's probability.
