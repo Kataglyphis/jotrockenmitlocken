@@ -54,7 +54,7 @@ phase_build_web_wasm() {
   flutter config --enable-web
   fetch_sqlite3_wasm
   # Every engine file from this site, none from Google's CDN (owner, 2026-10-21).
-  flutter_build_web --wasm --no-web-resources-cdn --no-tree-shake-icons
+  flutter_build_web --wasm --no-web-resources-cdn
   fetch_fallback_fonts
   version_web_build
 }
@@ -64,7 +64,7 @@ phase_build_web_canvaskit() {
   # Drop the WASM output so the bundles never mix; no -f, since a missing build/web means the WASM build never ran.
   rm -r "${KATAGLYPHIS_REPO_ROOT}/build/web/"
   fetch_sqlite3_wasm
-  flutter_build_web --no-web-resources-cdn --no-tree-shake-icons
+  flutter_build_web --no-web-resources-cdn
   fetch_fallback_fonts
   version_web_build
 }
@@ -113,6 +113,8 @@ phase_dart_doc() {
   DARTDOC_BUILD_GUIDES=(
     "${KATAGLYPHIS_REPO_ROOT}/docs/getting-started.md|getting-started|Getting started"
     "${KATAGLYPHIS_REPO_ROOT}/docs/publishing-posts.md|publishing-posts|Publishing posts"
+    "${KATAGLYPHIS_REPO_ROOT}/docs/architecture.md|architecture|Architecture"
+    "${KATAGLYPHIS_REPO_ROOT}/docs/ci.md|ci|Continuous integration"
   )
   dartdoc_build_main
 }

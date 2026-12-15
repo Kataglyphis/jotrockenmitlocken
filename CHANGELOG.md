@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-15 (2.4 MB less to load)
+- The web build keeps only the icons the app uses: the four icon fonts shrink from 2.5 MB to 15 KB. The built
+  `.htaccess` also compresses the remaining fonts.
+
 ### 2026-12-15 (found and shared under the right name)
 - Search results and link previews say "Jonas Heinle" instead of the repository's name, with a German description and a
   1200x630 picture of the home page. `robots.txt` and `sitemap.xml` are new.

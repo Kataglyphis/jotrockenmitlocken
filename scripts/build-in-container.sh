@@ -31,9 +31,9 @@ antfrastructure_path linux/scripts/05-frameworks/flutter/setup-flutter.sh >/dev/
 
 BUILD_CMD='bash scripts/setup-sqlite3-wasm.sh && flutter config --enable-web && flutter pub get && (cd third_party/ANThology && flutter pub get)'
 if [ "${BUILD_TARGET}" = "wasm" ]; then
-  BUILD_CMD="${BUILD_CMD} && flutter_build_web --wasm --no-web-resources-cdn --no-tree-shake-icons"
+  BUILD_CMD="${BUILD_CMD} && flutter_build_web --wasm --no-web-resources-cdn"
 else
-  BUILD_CMD="${BUILD_CMD} && flutter_build_web --no-web-resources-cdn --no-tree-shake-icons"
+  BUILD_CMD="${BUILD_CMD} && flutter_build_web --no-web-resources-cdn"
 fi
 
 CONTAINER_CMD="
