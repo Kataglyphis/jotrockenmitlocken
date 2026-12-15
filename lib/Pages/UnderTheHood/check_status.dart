@@ -34,11 +34,14 @@ class CheckStatus extends StatelessWidget {
           color: color,
         ),
         const SizedBox(width: 6),
-        Text(
-          total == 0
-              ? l10n.hoodNoChecks
-              : l10n.hoodChecksLine(repo.checksPassed, total),
-          style: Theme.of(context).textTheme.bodyMedium,
+        // Flexible: in a narrow column the sentence wraps instead of overflowing.
+        Flexible(
+          child: Text(
+            total == 0
+                ? l10n.hoodNoChecks
+                : l10n.hoodChecksLine(repo.checksPassed, total),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ),
       ],
     );
