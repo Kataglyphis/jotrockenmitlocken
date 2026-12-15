@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_sim.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
@@ -147,113 +148,84 @@ class _ColonyPageState extends State<ColonyPage>
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final AppAttributes a = widget.appAttributes;
     final TextTheme text = Theme.of(context).textTheme;
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final double pad = constraints.maxWidth >= 900 ? 56 : 24;
-        return ListView(
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsets.fromLTRB(pad, 48, pad, 48),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Semantics(
-                    header: true,
-                    child: Text(l10n.colonyTitle, style: text.displayMedium),
-                  ),
-                  const SizedBox(height: 16),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 680),
-                    child: Text(
-                      l10n.colonyIntro(_sim.antCount),
-                      style: text.bodyLarge?.copyWith(height: 1.55),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 960),
-                    child: AspectRatio(
-                      aspectRatio: colonyWidth / colonyHeight,
-                      child: LayoutBuilder(
-                        builder: (BuildContext context, BoxConstraints c) {
-                          return Semantics(
-                            label: l10n.colonyFieldLabel,
-                            child: GestureDetector(
-                              onTapUp: (TapUpDetails d) {
-                                _sim.addFood(
-                                  d.localPosition.dx / c.maxWidth * colonyWidth,
-                                  d.localPosition.dy /
-                                      c.maxHeight *
-                                      colonyHeight,
-                                );
-                                _render();
-                              },
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: CustomPaint(
-                                  size: Size.infinite,
-                                  painter: _ColonyPainter(
-                                    sim: _sim,
-                                    scent: () => _scent,
-                                    colors: _colors!,
-                                    repaint: _frame,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 12,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      FilledButton.icon(
-                        onPressed: () => _setRunning(!_running),
-                        icon: Icon(_running ? Icons.pause : Icons.play_arrow),
-                        label: Text(
-                          _running ? l10n.colonyPause : l10n.colonyRun,
+    return ContentPage(
+      appAttributes: widget.appAttributes,
+      footer: widget.footer,
+      title: l10n.colonyTitle,
+      intro: l10n.colonyIntro(_sim.antCount),
+      builder: (BuildContext context, bool _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 960),
+            child: AspectRatio(
+              aspectRatio: colonyWidth / colonyHeight,
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints c) {
+                  return Semantics(
+                    label: l10n.colonyFieldLabel,
+                    child: GestureDetector(
+                      onTapUp: (TapUpDetails d) {
+                        _sim.addFood(
+                          d.localPosition.dx / c.maxWidth * colonyWidth,
+                          d.localPosition.dy / c.maxHeight * colonyHeight,
+                        );
+                        _render();
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: CustomPaint(
+                          size: Size.infinite,
+                          painter: _ColonyPainter(
+                            sim: _sim,
+                            scent: () => _scent,
+                            colors: _colors!,
+                            repaint: _frame,
+                          ),
                         ),
                       ),
-                      OutlinedButton.icon(
-                        onPressed: _reset,
-                        icon: const Icon(Icons.restart_alt),
-                        label: Text(l10n.colonyReset),
-                      ),
-                      ValueListenableBuilder<int>(
-                        valueListenable: _frame,
-                        builder: (BuildContext context, int _, Widget? _) =>
-                            Text(
-                              l10n.colonyDelivered(_sim.delivered),
-                              style: text.titleMedium,
-                            ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 680),
-                    child: Text(
-                      l10n.colonyCataglyphis,
-                      style: text.bodyMedium?.copyWith(height: 1.55),
                     ),
-                  ),
-                ],
+                  );
+                },
               ),
             ),
-            if (!a.appSettings.disableFooter &&
-                !a.showMediumSizeLayout &&
-                !a.showLargeSizeLayout)
-              widget.footer,
-          ],
-        );
-      },
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 16,
+            runSpacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              FilledButton.icon(
+                onPressed: () => _setRunning(!_running),
+                icon: Icon(_running ? Icons.pause : Icons.play_arrow),
+                label: Text(_running ? l10n.colonyPause : l10n.colonyRun),
+              ),
+              OutlinedButton.icon(
+                onPressed: _reset,
+                icon: const Icon(Icons.restart_alt),
+                label: Text(l10n.colonyReset),
+              ),
+              ValueListenableBuilder<int>(
+                valueListenable: _frame,
+                builder: (BuildContext context, int _, Widget? _) => Text(
+                  l10n.colonyDelivered(_sim.delivered),
+                  style: text.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(
+              l10n.colonyCataglyphis,
+              style: text.bodyMedium?.copyWith(height: 1.55),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
