@@ -9,7 +9,7 @@ uniform vec4 uZenith;
 uniform vec4 uHorizon;
 uniform vec4 uSunColor;
 uniform vec4 uStroke;
-uniform float uNight;
+uniform vec4 uRim;
 
 out vec4 fragColor;
 
@@ -85,13 +85,11 @@ void main() {
     color = mix(color, uStroke.rgb, bar * (0.25 + 0.75 * dopCell));
   }
 
-  color *= 1.0 - 0.72 * uNight;
-
   float sunDist = length(p - uSun);
   color = mix(color, uSunColor.rgb, 1.0 - smoothstep(0.045 - aa, 0.045 + aa, sunDist));
 
   float rim = smoothstep(1.0 - 4.0 * aa, 1.0 - aa, r);
-  color = mix(color, uHorizon.rgb, rim * 0.6);
+  color = mix(color, uRim.rgb, rim * 0.6);
 
   fragColor = vec4(color * disc, disc);
 }
