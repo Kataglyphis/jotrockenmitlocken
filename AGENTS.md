@@ -64,7 +64,7 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
   ([architecture.md § Storage](docs/architecture.md#storage)).
 - Run `flutter gen-l10n` after every ARB edit; never hand-edit the generated Dart.
 - Format `git ls-files '*.dart'`, never `.`: a recursive walk format-checks `third_party/ANThology`
-  ([hub § dart format](third_party/ANTfrastructure/docs/code-quality-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
+  ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
 - Add a route as a `(page widget, config)` pair in `getAllPagesWithConfigs`
   ([architecture.md § Pages and routing](docs/architecture.md#pages-and-routing)).
 - Add a bundled third-party file's licence through ANThology's `registerAssetLicense`.
