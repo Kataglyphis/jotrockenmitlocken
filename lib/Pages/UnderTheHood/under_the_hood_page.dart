@@ -159,6 +159,7 @@ class _Ledger extends StatelessWidget {
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= 640;
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             for (final (String value, String label) in rows)
               Padding(

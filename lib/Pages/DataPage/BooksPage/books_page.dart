@@ -31,7 +31,7 @@ class BooksPage extends StatelessWidget {
         appAttributes: appAttributes,
         title: AppLocalizations.of(context)!.books,
         description:
-            "${AppLocalizations.of(context)!.booksDescription}\u{1F63A}",
+            "${AppLocalizations.of(context)!.booksDescription} \u{1F63A}",
         dataFilePath: "assets/data/Buecherliste_gelesen.csv",
       ),
     );

@@ -185,12 +185,6 @@ abstract class AppLocalizations {
   /// **'Rendering Playground'**
   String get renderingPlayground;
 
-  /// No description provided for @follow.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit page'**
-  String get follow;
-
   /// No description provided for @homeIntro.
   ///
   /// In en, this message translates to:
@@ -526,6 +520,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The net reads a {digit} ({share} sure).'**
   String neuronsReads(int digit, String share);
+
+  /// No description provided for @dataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What I read, watch and play, and the sentences that stayed with me.'**
+  String get dataIntro;
+
+  /// No description provided for @sqliteTest.
+  ///
+  /// In en, this message translates to:
+  /// **'SQLite self test'**
+  String get sqliteTest;
+
+  /// No description provided for @sqliteTestDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks sqlite3 in the browser (WASM) with a test query.'**
+  String get sqliteTestDescription;
+
+  /// No description provided for @documentsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'My CV and both theses, to open or download.'**
+  String get documentsIntro;
+
+  /// No description provided for @cvGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'CV, German'**
+  String get cvGerman;
+
+  /// No description provided for @cvEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'CV, English'**
+  String get cvEnglish;
+
+  /// No description provided for @masterThesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Master\'s thesis, English'**
+  String get masterThesis;
+
+  /// No description provided for @masterThesisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Designing User-adaptive Content for Mixed Reality Using Eye and Hand Tracking'**
+  String get masterThesisTitle;
+
+  /// No description provided for @bachelorThesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Bachelor\'s thesis, German'**
+  String get bachelorThesis;
+
+  /// No description provided for @bachelorThesisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporally stable blue noise error distribution in image space for real-time applications'**
+  String get bachelorThesisTitle;
+
+  /// No description provided for @underTheHoodNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineering'**
+  String get underTheHoodNav;
 }
 
 class _AppLocalizationsDelegate

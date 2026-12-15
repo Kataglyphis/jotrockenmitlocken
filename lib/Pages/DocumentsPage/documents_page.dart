@@ -1,69 +1,58 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
-import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Media/Files/file.dart';
-import 'package:anthology/Layout/ResponsiveDesign/single_page.dart';
 import 'package:anthology/Media/Files/file_table.dart';
+import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
-import 'package:anthology/constants.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
-class DocumentPage extends StatefulWidget {
-  final AppAttributes appAttributes;
-  final Footer footer;
+/// The CV in two languages and both theses, to open or download.
+class DocumentPage extends StatelessWidget {
   const DocumentPage({
     super.key,
     required this.appAttributes,
     required this.footer,
   });
 
-  @override
-  State<StatefulWidget> createState() => DocumentPageState();
-}
+  final AppAttributes appAttributes;
+  final Footer footer;
 
-class DocumentPageState extends State<DocumentPage> {
   @override
   Widget build(BuildContext context) {
-    bool isMobileDevice =
-        MediaQuery.of(context).size.width <= narrowScreenWidthThreshold;
-    Locale currentLocale = Localizations.localeOf(context);
-    List<File> docs = [
-      File(
-        baseDir: 'assets/documents/cv/',
-        title: 'CV_Jonas_Heinle_english.pdf',
-        additionalInfo: '~46KB English',
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    return ContentPage(
+      appAttributes: appAttributes,
+      footer: footer,
+      title: l10n.documents,
+      intro: l10n.documentsIntro,
+      builder: (_, _) => FileTable(
+        docs: <File>[
+          File(
+            baseDir: 'assets/documents/cv/',
+            title: 'CV_Jonas_Heinle_german.pdf',
+            label: l10n.cvGerman,
+            additionalInfo: 'PDF, 47 KB',
+          ),
+          File(
+            baseDir: 'assets/documents/cv/',
+            title: 'CV_Jonas_Heinle_english.pdf',
+            label: l10n.cvEnglish,
+            additionalInfo: 'PDF, 46 KB',
+          ),
+          File(
+            baseDir: 'assets/documents/thesis/',
+            title: 'Master_Thesis.pdf',
+            label: l10n.masterThesis,
+            additionalInfo: '${l10n.masterThesisTitle}\nPDF, 47 MB',
+          ),
+          File(
+            baseDir: 'assets/documents/thesis/',
+            title: 'Bachelor_Thesis.pdf',
+            label: l10n.bachelorThesis,
+            additionalInfo: '${l10n.bachelorThesisTitle}\nPDF, 33 MB',
+          ),
+        ],
       ),
-      File(
-        baseDir: 'assets/documents/cv/',
-        title: 'CV_Jonas_Heinle_german.pdf',
-        additionalInfo: '~47KB DE',
-      ),
-      File(
-        baseDir: 'assets/documents/thesis/',
-        title: 'Bachelor_Thesis.pdf',
-        additionalInfo: (isMobileDevice)
-            ? '~33MB'
-            : (currentLocale == const Locale("de"))
-            ? '~33MB DE\nZeitlich stabile blue noise Fehlerverteilung im Bildraum für Echtzeitanwendungen'
-            : '~33MB DE\nTemporally stable blue noise error distribution in image space for real-time applications',
-      ),
-      File(
-        baseDir: 'assets/documents/thesis/',
-        title: 'Master_Thesis.pdf',
-        additionalInfo: (isMobileDevice)
-            ? '~47MB'
-            : (currentLocale == const Locale("de"))
-            ? '~47MB EN\nGestaltung von nutzeradaptiven Inhalten für Mixed Reality mit Hilfe von Eye- und Hand-Tracking'
-            : '~47MB EN\nDesigning User-adaptive Content for Mixed Reality Using Eye and Hand Tracking',
-      ),
-    ];
-    return SinglePage(
-      footer: widget.footer,
-      appAttributes: widget.appAttributes,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      children: [
-        FileTable(docs: docs, title: AppLocalizations.of(context)!.documents),
-      ],
     );
   }
 }

@@ -13,7 +13,6 @@
   "quotationsDescription": "Collection of various quotations I am inspired by or just can laugh about",
   "aiPlayground": "AI Playground",
   "renderingPlayground": "Rendering Playground",
-  "follow": "Visit page",
   "homeIntro": "I write about rendering and machine learning, and keep what comes out of it here.",
   "homeReadBlog": "Read the blog",
   "homeDocuments": "CV and documents",
@@ -173,5 +172,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dataIntro": "What I read, watch and play, and the sentences that stayed with me.",
+  "sqliteTest": "SQLite self test",
+  "sqliteTestDescription": "Checks sqlite3 in the browser (WASM) with a test query.",
+  "documentsIntro": "My CV and both theses, to open or download.",
+  "cvGerman": "CV, German",
+  "cvEnglish": "CV, English",
+  "masterThesis": "Master's thesis, English",
+  "masterThesisTitle": "Designing User-adaptive Content for Mixed Reality Using Eye and Hand Tracking",
+  "bachelorThesis": "Bachelor's thesis, German",
+  "bachelorThesisTitle": "Temporally stable blue noise error distribution in image space for real-time applications",
+  "underTheHoodNav": "Engineering"
 }
