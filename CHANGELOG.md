@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 2026-12-15 (returning visitors get the new site)
+- Browsers kept `flutter_bootstrap.js` and `main.dart.wasm` for a year, though every build reuses the names.
+  `scripts/version-web-build.py` now puts each file's hash into its address. The browser asks for everything else again on
+  every visit.
+
+### 2026-12-15 (the sky disc at night)
+- The bars on the home page's sky disc stay readable at night in the light theme. Sky and bars now dim by different
+  amounts, and a test holds their contrast above 4.5 from day to night in both themes.
+
 ### 2026-12-15 (sqlite3 3.9.3)
 - The hub pin now fetches the 3.9.3 build of `sqlite3.wasm`. `pubspec.yaml` and the lock follow, because the deploy
   fails when they differ.

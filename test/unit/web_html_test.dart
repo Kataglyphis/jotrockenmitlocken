@@ -125,6 +125,14 @@ void main() {
       expect(order, orderedEquals([...order]..sort()));
     });
 
+    test('the bootstrap has the line the versioning step extends', () async {
+      // scripts/version-web-build.py adds the versioned engine folder after it.
+      expect(
+        await File('web/flutter_bootstrap.js').readAsString(),
+        contains('    fontFallbackBaseUrl: "fallback-fonts/",\n'),
+      );
+    });
+
     test('has no inline script, so the CSP needs none', () async {
       final html = await _loadWebIndexHtml();
       expect(RegExp(r'<script>').hasMatch(html), isFalse);

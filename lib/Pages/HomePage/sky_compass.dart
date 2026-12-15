@@ -96,9 +96,10 @@ class _SkyCompassState extends State<SkyCompass> {
                       size: size,
                       painter: _SkyPainter(
                         sun: sun,
-                        night: night,
                         program: _shader,
-                        colors: SkyColors.of(Theme.of(context).colorScheme),
+                        colors: SkyColors.of(
+                          Theme.of(context).colorScheme,
+                        ).atNight(night),
                       ),
                     ),
                   ),
@@ -160,6 +161,7 @@ class SkyColors {
     required this.horizon,
     required this.sun,
     required this.stroke,
+    required this.rim,
   });
 
   factory SkyColors.of(ColorScheme s) => SkyColors(
@@ -167,12 +169,31 @@ class SkyColors {
     horizon: s.secondaryContainer,
     sun: s.primary,
     stroke: s.onPrimaryContainer,
+    rim: s.secondaryContainer,
   );
+
+  /// The same sky with the sun [night] (0 to 1) below the horizon. Sky and bars dim by different amounts, so the bars
+  /// keep their contrast: dark bars (light theme) sink faster than the sky, light bars (dark theme) slower.
+  SkyColors atNight(double night) {
+    final bool darkBars = stroke.computeLuminance() < zenith.computeLuminance();
+    Color dim(Color c, double by) => Color.lerp(c, Colors.black, by * night)!;
+    final double sky = darkBars ? 0.42 : 0.72;
+    return SkyColors(
+      zenith: dim(zenith, sky),
+      horizon: dim(horizon, sky),
+      sun: dim(sun, sky),
+      stroke: dim(stroke, darkBars ? 0.72 : 0.3),
+      rim: rim,
+    );
+  }
 
   final Color zenith;
   final Color horizon;
   final Color sun;
   final Color stroke;
+
+  /// The disc's edge; it stays lit at night, so the disc does not melt into the page.
+  final Color rim;
 
   @override
   bool operator ==(Object other) =>
@@ -180,22 +201,17 @@ class SkyColors {
       other.zenith == zenith &&
       other.horizon == horizon &&
       other.sun == sun &&
-      other.stroke == stroke;
+      other.stroke == stroke &&
+      other.rim == rim;
 
   @override
-  int get hashCode => Object.hash(zenith, horizon, sun, stroke);
+  int get hashCode => Object.hash(zenith, horizon, sun, stroke, rim);
 }
 
 class _SkyPainter extends CustomPainter {
-  _SkyPainter({
-    required this.sun,
-    required this.night,
-    required this.program,
-    required this.colors,
-  });
+  _SkyPainter({required this.sun, required this.program, required this.colors});
 
   final Offset sun;
-  final double night;
   final ui.FragmentProgram? program;
   final SkyColors colors;
 
@@ -230,7 +246,7 @@ class _SkyPainter extends CustomPainter {
     color(colors.horizon);
     color(colors.sun);
     color(colors.stroke);
-    shader.setFloat(i++, night);
+    color(colors.rim);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
@@ -238,8 +254,6 @@ class _SkyPainter extends CustomPainter {
   void _paintFallback(Canvas canvas, Size size) {
     final double radius = size.shortestSide / 2;
     final Offset c = size.center(Offset.zero);
-    final double day = 1 - 0.72 * night;
-    Color dim(Color color) => Color.lerp(Colors.black, color, day)!;
     canvas.drawCircle(
       c,
       radius,
@@ -248,9 +262,9 @@ class _SkyPainter extends CustomPainter {
           c + sun * radius,
           radius * 1.6,
           <Color>[
-            dim(colors.sun.withValues(alpha: 0.9)),
-            dim(colors.horizon),
-            dim(colors.zenith),
+            colors.sun.withValues(alpha: 0.9),
+            colors.horizon,
+            colors.zenith,
           ],
           <double>[0, 0.12, 0.9],
         ),
@@ -265,7 +279,7 @@ class _SkyPainter extends CustomPainter {
         final double dop = degreeOfPolarization(g, sun);
         final Offset t = eVectorInDisc(g, sun) * (_cell * 0.42 * dop * radius);
         final Offset at = c + g * radius;
-        bar.color = dim(colors.stroke).withValues(alpha: 0.25 + 0.6 * dop);
+        bar.color = colors.stroke.withValues(alpha: 0.25 + 0.6 * dop);
         canvas.drawLine(at - t, at + t, bar);
       }
     }
@@ -280,8 +294,5 @@ class _SkyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SkyPainter old) =>
-      old.sun != sun ||
-      old.night != night ||
-      old.program != program ||
-      old.colors != colors;
+      old.sun != sun || old.program != program || old.colors != colors;
 }
