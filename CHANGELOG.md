@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-15 (found and shared under the right name)
+- Search results and link previews say "Jonas Heinle" instead of the repository's name, with a German description and a
+  1200x630 picture of the home page. `robots.txt` and `sitemap.xml` are new.
+
 ### 2026-12-15 (returning visitors get the new site)
 - Browsers kept `flutter_bootstrap.js` and `main.dart.wasm` for a year, though every build reuses the names.
   `scripts/version-web-build.py` now puts each file's hash into its address. The browser asks for everything else again on

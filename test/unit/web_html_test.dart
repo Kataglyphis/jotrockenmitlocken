@@ -96,6 +96,35 @@ void main() {
     });
   });
 
+  group('what search engines and link previews read', () {
+    test('the page is named after its author, not the repository', () async {
+      final html = await _loadWebIndexHtml();
+      final title = RegExp(r'<title>([^<]+)</title>').firstMatch(html)![1]!;
+      expect(title, startsWith('Jonas Heinle'));
+      expect(html, contains('<meta property="og:title" content="$title">'));
+      expect(html, isNot(contains('content="jotrockenmitlocken"')));
+    });
+
+    test('the preview image and the sitemap are served', () async {
+      final html = await _loadWebIndexHtml();
+      const site = 'https://jonasheinle.de/';
+      final image = RegExp(
+        r'property="og:image" content="([^"]+)"',
+      ).firstMatch(html)![1]!;
+      expect(image, startsWith(site));
+      final bytes = File('web/${image.substring(site.length)}').lengthSync();
+      expect(bytes, inInclusiveRange(10000, 300000));
+      expect(
+        File('web/robots.txt').readAsStringSync(),
+        contains('Sitemap: ${site}sitemap.xml'),
+      );
+      expect(
+        File('web/sitemap.xml').readAsStringSync(),
+        contains('<loc>$site</loc>'),
+      );
+    });
+  });
+
   group('web/index.html — the shared shell (ANTfrastructure shared/web/)', () {
     test('a phone gets the viewport, not a 980 px desktop layout', () async {
       expect(
