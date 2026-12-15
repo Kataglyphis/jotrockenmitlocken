@@ -60,7 +60,6 @@ class _ProjectsPageState extends State<ProjectsPage> {
                     project: showcase[i].$1,
                     repo: showcase[i].$2,
                     wide: wide,
-                    lead: i == 0,
                   ),
                 ],
                 const Divider(height: 1),
@@ -88,15 +87,14 @@ class _ProjectRow extends StatelessWidget {
     required this.project,
     required this.repo,
     required this.wide,
-    required this.lead,
   });
 
   final FeaturedProject project;
   final RepoStats repo;
   final bool wide;
 
-  /// The first project: a large image beside the text.
-  final bool lead;
+  /// A project with a live demo shows a large screenshot of it beside the text, the others their logo.
+  bool get lead => project.demo != null;
 
   @override
   Widget build(BuildContext context) {

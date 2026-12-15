@@ -1,60 +1,54 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/about_me_table.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/perfect_day_chart.dart';
-import 'package:anthology/Widgets/skill_table.dart';
-import 'package:anthology/Layout/ResponsiveDesign/one_two_transition_widget.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
+import 'package:anthology/Widgets/skill_table.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/user_settings.dart';
 
-class AboutMePage extends StatefulWidget {
-  final AppAttributes appAttributes;
-  final Footer footer;
+/// Who runs this site: the portrait and the contact beside the perfect day and the skills.
+class AboutMePage extends StatelessWidget {
   const AboutMePage({
     super.key,
     required this.appAttributes,
     required this.footer,
   });
 
-  @override
-  State<StatefulWidget> createState() => AboutMePageState();
-}
-
-class AboutMePageState extends State<AboutMePage> {
-  List<List<Widget>> _createAboutMeChildPages(
-    UserSettings userSettings,
-    BuildContext context,
-  ) {
-    final String aboutMeFile = userSettings.aboutMeFileFor(
-      Localizations.localeOf(context),
-    );
-    List<Widget> childWidgetsLeftPage = [
-      AboutMeTable(userSettings: userSettings),
-    ];
-    List<Widget> childWidgetsRightPage = [
-      const PerfectDay(),
-      const SizedBox(height: 40),
-      SkillTable(aboutMeFile: aboutMeFile, userSettings: userSettings),
-      //widget.footer
-    ];
-
-    return [childWidgetsLeftPage, childWidgetsRightPage];
-  }
+  final AppAttributes appAttributes;
+  final Footer footer;
 
   @override
   Widget build(BuildContext context) {
-    final aboutMePagesLeftRight = _createAboutMeChildPages(
-      widget.appAttributes.userSettings,
-      context,
+    final UserSettings user = appAttributes.userSettings;
+    final Widget person = AboutMeTable(userSettings: user);
+    final Widget facts = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const PerfectDay(),
+        const SizedBox(height: 40),
+        SkillTable(
+          aboutMeFile: user.aboutMeFileFor(Localizations.localeOf(context)),
+          userSettings: user,
+        ),
+      ],
     );
-    return OneTwoTransitionPage(
-      childWidgetsLeftPage: aboutMePagesLeftRight[0],
-      childWidgetsRightPage: aboutMePagesLeftRight[1],
-      appAttributes: widget.appAttributes,
-      footer: widget.footer,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      railAnimation: widget.appAttributes.railAnimation,
+    return ContentPage(
+      appAttributes: appAttributes,
+      footer: footer,
+      builder: (BuildContext context, bool wide) => wide
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(flex: 2, child: person),
+                const SizedBox(width: 64),
+                Expanded(flex: 3, child: facts),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[person, const SizedBox(height: 48), facts],
+            ),
     );
   }
 }

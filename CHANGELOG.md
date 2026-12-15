@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 2026-12-15 (one look on every page)
+- About me, Data, Documents, the tables, the text pages and the 404 page now look like the newer pages: title on the
+  left, quiet lines instead of thick borders, one green. The perfect day is a bar per activity, the skills are tags.
+- On a phone, tables become lists, so nothing is cut off, and the navigation's labels fit on one line.
+- On a desktop the footer takes two lines instead of five.
+- Every project with a live demo shows a large screenshot of it.
+
 ### 2026-12-15 (shared parts come from ANThology)
 - The command palette, the profile reader and the frame of the four newest pages now live in ANThology, where
   OmniAccelerANT can use them too. The page titles are headings for screen readers.

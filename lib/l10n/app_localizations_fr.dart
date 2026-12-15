@@ -54,9 +54,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get renderingPlayground => 'Terrain de jeu de rendu';
 
   @override
-  String get follow => 'Voir la page';
-
-  @override
   String get homeIntro =>
       'J\'écris sur le rendu et l\'apprentissage automatique, et je garde ici ce qui en sort.';
 
@@ -271,4 +268,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String neuronsReads(int digit, String share) {
     return 'Le réseau lit un $digit (sûr à $share).';
   }
+
+  @override
+  String get dataIntro =>
+      'Ce que je lis, regarde et joue, et les phrases qui me sont restées.';
+
+  @override
+  String get sqliteTest => 'Autotest SQLite';
+
+  @override
+  String get sqliteTestDescription =>
+      'Vérifie sqlite3 dans le navigateur (WASM) avec une requête de test.';
+
+  @override
+  String get documentsIntro =>
+      'Mon CV et mes deux mémoires, à ouvrir ou à télécharger.';
+
+  @override
+  String get cvGerman => 'CV, allemand';
+
+  @override
+  String get cvEnglish => 'CV, anglais';
+
+  @override
+  String get masterThesis => 'Mémoire de master, anglais';
+
+  @override
+  String get masterThesisTitle =>
+      'Conception de contenus adaptés à l’utilisateur pour la réalité mixte grâce au suivi des yeux et des mains';
+
+  @override
+  String get bachelorThesis => 'Mémoire de licence, allemand';
+
+  @override
+  String get bachelorThesisTitle =>
+      'Distribution d’erreur en bruit bleu, stable dans le temps, dans l’espace image pour le temps réel';
+
+  @override
+  String get underTheHoodNav => 'Technique';
 }

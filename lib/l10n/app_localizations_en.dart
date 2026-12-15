@@ -54,9 +54,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renderingPlayground => 'Rendering Playground';
 
   @override
-  String get follow => 'Visit page';
-
-  @override
   String get homeIntro =>
       'I write about rendering and machine learning, and keep what comes out of it here.';
 
@@ -268,4 +265,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String neuronsReads(int digit, String share) {
     return 'The net reads a $digit ($share sure).';
   }
+
+  @override
+  String get dataIntro =>
+      'What I read, watch and play, and the sentences that stayed with me.';
+
+  @override
+  String get sqliteTest => 'SQLite self test';
+
+  @override
+  String get sqliteTestDescription =>
+      'Checks sqlite3 in the browser (WASM) with a test query.';
+
+  @override
+  String get documentsIntro => 'My CV and both theses, to open or download.';
+
+  @override
+  String get cvGerman => 'CV, German';
+
+  @override
+  String get cvEnglish => 'CV, English';
+
+  @override
+  String get masterThesis => 'Master\'s thesis, English';
+
+  @override
+  String get masterThesisTitle =>
+      'Designing User-adaptive Content for Mixed Reality Using Eye and Hand Tracking';
+
+  @override
+  String get bachelorThesis => 'Bachelor\'s thesis, German';
+
+  @override
+  String get bachelorThesisTitle =>
+      'Temporally stable blue noise error distribution in image space for real-time applications';
+
+  @override
+  String get underTheHoodNav => 'Engineering';
 }
