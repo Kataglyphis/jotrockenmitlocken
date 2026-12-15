@@ -57,4 +57,21 @@ void main() {
     expect(pixels.length, colonyWidth * colonyHeight * 4);
     expect(pixels[3], 255);
   });
+
+  test('no ant gets stuck along the walls', () {
+    final ColonySim sim = newColony();
+    for (int i = 0; i < 1500; i++) {
+      sim.step();
+    }
+    int atEdge = 0;
+    for (int i = 0; i < sim.antCount; i++) {
+      if (sim.x[i] < 2 ||
+          sim.y[i] < 2 ||
+          sim.x[i] > sim.width - 2 ||
+          sim.y[i] > sim.height - 2) {
+        atEdge++;
+      }
+    }
+    expect(atEdge, lessThan(sim.antCount ~/ 50));
+  });
 }

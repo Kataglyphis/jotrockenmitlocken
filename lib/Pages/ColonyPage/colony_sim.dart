@@ -188,7 +188,6 @@ class ColonySim {
     for (int yy = 0; yy < height; yy++) {
       for (int xx = 0; xx < width; xx++) {
         double sum = 0;
-        int n = 0;
         for (int dy = -1; dy <= 1; dy++) {
           final int sy = yy + dy;
           if (sy < 0 || sy >= height) continue;
@@ -196,11 +195,11 @@ class ColonySim {
             final int sx = xx + dx;
             if (sx < 0 || sx >= width) continue;
             sum += copy[sy * width + sx];
-            n++;
           }
         }
         final int i = yy * width + xx;
-        field[i] = (copy[i] * 0.7 + sum / n * 0.3) * evaporation;
+        // Beyond the edge counts as empty, so scent drains there as everywhere; else walls hold trails.
+        field[i] = (copy[i] * 0.7 + sum / 9 * 0.3) * evaporation;
       }
     }
   }

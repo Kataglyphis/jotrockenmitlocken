@@ -508,6 +508,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The projects could not be loaded: {error}'**
   String projectsLoadError(String error);
+
+  /// No description provided for @neuronsSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw an example'**
+  String get neuronsSample;
+
+  /// No description provided for @neuronsNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing drawn yet.'**
+  String get neuronsNothingYet;
+
+  /// No description provided for @neuronsReads.
+  ///
+  /// In en, this message translates to:
+  /// **'The net reads a {digit} ({share} sure).'**
+  String neuronsReads(int digit, String share);
 }
 
 class _AppLocalizationsDelegate
