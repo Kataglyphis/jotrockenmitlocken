@@ -159,7 +159,7 @@ and its exact Git-mode companion live at `scripts/lib/` per `.antfrastructure-sh
 | Routing | `go_router ^18.0.0` (ANThology's; a dev dependency here for the layout test) |
 | Icons | `cupertino_icons ^2.0.0`, `font_awesome_flutter ^11.0.0` |
 | Localization | `intl ^0.20.2` |
-| Database | `sqlite3 ^3.8.0` (WASM + native; `sqlite3.wasm` is the same release, fetched and untracked) |
+| Database | `sqlite3 ^3.9.3` (WASM + native; `sqlite3.wasm` is the same release, fetched and untracked) |
 | Shared library | `anthology` (local path: `third_party/ANThology`) |
 | Testing | `flutter_test`, `integration_test`, ANThology's dev-only `anthology_test_support` |
 | Charts (in shared repo) | `fl_chart ^1.2.0` |
