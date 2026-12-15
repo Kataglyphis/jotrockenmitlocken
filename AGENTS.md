@@ -47,30 +47,30 @@ upstream, never in the wrapper:
 
 | Wrapper | Delegates to |
 | --- | --- |
-| `scripts/build-in-container.sh` | `linux/scripts/run-in-ci-image.sh` plus the Flutter pin and prologue, or a `FLUTTER_VERSION` override |
+| `scripts/build-in-container.sh` | `third_party/ANTfrastructure/linux/scripts/run-in-ci-image.sh` plus the Flutter pin and prologue, or a `FLUTTER_VERSION` override |
 | `scripts/ci-container-steps.sh` | the phases `web.yml` runs in the image, over `flutter_lane_prepare_env`, `flutter_build_web` and `dartdoc_build_main` |
 | `scripts/run-dart-checks.sh` | shared Flutter format/analyze/test gate (`flutter_checks.sh`) |
 | `scripts/integration-smoke-test.sh` | shared Flutter-web smoke test |
-| `scripts/run-nginx-integration-test.sh` | `linux/webserver/scripts/flutter-nginx-integration-test.sh` (hand-run); builds only without `build/web`, sets the CSP hosts |
+| `scripts/run-nginx-integration-test.sh` | `third_party/ANTfrastructure/linux/webserver/scripts/flutter-nginx-integration-test.sh` (hand-run); builds only without `build/web`, sets the CSP hosts |
 | `scripts/capture_console_errors.py` | shared console-error test over every route; a Google host fails it |
-| `scripts/check-live-site.py` | `linux/scripts/check-live-site.js`, over the routes, posts, reviews and every file of `build/web` |
-| `scripts/run-lint-gates.sh` | `linux/scripts/run-lint-gates.sh` (its header names the gates) |
+| `scripts/check-live-site.py` | `third_party/ANTfrastructure/linux/scripts/check-live-site.js`, over the routes, posts, reviews and every file of `build/web` |
+| `scripts/run-lint-gates.sh` | `third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh` (its header names the gates) |
 | `scripts/setup-sqlite3-wasm.sh` | shared SHA256-verified sqlite3.wasm fetcher |
 | `scripts/renovate-local.sh` | shared Renovate CLI over every manager, pins and `pubspec.yaml` included; CI never applies upgrades |
-| `scripts/sync-webdav-content.sh` | `01-core/python_uv.sh` and `01-core/webdav-download.sh` at the `WEBDAVCLIENT_REF` pin; the secret names, image guard and destination are this repo's |
+| `scripts/sync-webdav-content.sh` | `third_party/ANTfrastructure/linux/scripts/01-core/python_uv.sh` and `third_party/ANTfrastructure/linux/scripts/01-core/webdav-download.sh` at the `WEBDAVCLIENT_REF` pin; the secret names, image guard and destination are this repo's |
 
 | Topic | Where |
 | --- | --- |
-| Wiring this repo to ANTfrastructure | `docs/adopting-in-a-new-project.md` |
+| Wiring this repo to ANTfrastructure | `third_party/ANTfrastructure/docs/adopting-in-a-new-project.md` |
 | Flutter-web smoke + console tests | [webserver README](third_party/ANTfrastructure/linux/webserver/README.md#reusable-flutter-web-helpers) |
 | Browser prerequisites for the console test | [same README](third_party/ANTfrastructure/linux/webserver/README.md#prerequisites-for-the-browser-smoke-test) |
-| Running any command in the family CI image, by hand | `docs/shared-script-libraries.md` § run-in-ci-image.sh |
+| Running any command in the family CI image, by hand | `third_party/ANTfrastructure/docs/shared-script-libraries.md` § run-in-ci-image.sh |
 | Code comments | [Comments](third_party/ANTfrastructure/AGENTS.md#comments-one-line-only-the-why) |
 | Searching with `rg` | [Searching](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/AGENTS.md#searching-the-tree-ripgrep-rg) |
-| CI image reference | `docs/shared-script-libraries.md` § ci-image-ref.sh |
-| Dependency updates (Renovate as a local CLI) | `docs/dependency-updates.md` |
-| The FTP publish action the deploy steps use | `docs/ftp-deploys.md` |
-| The docs site's lane (`build-docs.yml`) | `docs/docs-sites.md` |
+| CI image reference | `third_party/ANTfrastructure/docs/shared-script-libraries.md` § ci-image-ref.sh |
+| Dependency updates (Renovate as a local CLI) | `third_party/ANTfrastructure/docs/dependency-updates.md` |
+| The FTP publish action the deploy steps use | `third_party/ANTfrastructure/docs/ftp-deploys.md` |
+| The docs site's lane (`build-docs.yml`) | `third_party/ANTfrastructure/docs/docs-sites.md` |
 
 Two upstream facts that bite before you reach a doc:
 
@@ -116,7 +116,7 @@ and its exact Git-mode companion live at `scripts/lib/` per `.antfrastructure-sh
 - **The web shell is the hub's.** `web/css/` and `web/javascript/` are copies of ANTfrastructure's
   `shared/web/`, declared in `.antfrastructure-shared.manifest`; the lint gates' `shared-config`
   check fails on any edit here. Change them upstream and run
-  `sync-shared-config.sh --repo-root . --write` ([`shared/web/README.md`](third_party/ANTfrastructure/shared/web/README.md)).
+  `sync-shared-config.sh --repo-root . --write` ([`third_party/ANTfrastructure/shared/web/README.md`](third_party/ANTfrastructure/shared/web/README.md)).
   `web/.htaccess` is the hub's Apache template under this repo's header (a `body` row).
   `index.html` keeps the shell's markup and script order (`test/unit/web_html_test.dart`), and
   `main()` removes the loading overlay with ANThology's `dismissBootOverlay()`: no JavaScript
@@ -159,7 +159,7 @@ and its exact Git-mode companion live at `scripts/lib/` per `.antfrastructure-sh
 | Routing | `go_router ^18.0.0` (ANThology's; a dev dependency here for the layout test) |
 | Icons | `cupertino_icons ^2.0.0`, `font_awesome_flutter ^11.0.0` |
 | Localization | `intl ^0.20.2` |
-| Database | `sqlite3 ^3.8.0` (WASM + native; `web/sqlite3.wasm` is the same release, fetched and untracked) |
+| Database | `sqlite3 ^3.8.0` (WASM + native; `sqlite3.wasm` is the same release, fetched and untracked) |
 | Shared library | `anthology` (local path: `third_party/ANThology`) |
 | Testing | `flutter_test`, `integration_test`, ANThology's dev-only `anthology_test_support` |
 | Charts (in shared repo) | `fl_chart ^1.2.0` |
@@ -168,7 +168,7 @@ and its exact Git-mode companion live at `scripts/lib/` per `.antfrastructure-sh
 ### Gotchas
 
 - **No real content locally:** local runs show the anthology package's bundled sample blog and empty tables until `scripts/sync-webdav-content.sh` populates `assets/` (needs the four WebDAV repository secrets).
-- **SQLite on web:** `bash scripts/setup-sqlite3-wasm.sh` downloads `sqlite3.wasm` into `web/` for web targets; the file is untracked, so run it once before `flutter run -d chrome`. The CI phases that test or build the web app run it themselves. It takes no arguments: the version and its SHA256 come from ANTfrastructure's `linux/scripts/01-core/versions.env` (`SQLITE3_WASM_VERSION`), and the download is verified against it.
+- **SQLite on web:** `bash scripts/setup-sqlite3-wasm.sh` downloads `sqlite3.wasm` into `web/` for web targets; the file is untracked, so run it once before `flutter run -d chrome`. The CI phases that test or build the web app run it themselves. It takes no arguments: the version and its SHA256 come from `third_party/ANTfrastructure/linux/scripts/01-core/versions.env` (`SQLITE3_WASM_VERSION`), and the download is verified against it.
 - **Platform directories:** do not touch `ios/`, `macos/`, `android/`, `windows/`, `linux/` unless asked; they hold platform-specific boilerplate.
 - **Android follows OmniAccelerANT's setup:** AGP 9.4.1, Gradle 9.8.1 and AGP's built-in Kotlin (`android.builtInKotlin=true`, no `kotlin-android` plugin; the KGP in `android/settings.gradle.kts` is declared, never applied, to clear Flutter's Kotlin floor). The image's `/opt/android-sdk` is read-only, so `android/build.gradle.kts` pins compileSdk, build-tools and NDK to what it ships, for every plugin too; Flutter's own NDK default is not in it. No CI lane builds the APK: `flutter build apk --release` in the family image is the check.
 - **Historical Markdown patch notes:** [docs/getting-started.md](docs/getting-started.md#known-issues).

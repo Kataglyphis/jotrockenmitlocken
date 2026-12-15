@@ -38,7 +38,7 @@ the ANThology package):
 
 The owner's details are not in this repository. Name, email, photo, links and skills live in the
 Kataglyphis repository, mounted at `third_party/Kataglyphis`. `lib/profile.dart` reads its
-`profile/profile.json`. Change a detail there, then bump the submodule here.
+`third_party/Kataglyphis/profile/profile.json`. Change a detail there, then bump the submodule here.
 
 - **app settings:** the app name and title. The footer can be disabled; the `supportedLocales`
   field takes these values:
@@ -125,7 +125,7 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. `lib/profile.dart`
 	},
 ```
 
-- The `mediaTitle` must also appear in `assets/data/Buecherliste_gelesen.csv`.
+- The `mediaTitle` must also appear in `Buecherliste_gelesen.csv`. The WebDAV sync puts it in `assets/data/`.
 
 ## Localization
 
