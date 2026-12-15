@@ -66,5 +66,8 @@
   "projectsLiveNote": "Ouvre l'application web sur son propre site.",
   "projectsScreenshot": "Capture d'écran de {name}",
   "projectsLogo": "Logo de {name}",
-  "projectsLoadError": "Impossible de charger les projets : {error}"
+  "projectsLoadError": "Impossible de charger les projets : {error}",
+  "neuronsSample": "Dessiner un exemple",
+  "neuronsNothingYet": "Rien n'est encore dessiné.",
+  "neuronsReads": "Le réseau lit un {digit} (sûr à {share})."
 }

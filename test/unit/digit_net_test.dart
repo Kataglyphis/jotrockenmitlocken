@@ -87,4 +87,12 @@ void main() {
     final Float32List empty = Float32List(784);
     expect(centreOfMassShift(empty), same(empty));
   });
+
+  test('every example the page draws is read as its digit', () async {
+    final (DigitNet net, _) = await loadDigitNet();
+    for (final (int digit, List<List<Offset>> strokes) in sampleDigits) {
+      final Float32List image = strokesToMnist(strokes)!;
+      expect(net.read(image).digit, digit, reason: 'example $digit');
+    }
+  }, testOn: 'vm');
 }

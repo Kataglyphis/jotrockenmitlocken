@@ -160,5 +160,18 @@
         "type": "String"
       }
     }
+  },
+  "neuronsSample": "Draw an example",
+  "neuronsNothingYet": "Nothing drawn yet.",
+  "neuronsReads": "The net reads a {digit} ({share} sure).",
+  "@neuronsReads": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
   }
 }

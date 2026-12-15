@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-15 (polish for the new pages)
+- The colony's scent drains at the walls as it does elsewhere, so ants no longer gather along the edges (none of 600
+  after 1500 steps in three seeds, against up to 285 before); a test holds it.
+- The neurons page puts the answer right under the pad on narrow screens, offers "Draw an example" for keyboard and
+  screen-reader users, and announces each reading as a live region.
+
 ### 2026-12-15 (projects)
 - A new page, `/projects`, in the navigation and the palette: the featured projects from the Kataglyphis profile,
   OmniAccelerANT first with a screenshot and a button to its live web app, each with its description, languages,

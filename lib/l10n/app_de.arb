@@ -66,5 +66,8 @@
   "projectsLiveNote": "Öffnet die Web-App auf ihrer eigenen Seite.",
   "projectsScreenshot": "Bildschirmfoto von {name}",
   "projectsLogo": "Logo von {name}",
-  "projectsLoadError": "Die Projekte ließen sich nicht laden: {error}"
+  "projectsLoadError": "Die Projekte ließen sich nicht laden: {error}",
+  "neuronsSample": "Beispiel zeichnen",
+  "neuronsNothingYet": "Noch nichts gezeichnet.",
+  "neuronsReads": "Das Netz liest eine {digit} ({share} sicher)."
 }

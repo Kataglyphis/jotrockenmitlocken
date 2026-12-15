@@ -258,4 +258,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsLoadError(String error) {
     return 'Die Projekte ließen sich nicht laden: $error';
   }
+
+  @override
+  String get neuronsSample => 'Beispiel zeichnen';
+
+  @override
+  String get neuronsNothingYet => 'Noch nichts gezeichnet.';
+
+  @override
+  String neuronsReads(int digit, String share) {
+    return 'Das Netz liest eine $digit ($share sicher).';
+  }
 }

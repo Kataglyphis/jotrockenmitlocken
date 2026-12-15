@@ -34,6 +34,46 @@ Future<(DigitNet, double)> loadDigitNet([AssetBundle? bundle]) async {
   return (net, (info['int8TestAccuracy'] as num).toDouble());
 }
 
+/// Digits to draw for the visitor, in pad coordinates; also how a keyboard or screen-reader user tries the net.
+const List<(int, List<List<Offset>>)> sampleDigits =
+    <(int, List<List<Offset>>)>[
+      (
+        7,
+        <List<Offset>>[
+          <Offset>[Offset(0.25, 0.2), Offset(0.75, 0.2), Offset(0.45, 0.85)],
+        ],
+      ),
+      (
+        1,
+        <List<Offset>>[
+          <Offset>[Offset(0.42, 0.25), Offset(0.52, 0.15), Offset(0.52, 0.85)],
+        ],
+      ),
+      (
+        4,
+        <List<Offset>>[
+          <Offset>[Offset(0.55, 0.15), Offset(0.25, 0.6), Offset(0.78, 0.6)],
+          <Offset>[Offset(0.62, 0.35), Offset(0.62, 0.88)],
+        ],
+      ),
+      (
+        0,
+        <List<Offset>>[
+          <Offset>[
+            Offset(0.5, 0.15),
+            Offset(0.32, 0.25),
+            Offset(0.27, 0.5),
+            Offset(0.32, 0.75),
+            Offset(0.5, 0.85),
+            Offset(0.68, 0.75),
+            Offset(0.73, 0.5),
+            Offset(0.68, 0.25),
+            Offset(0.5, 0.15),
+          ],
+        ],
+      ),
+    ];
+
 /// "Artificial neurons are almost magic", to try: draw a digit and watch a small net read it, in the browser.
 class DigitPage extends StatefulWidget {
   const DigitPage({
@@ -53,6 +93,7 @@ class _DigitPageState extends State<DigitPage> {
   late final Future<(DigitNet, double)> _net = loadDigitNet();
   final List<List<Offset>> _strokes = <List<Offset>>[];
   DigitReading? _reading;
+  int _nextSample = 0;
 
   void _update(DigitNet net) {
     final Float32List? image = strokesToMnist(_strokes);
@@ -84,10 +125,20 @@ class _DigitPageState extends State<DigitPage> {
                   _strokes.clear();
                   _reading = null;
                 }),
+                sampleLabel: l10n.neuronsSample,
+                onSample: () {
+                  final (_, List<List<Offset>> sample) =
+                      sampleDigits[_nextSample++ % sampleDigits.length];
+                  _strokes
+                    ..clear()
+                    ..addAll(sample.map((List<Offset> s) => s.toList()));
+                  _update(net);
+                },
               );
               final Widget insight = _Insight(
                 reading: _reading,
                 hiddenSize: net.hiddenSize,
+                compact: !wide,
               );
               body = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +170,7 @@ class _DigitPageState extends State<DigitPage> {
                       constraints: const BoxConstraints(maxWidth: 380),
                       child: drawing,
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 24),
                     insight,
                   ],
                 ],
@@ -168,6 +219,8 @@ class _DrawingPad extends StatelessWidget {
     required this.onChanged,
     required this.clearLabel,
     required this.onClear,
+    required this.sampleLabel,
+    required this.onSample,
   });
 
   final List<List<Offset>> strokes;
@@ -175,6 +228,8 @@ class _DrawingPad extends StatelessWidget {
   final VoidCallback onChanged;
   final String clearLabel;
   final VoidCallback onClear;
+  final String sampleLabel;
+  final VoidCallback onSample;
 
   @override
   Widget build(BuildContext context) {
@@ -227,10 +282,21 @@ class _DrawingPad extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: onClear,
-          icon: const Icon(Icons.restart_alt),
-          label: Text(clearLabel),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: <Widget>[
+            OutlinedButton.icon(
+              onPressed: onClear,
+              icon: const Icon(Icons.restart_alt),
+              label: Text(clearLabel),
+            ),
+            TextButton.icon(
+              onPressed: onSample,
+              icon: const Icon(Icons.auto_fix_high_outlined),
+              label: Text(sampleLabel),
+            ),
+          ],
         ),
       ],
     );
@@ -276,10 +342,17 @@ class _StrokePainter extends CustomPainter {
 
 /// What the net sees, its hidden layer, and its answer with every digit's probability.
 class _Insight extends StatelessWidget {
-  const _Insight({required this.reading, required this.hiddenSize});
+  const _Insight({
+    required this.reading,
+    required this.hiddenSize,
+    required this.compact,
+  });
 
   final DigitReading? reading;
   final int hiddenSize;
+
+  /// A narrow screen: the answer first, right under the pad, and smaller grids.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -298,66 +371,78 @@ class _Insight extends StatelessWidget {
         child,
       ],
     );
-    return Wrap(
-      spacing: 40,
-      runSpacing: 32,
-      children: <Widget>[
-        labelled(
-          l10n.neuronsSees,
-          SizedBox.square(
-            dimension: 140,
-            child: CustomPaint(
-              painter: _GridPainter(
-                values: r?.input,
-                columns: 28,
-                low: scheme.surfaceContainerHigh,
-                high: scheme.onSurface,
-              ),
-            ),
+    final double grid = compact ? 112 : 140;
+    final Widget sees = labelled(
+      l10n.neuronsSees,
+      SizedBox.square(
+        dimension: grid,
+        child: CustomPaint(
+          painter: _GridPainter(
+            values: r?.input,
+            columns: 28,
+            low: scheme.surfaceContainerHigh,
+            high: scheme.onSurface,
           ),
         ),
-        labelled(
-          l10n.neuronsHidden(hiddenSize),
-          SizedBox.square(
-            dimension: 140,
-            child: CustomPaint(
-              painter: _GridPainter(
-                values: r?.hidden,
-                columns: 8,
-                gap: 2,
-                low: scheme.surfaceContainerHigh,
-                high: scheme.primary,
-              ),
-            ),
+      ),
+    );
+    final Widget hidden = labelled(
+      l10n.neuronsHidden(hiddenSize),
+      SizedBox.square(
+        dimension: grid,
+        child: CustomPaint(
+          painter: _GridPainter(
+            values: r?.hidden,
+            columns: 8,
+            gap: 2,
+            low: scheme.surfaceContainerHigh,
+            high: scheme.primary,
           ),
         ),
-        SizedBox(
-          width: 300,
-          child: labelled(
-            l10n.neuronsGuess,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  r == null ? '?' : '${r.digit}',
-                  style: text.displayLarge?.copyWith(
-                    fontSize: 96,
-                    fontWeight: FontWeight.w800,
-                    color: scheme.primary,
-                  ),
+      ),
+    );
+    final Widget guess = SizedBox(
+      width: 300,
+      child: labelled(
+        l10n.neuronsGuess,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Semantics(
+              liveRegion: true,
+              label: r == null
+                  ? l10n.neuronsNothingYet
+                  : l10n.neuronsReads(
+                      r.digit,
+                      pct.format(r.probabilities[r.digit]),
+                    ),
+              excludeSemantics: true,
+              child: Text(
+                r == null ? '?' : '${r.digit}',
+                style: text.displayLarge?.copyWith(
+                  fontSize: 96,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.primary,
                 ),
-                for (int d = 0; d < 10; d++)
-                  _ProbabilityRow(
-                    digit: d,
-                    probability: r?.probabilities[d] ?? 0,
-                    best: r?.digit == d,
-                    format: pct,
-                  ),
-              ],
+              ),
             ),
-          ),
+            for (int d = 0; d < 10; d++)
+              _ProbabilityRow(
+                digit: d,
+                probability: r?.probabilities[d] ?? 0,
+                best: r?.digit == d,
+                format: pct,
+              ),
+          ],
         ),
-      ],
+      ),
+    );
+    return Wrap(
+      spacing: compact ? 24 : 40,
+      runSpacing: 32,
+      children: compact
+          ? <Widget>[guess, sees, hidden]
+          : <Widget>[sees, hidden, guess],
     );
   }
 }
