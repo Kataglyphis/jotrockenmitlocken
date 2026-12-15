@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-15 (sqlite3 3.9.3)
+- The hub pin now fetches the 3.9.3 build of `sqlite3.wasm`. `pubspec.yaml` and the lock follow, because the deploy
+  fails when they differ.
+
 ### 2026-12-15 (polish for the new pages)
 - The colony's scent drains at the walls as it does elsewhere, so ants no longer gather along the edges (none of 600
   after 1500 steps in three seeds, against up to 285 before); a test holds it.
