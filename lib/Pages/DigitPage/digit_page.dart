@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
@@ -103,19 +104,26 @@ class _DigitPageState extends State<DigitPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final AppAttributes a = widget.appAttributes;
-    final TextTheme text = Theme.of(context).textTheme;
     final String locale = Localizations.localeOf(context).toString();
     return FutureBuilder<(DigitNet, double)>(
       future: _net,
       builder: (BuildContext context, AsyncSnapshot<(DigitNet, double)> snap) {
-        return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final bool wide = constraints.maxWidth >= 900;
-            final double pad = wide ? 56 : 24;
+        return ContentPage(
+          appAttributes: widget.appAttributes,
+          footer: widget.footer,
+          title: l10n.neuronsTitle,
+          intro: snap.hasData
+              ? l10n.neuronsIntro(
+                  NumberFormat.decimalPercentPattern(
+                    locale: locale,
+                    decimalDigits: 1,
+                  ).format(snap.requireData.$2),
+                )
+              : null,
+          builder: (BuildContext context, bool wide) {
             final Widget body;
             if (snap.hasData) {
-              final (DigitNet net, double accuracy) = snap.requireData;
+              final DigitNet net = snap.requireData.$1;
               final Widget drawing = _DrawingPad(
                 strokes: _strokes,
                 hint: l10n.neuronsDrawHere,
@@ -143,19 +151,6 @@ class _DigitPageState extends State<DigitPage> {
               body = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 680),
-                    child: Text(
-                      l10n.neuronsIntro(
-                        NumberFormat.decimalPercentPattern(
-                          locale: locale,
-                          decimalDigits: 1,
-                        ).format(accuracy),
-                      ),
-                      style: text.bodyLarge?.copyWith(height: 1.55),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
                   if (wide)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,31 +175,7 @@ class _DigitPageState extends State<DigitPage> {
             } else {
               body = const Center(child: CircularProgressIndicator());
             }
-            return ListView(
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.fromLTRB(pad, 48, pad, 48),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.neuronsTitle,
-                          style: text.displayMedium,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      body,
-                    ],
-                  ),
-                ),
-                if (!a.appSettings.disableFooter &&
-                    !a.showMediumSizeLayout &&
-                    !a.showLargeSizeLayout)
-                  widget.footer,
-              ],
-            );
+            return body;
           },
         );
       },

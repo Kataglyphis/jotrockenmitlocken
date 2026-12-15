@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
@@ -43,7 +44,7 @@ class _UnderTheHoodPageState extends State<UnderTheHoodPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final AppAttributes a = widget.appAttributes;
+    final String locale = Localizations.localeOf(context).toString();
     return FutureBuilder<EngineeringStats>(
       future: _stats,
       builder: (BuildContext context, AsyncSnapshot<EngineeringStats> snap) {
@@ -55,28 +56,20 @@ class _UnderTheHoodPageState extends State<UnderTheHoodPage> {
         } else {
           body = const Center(child: CircularProgressIndicator());
         }
-        return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final double pad = constraints.maxWidth >= 840 ? 56 : 24;
-            return ListView(
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.fromLTRB(pad, 48, pad, 48),
-                  child: Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1000),
-                      child: body,
-                    ),
-                  ),
-                ),
-                if (!a.appSettings.disableFooter &&
-                    !a.showMediumSizeLayout &&
-                    !a.showLargeSizeLayout)
-                  widget.footer,
-              ],
-            );
-          },
+        return ContentPage(
+          appAttributes: widget.appAttributes,
+          footer: widget.footer,
+          title: l10n.underTheHood,
+          intro: l10n.hoodIntro,
+          note: snap.hasData
+              ? l10n.hoodAsOf(
+                  DateFormat.yMMMMd(
+                    locale,
+                  ).format(snap.requireData.generatedAt),
+                )
+              : null,
+          maxWidth: 1000,
+          builder: (BuildContext context, bool _) => body,
         );
       },
     );
@@ -98,24 +91,6 @@ class _StatsBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Semantics(
-          header: true,
-          child: Text(l10n.underTheHood, style: text.displayMedium),
-        ),
-        const SizedBox(height: 16),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Text(
-            l10n.hoodIntro,
-            style: text.bodyLarge?.copyWith(height: 1.55),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          l10n.hoodAsOf(DateFormat.yMMMMd(locale).format(stats.generatedAt)),
-          style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: 40),
         _Ledger(
           rows: <(String, String)>[
             (n.format(stats.repositories.length), l10n.hoodRepos),
