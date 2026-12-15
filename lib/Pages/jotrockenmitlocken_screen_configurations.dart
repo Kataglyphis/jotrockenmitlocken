@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/ErrorPage/error_page_stateful_branch_info_provider.dart';
 import 'package:anthology/Pages/Footer/default_footer_pages.dart';
@@ -50,6 +50,18 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
         labelBuilder: (context) => AppLocalizations.of(context)!.documents,
         routingName: '/documents',
       ),
+      GenericNavBarPageConfig(
+        icon: Icons.rocket_launch_outlined,
+        selectedIcon: Icons.rocket_launch,
+        labelBuilder: (context) => AppLocalizations.of(context)!.projectsTitle,
+        routingName: '/projects',
+      ),
+      GenericNavBarPageConfig(
+        icon: Icons.engineering_outlined,
+        selectedIcon: Icons.engineering,
+        labelBuilder: (context) => AppLocalizations.of(context)!.underTheHood,
+        routingName: '/underTheHood',
+      ),
     ];
   }
 
@@ -81,6 +93,8 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
       const SimplePageConfig('/games'),
       const SimplePageConfig('/blockEntries'),
       const SqliteTestPageConfig(),
+      const SimplePageConfig('/neurons'),
+      const SimplePageConfig('/colony'),
     ];
   }
 }

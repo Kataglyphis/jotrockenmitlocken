@@ -13,5 +13,165 @@
   "quotationsDescription": "Collection of various quotations I am inspired by or just can laugh about",
   "aiPlayground": "AI Playground",
   "renderingPlayground": "Rendering Playground",
-  "follow": "Visit page"
+  "follow": "Visit page",
+  "homeIntro": "I write about rendering and machine learning, and keep what comes out of it here.",
+  "homeReadBlog": "Read the blog",
+  "homeDocuments": "CV and documents",
+  "homeEntriesHeading": "From the blog",
+  "homeSourceCode": "Source code",
+  "homeSkyCaption": "The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.",
+  "homeSunNote": "The sun stands where it stands now; the place is a rough guess from your time zone.",
+  "homeSunSlider": "Time of day for the sun",
+  "homePalette": "Search the site",
+  "paletteHint": "Go to a page or open a profile",
+  "paletteNoMatch": "Nothing matches “{query}”.",
+  "@paletteNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "paletteOpenProfile": "Open {name}",
+  "@paletteOpenProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "underTheHood": "Under the hood",
+  "hoodIntro": "These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.",
+  "hoodAsOf": "As of {date}",
+  "@hoodAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hoodRepos": "public repositories, all built and checked by one shared tooling hub",
+  "hoodMutations": "mutations: bugs planted on purpose, each of which some test must catch",
+  "hoodTestSuites": "test suites for the shared build and check tooling alone",
+  "hoodChecks": "CI checks green on the main branches right now",
+  "hoodLanguages": "What the code is made of",
+  "hoodLanguagesNote": "Share of the source of all repositories, as GitHub measures it.",
+  "hoodOther": "Other",
+  "hoodRepositories": "The repositories",
+  "hoodChecksLine": "{passed} of {total} checks green",
+  "@hoodChecksLine": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hoodNoChecks": "no checks on the main branch",
+  "hoodLoadError": "The numbers could not be loaded: {error}",
+  "@hoodLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "neuronsTitle": "Neurons you can touch",
+  "neuronsTry": "Try them yourself",
+  "neuronsIntro": "Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads {accuracy} of the test digits correctly.",
+  "@neuronsIntro": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "neuronsDrawHere": "Draw a digit here",
+  "neuronsClear": "Clear",
+  "neuronsSees": "What the net sees",
+  "neuronsHidden": "{count} hidden neurons",
+  "@neuronsHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "neuronsGuess": "It reads",
+  "neuronsLoadError": "The net could not be loaded: {error}",
+  "@neuronsLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "colonyTitle": "An ant colony",
+  "colonyTry": "Watch a colony forage",
+  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.",
+  "@colonyIntro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colonyFieldLabel": "The ant field. Tap to put down food.",
+  "colonyRun": "Run",
+  "colonyPause": "Pause",
+  "colonyReset": "Start over",
+  "colonyDelivered": "{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}",
+  "@colonyDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colonyCataglyphis": "Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.",
+  "projectsTitle": "Projects",
+  "projectsIntro": "What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.",
+  "projectsTryLive": "Try it live",
+  "projectsDocs": "Documentation",
+  "projectsSource": "Source code",
+  "projectsLiveNote": "Opens the web app on its own site.",
+  "projectsScreenshot": "Screenshot of {name}",
+  "@projectsScreenshot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLogo": "Logo of {name}",
+  "@projectsLogo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLoadError": "The projects could not be loaded: {error}",
+  "@projectsLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "neuronsSample": "Draw an example",
+  "neuronsNothingYet": "Nothing drawn yet.",
+  "neuronsReads": "The net reads a {digit} ({share} sure).",
+  "@neuronsReads": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  }
 }

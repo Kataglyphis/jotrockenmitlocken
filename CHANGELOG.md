@@ -2,6 +2,109 @@
 
 ## Unreleased
 
+### 2026-12-15 (sqlite3 3.9.3)
+- The hub pin now fetches the 3.9.3 build of `sqlite3.wasm`. `pubspec.yaml` and the lock follow, because the deploy
+  fails when they differ.
+
+### 2026-12-15 (polish for the new pages)
+- The colony's scent drains at the walls as it does elsewhere, so ants no longer gather along the edges (none of 600
+  after 1500 steps in three seeds, against up to 285 before); a test holds it.
+- The neurons page puts the answer right under the pad on narrow screens, offers "Draw an example" for keyboard and
+  screen-reader users, and announces each reading as a live region.
+
+### 2026-12-15 (projects)
+- A new page, `/projects`, in the navigation and the palette: the featured projects from the Kataglyphis profile,
+  OmniAccelerANT first with a screenshot and a button to its live web app, each with its description, languages,
+  checks and links to docs and source. BeschleunigerBallett's WebGPU renderer gets a live button too. `scripts/collect_engineering_stats.py` fetches the images and the docs links.
+- The palette now lists "Under the hood", the neurons and the colony too; their entries had not landed.
+
+### 2026-12-15 (the profile comes from Kataglyphis)
+- The owner's name, email, quotation, photo, links and skills come from the Kataglyphis repository, now a
+  submodule at `third_party/Kataglyphis`; `lib/profile.dart` maps its `profile/profile.json` onto ANThology's
+  user settings. `assets/settings/user_settings/` and its skills files are gone.
+
+### 2026-12-14 (an ant colony)
+- A new page, `/colony`, linked under the home page's title and in the palette: 600 ants find food by scent alone,
+  drawn as trails in the theme's colours. A tap puts down food. Without scent the same colony brings home a
+  fifth as much; a closing paragraph explains why Cataglyphis, the site's namesake, navigates by sky instead.
+
+### 2026-12-14 (neurons you can touch)
+- A new page, `/neurons`, linked under the home page's title and in the palette: draw a digit and a 784-64-10 net
+  reads it in plain Dart, showing what it sees, its 64 hidden activations and every digit's probability.
+- `scripts/train_digit_model.py` trains it on MNIST with numpy (97.2 % of the test digits, int8 weights of 51 KB) and
+  writes a fixture the Dart test compares against. The MNIST notice is on the licences page.
+
+### 2026-12-14 (under the hood)
+- A new page, "Under the hood", in the navigation and the palette: the public repositories, the hub's mutations
+  and test suites, the CI checks green on each default branch, and the languages as ranked bars. The numbers come
+  from `scripts/collect_engineering_stats.py`, which `web.yml` runs before each build; imported copies of upstream
+  projects (the onnxruntime mirrors) are left out.
+
+### 2026-12-14 (the real sun and a command palette)
+- The sky compass starts with the sun where it stands now (NOAA's solar position, the place guessed from the
+  time zone, no location asked for); a slider runs the day, and below the horizon the sky turns to night.
+- Ctrl+K or Cmd+K opens a command palette over every page: the pages, the blog entries and the profiles,
+  searchable in the current language. The hero offers it as a button. It comes in through ANThology's new
+  `overlayBuilder` (Kataglyphis/ANThology#20).
+
+### 2026-12-14 (back to the Kataglyphis style)
+- The site uses the Kataglyphis theme and layout again, as it must: the own theme, the Bricolage Grotesque font,
+  its licence and the colour overrides in `web/index.html` are gone. The home page keeps the sky compass and the
+  trail, now in the theme's colours (primary container, secondary container, primary), in light and dark.
+
+### 2026-12-14 (the sky-compass home page)
+- A new home page replaces ANThology's landing page: the name in Bricolage Grotesque, a fisheye of the
+  sky's polarization pattern as a fragment shader whose sun follows the pointer, and the path an ant
+  integrates home drawn once on load (skipped under reduced motion). The blog's entries follow as rows.
+- Its own light and dark theme through ANThology's new `themeBuilder`: zenith blue, sun white, trail gold;
+  the loading screen and the cookie notice take the same colours.
+- `go_router` moves from the dev to the runtime dependencies; the home page navigates with it.
+
+### 2026-12-05 (AGENTS.md held to the family template)
+- `AGENTS.md` § 5 names every workflow and the app; the hub's `agents-drift` gate is on in `web.yml`,
+  `lint-gates.yml` and `scripts/run-lint-gates.sh`, reading the guide list from `quality-report.toml`.
+  `BACKLOG.md` joins the family layout, and the README links it and the changelog.
+
+### 2026-11-28 (the pin suite runs under Pester 6.2.0)
+- `submodule-pins.yml` passes `pester-version: '6.2.0'`, the hub's `:latest` copy, instead of 3.4.0: the hub's
+  `run-pester-suite` runs Pester 5 and later since hub 4b8353a00, and the pin suite asserts with `throw`.
+
+### 2026-11-28 (multi-threaded skwasm again, on Flutter 3.50.1)
+- `web/flutter_bootstrap.js` drops `forceSingleThreadedSkwasm`: the image's Flutter is 3.50.1, whose skwasm worker
+  locks no longer throw `Cannot read properties of undefined (reading 'postMessage')` (flutter/flutter#196127). The
+  develop live check on both dev domains logs a `flaky:` line if it comes back (hub CON150).
+
+### 2026-11-28 (sqlite3 3.8.0, and the wasm is fetched, not tracked)
+- The hub pin 5f8bc07ae fetches the 3.8.0 build of `web/sqlite3.wasm`, and its web-artefacts check holds the
+  lock to the same release, so the deploy failed on the tracked 3.7.1 copy. `pubspec.yaml`'s floor is `^3.8.0`
+  and the lock moves that one entry, as OmniAccelerANT did. The wasm is untracked now (owner decision):
+  `ci-container-steps.sh` fetches it before the Dart checks and both web builds, as do `build-in-container.sh`
+  and `run-nginx-integration-test.sh`. Its `large-files.allow` row goes with it. Run
+  `bash scripts/setup-sqlite3-wasm.sh` once before `flutter run -d chrome`.
+
+### 2026-11-27 (the Linux runner loads libgcc_s before Flutter's unwinder)
+- `linux/CMakeLists.txt` calls the hub's `kataglyphis_flutter_unwinder_first` before it links `flutter`. Flutter
+  3.50's `libflutter_linux_gtk.so` exports LLVM libunwind's `_Unwind_*`, so the first C++ exception in the Linux app
+  would abort it; `libgcc_s.so.1` now leads the runner's NEEDED list (hub failure-modes.md, "A Flutter 3.50 Linux
+  app aborts at its first C++ exception"). The hub pin moves to 5f8bc07ae, which carries the module. No CI lane
+  builds the Linux desktop app, so the hub's `check-flutter-unwinder-order.sh` is not wired in yet.
+
+### 2026-11-24 (AGENTS.md matches the tree)
+- `AGENTS.md` says `develop` runs the live-site check on both dev domains, as `web.yml` has done since 2026-11-20; it
+  said develop had no check. § 5 says the `flutter` and `dart` commands need Flutter on PATH and shows how to run a
+  phase in the family image instead, and the MANDATORY box names the two E2E tests the block already required before a
+  commit. No code changed.
+
+### 2026-11-20 (single-threaded skwasm)
+- `web/flutter_bootstrap.js` sets `forceSingleThreadedSkwasm: true`: the site is cross-origin isolated, so skwasm
+  rendered with web workers, and one of them threw `Cannot read properties of undefined (reading 'postMessage')`
+  (`canvaskit/skwasm.js:33`) on about half of the cold loads in the live check (hub CON150). Flutter's own workaround
+  until the family's Flutter reaches 3.50.1, which fixes multi-threaded skwasm (flutter/flutter#196127).
+
+### 2026-11-20 (the dev domains get the live-site check)
+- `web.yml` runs `check-live-site.py` after each develop upload too: the WASM domain before the CanvasKit build replaces
+  `build/web`, then the dev domain. Their URLs come from the `DEV_WASM_SITE_URL` and `DEV_SITE_URL` secrets (hub CON148).
+
 - Ship the app's own MIT licence in every build and list it on the licences page; pin
   ANThology, whose shell now lists the Roboto font's Apache-2.0 text.
 

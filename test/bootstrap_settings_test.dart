@@ -45,6 +45,20 @@ void main() {
 
       // A network without an icon in ANThology renders as an empty footer button.
       expect(socialNetworksWithoutIcon(userSettings), isEmpty);
+
+      // The owner's details come from the Kataglyphis submodule, and the files they name exist.
+      expect(userSettings.myName, 'Jonas Heinle');
+      expect(userSettings.socialMediaLinksConfig, contains('GitHub'));
+      for (final String path in <String>[
+        userSettings.assetPathImgOfMe!,
+        userSettings.aboutMeFileDe!,
+        userSettings.aboutMeFileEn!,
+        userSettings.aboutMeFileFr!,
+      ]) {
+        expect(path, startsWith('third_party/Kataglyphis/profile/'));
+        final ByteData file = await rootBundle.load(path);
+        expect(file.lengthInBytes, greaterThan(0), reason: path);
+      }
     },
   );
 }

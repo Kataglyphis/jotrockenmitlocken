@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -189,6 +190,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit page'**
   String get follow;
+
+  /// No description provided for @homeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I write about rendering and machine learning, and keep what comes out of it here.'**
+  String get homeIntro;
+
+  /// No description provided for @homeReadBlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the blog'**
+  String get homeReadBlog;
+
+  /// No description provided for @homeDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'CV and documents'**
+  String get homeDocuments;
+
+  /// No description provided for @homeEntriesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'From the blog'**
+  String get homeEntriesHeading;
+
+  /// No description provided for @homeSourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get homeSourceCode;
+
+  /// No description provided for @homeSkyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.'**
+  String get homeSkyCaption;
+
+  /// No description provided for @homeSunNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The sun stands where it stands now; the place is a rough guess from your time zone.'**
+  String get homeSunNote;
+
+  /// No description provided for @homeSunSlider.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day for the sun'**
+  String get homeSunSlider;
+
+  /// No description provided for @homePalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the site'**
+  String get homePalette;
+
+  /// No description provided for @paletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a page or open a profile'**
+  String get paletteHint;
+
+  /// No description provided for @paletteNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”.'**
+  String paletteNoMatch(String query);
+
+  /// No description provided for @paletteOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String paletteOpenProfile(String name);
+
+  /// No description provided for @underTheHood.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the hood'**
+  String get underTheHood;
+
+  /// No description provided for @hoodIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.'**
+  String get hoodIntro;
+
+  /// No description provided for @hoodAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String hoodAsOf(String date);
+
+  /// No description provided for @hoodRepos.
+  ///
+  /// In en, this message translates to:
+  /// **'public repositories, all built and checked by one shared tooling hub'**
+  String get hoodRepos;
+
+  /// No description provided for @hoodMutations.
+  ///
+  /// In en, this message translates to:
+  /// **'mutations: bugs planted on purpose, each of which some test must catch'**
+  String get hoodMutations;
+
+  /// No description provided for @hoodTestSuites.
+  ///
+  /// In en, this message translates to:
+  /// **'test suites for the shared build and check tooling alone'**
+  String get hoodTestSuites;
+
+  /// No description provided for @hoodChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'CI checks green on the main branches right now'**
+  String get hoodChecks;
+
+  /// No description provided for @hoodLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'What the code is made of'**
+  String get hoodLanguages;
+
+  /// No description provided for @hoodLanguagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the source of all repositories, as GitHub measures it.'**
+  String get hoodLanguagesNote;
+
+  /// No description provided for @hoodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get hoodOther;
+
+  /// No description provided for @hoodRepositories.
+  ///
+  /// In en, this message translates to:
+  /// **'The repositories'**
+  String get hoodRepositories;
+
+  /// No description provided for @hoodChecksLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed} of {total} checks green'**
+  String hoodChecksLine(int passed, int total);
+
+  /// No description provided for @hoodNoChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'no checks on the main branch'**
+  String get hoodNoChecks;
+
+  /// No description provided for @hoodLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers could not be loaded: {error}'**
+  String hoodLoadError(String error);
+
+  /// No description provided for @neuronsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Neurons you can touch'**
+  String get neuronsTitle;
+
+  /// No description provided for @neuronsTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try them yourself'**
+  String get neuronsTry;
+
+  /// No description provided for @neuronsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads {accuracy} of the test digits correctly.'**
+  String neuronsIntro(String accuracy);
+
+  /// No description provided for @neuronsDrawHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a digit here'**
+  String get neuronsDrawHere;
+
+  /// No description provided for @neuronsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get neuronsClear;
+
+  /// No description provided for @neuronsSees.
+  ///
+  /// In en, this message translates to:
+  /// **'What the net sees'**
+  String get neuronsSees;
+
+  /// No description provided for @neuronsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hidden neurons'**
+  String neuronsHidden(int count);
+
+  /// No description provided for @neuronsGuess.
+  ///
+  /// In en, this message translates to:
+  /// **'It reads'**
+  String get neuronsGuess;
+
+  /// No description provided for @neuronsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The net could not be loaded: {error}'**
+  String neuronsLoadError(String error);
+
+  /// No description provided for @colonyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An ant colony'**
+  String get colonyTitle;
+
+  /// No description provided for @colonyTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a colony forage'**
+  String get colonyTry;
+
+  /// No description provided for @colonyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.'**
+  String colonyIntro(int count);
+
+  /// No description provided for @colonyFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The ant field. Tap to put down food.'**
+  String get colonyFieldLabel;
+
+  /// No description provided for @colonyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get colonyRun;
+
+  /// No description provided for @colonyPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get colonyPause;
+
+  /// No description provided for @colonyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get colonyReset;
+
+  /// No description provided for @colonyDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}'**
+  String colonyDelivered(int count);
+
+  /// No description provided for @colonyCataglyphis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.'**
+  String get colonyCataglyphis;
+
+  /// No description provided for @projectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsTitle;
+
+  /// No description provided for @projectsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.'**
+  String get projectsIntro;
+
+  /// No description provided for @projectsTryLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it live'**
+  String get projectsTryLive;
+
+  /// No description provided for @projectsDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get projectsDocs;
+
+  /// No description provided for @projectsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get projectsSource;
+
+  /// No description provided for @projectsLiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the web app on its own site.'**
+  String get projectsLiveNote;
+
+  /// No description provided for @projectsScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot of {name}'**
+  String projectsScreenshot(String name);
+
+  /// No description provided for @projectsLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo of {name}'**
+  String projectsLogo(String name);
+
+  /// No description provided for @projectsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be loaded: {error}'**
+  String projectsLoadError(String error);
+
+  /// No description provided for @neuronsSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw an example'**
+  String get neuronsSample;
+
+  /// No description provided for @neuronsNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing drawn yet.'**
+  String get neuronsNothingYet;
+
+  /// No description provided for @neuronsReads.
+  ///
+  /// In en, this message translates to:
+  /// **'The net reads a {digit} ({share} sure).'**
+  String neuronsReads(int digit, String share);
 }
 
 class _AppLocalizationsDelegate

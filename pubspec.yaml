@@ -17,17 +17,20 @@ dependencies:
   anthology:
     path: third_party/ANThology
   cupertino_icons: ^2.0.0
+  # Flutter 3.50 deprecates package:flutter/material.dart; ANThology's widgets take material_ui's types.
+  material_ui: ^1.6.0
+  cupertino_ui: ^1.1.2
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
   font_awesome_flutter: ^11.0.0
-  sqlite3: ^3.7.0
+  sqlite3: ^3.9.3
+  # OmniAccelerANT's constraint; the home page navigates with it, the layout test reads the router ANThology builds.
+  go_router: ^18.0.0
 
 dev_dependencies:
   anthology_test_support:
     path: third_party/ANThology/packages/anthology_test_support
-  # OmniAccelerANT's constraint; the layout test reads the router ANThology builds.
-  go_router: ^18.0.0
   flutter_test:
     sdk: flutter
   integration_test:
@@ -68,8 +71,14 @@ flutter:
     - assets/documents/cv/
     - assets/data/
     - assets/settings/
-    - assets/settings/user_settings/
+    # The owner's details, photo and skills: the Kataglyphis repository is their one source.
+    - third_party/Kataglyphis/profile/
+    - third_party/Kataglyphis/profile/skills/
     - assets/licenses/
+    # The digit net's int8 weights and test accuracy (scripts/train_digit_model.py).
+    - assets/models/
+    # The featured projects' screenshots and logos, fetched by scripts/collect_engineering_stats.py.
+    - assets/projects/
     # The app's own licence, listed on its licences page (lib/project_license.dart).
     - LICENSE
 
@@ -78,5 +87,9 @@ flutter:
     - family: Roboto
       fonts:
         - asset: third_party/ANThology/assets/fonts/Roboto/Roboto-Regular.ttf
+
+  # The home page's sky; lib/Pages/HomePage/sky_compass.dart falls back to a painter without runtime shaders.
+  shaders:
+    - shaders/sky_compass.frag
 
 # The theme's fonts are anthology's, registered as `packages/anthology/<family>`.

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -54,4 +56,217 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get follow => 'Hier geht\'s weiter';
+
+  @override
+  String get homeIntro =>
+      'Ich schreibe über Rendering und maschinelles Lernen und lege hier ab, was dabei entsteht.';
+
+  @override
+  String get homeReadBlog => 'Blog lesen';
+
+  @override
+  String get homeDocuments => 'Lebenslauf und Dokumente';
+
+  @override
+  String get homeEntriesHeading => 'Aus dem Blog';
+
+  @override
+  String get homeSourceCode => 'Quellcode';
+
+  @override
+  String get homeSkyCaption =>
+      'Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben.';
+
+  @override
+  String get homeSunNote =>
+      'Die Sonne steht, wo sie jetzt steht; den Ort schätzt die Seite grob aus deiner Zeitzone.';
+
+  @override
+  String get homeSunSlider => 'Uhrzeit für den Sonnenstand';
+
+  @override
+  String get homePalette => 'Seite durchsuchen';
+
+  @override
+  String get paletteHint => 'Zu einer Seite springen oder ein Profil öffnen';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Nichts passt zu „$query“.';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return '$name öffnen';
+  }
+
+  @override
+  String get underTheHood => 'Unter der Haube';
+
+  @override
+  String get hoodIntro =>
+      'Diese Zahlen entstehen bei jedem Deploy aus GitHub und den gemeinsamen Werkzeugen, nicht aus einem Lebenslauf.';
+
+  @override
+  String hoodAsOf(String date) {
+    return 'Stand: $date';
+  }
+
+  @override
+  String get hoodRepos =>
+      'öffentliche Repositorys, alle von einem gemeinsamen Werkzeug-Hub gebaut und geprüft';
+
+  @override
+  String get hoodMutations =>
+      'Mutationen: absichtlich eingebaute Fehler, von denen jeder einen Test rot machen muss';
+
+  @override
+  String get hoodTestSuites =>
+      'Testsuiten allein für die gemeinsamen Build- und Prüfwerkzeuge';
+
+  @override
+  String get hoodChecks => 'CI-Checks gerade grün auf den Hauptzweigen';
+
+  @override
+  String get hoodLanguages => 'Woraus der Code besteht';
+
+  @override
+  String get hoodLanguagesNote =>
+      'Anteil am Quelltext aller Repositorys, wie GitHub ihn misst.';
+
+  @override
+  String get hoodOther => 'Andere';
+
+  @override
+  String get hoodRepositories => 'Die Repositorys';
+
+  @override
+  String hoodChecksLine(int passed, int total) {
+    return '$passed von $total Checks grün';
+  }
+
+  @override
+  String get hoodNoChecks => 'keine Checks auf dem Hauptzweig';
+
+  @override
+  String hoodLoadError(String error) {
+    return 'Die Zahlen ließen sich nicht laden: $error';
+  }
+
+  @override
+  String get neuronsTitle => 'Neuronen zum Anfassen';
+
+  @override
+  String get neuronsTry => 'Selbst ausprobieren';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Zeichne eine Ziffer. Ein Netz mit 64 versteckten Neuronen liest sie, direkt in deinem Browser, ohne Server. Trainiert wurde es mit scripts/train_digit_model.py auf MNIST; es liest $accuracy der Testziffern richtig.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Hier eine Ziffer zeichnen';
+
+  @override
+  String get neuronsClear => 'Löschen';
+
+  @override
+  String get neuronsSees => 'Was das Netz sieht';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count versteckte Neuronen';
+  }
+
+  @override
+  String get neuronsGuess => 'Es liest';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'Das Netz ließ sich nicht laden: $error';
+  }
+
+  @override
+  String get colonyTitle => 'Eine Ameisenkolonie';
+
+  @override
+  String get colonyTry => 'Einer Kolonie beim Suchen zusehen';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen.';
+  }
+
+  @override
+  String get colonyFieldLabel => 'Das Ameisenfeld. Tippen legt Futter ab.';
+
+  @override
+  String get colonyRun => 'Starten';
+
+  @override
+  String get colonyPause => 'Anhalten';
+
+  @override
+  String get colonyReset => 'Neu beginnen';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stück Futter im Nest',
+      one: '1 Stück Futter im Nest',
+      zero: 'Noch kein Futter im Nest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, die Wüstenameise, nach der diese Seite heißt, macht das nicht. Auf heißem Sand verfliegt Duft in Sekunden. Sie zählt stattdessen ihre Schritte, liest Sonne und polarisierten Himmel und läuft geradewegs heim. Die Startseite zeichnet diese Spur.';
+
+  @override
+  String get projectsTitle => 'Projekte';
+
+  @override
+  String get projectsIntro =>
+      'Was ich in meiner Freizeit baue, alles Open Source. Beschreibungen, Links und CI-Ergebnisse kommen bei jedem Deploy frisch von GitHub.';
+
+  @override
+  String get projectsTryLive => 'Live ausprobieren';
+
+  @override
+  String get projectsDocs => 'Dokumentation';
+
+  @override
+  String get projectsSource => 'Quellcode';
+
+  @override
+  String get projectsLiveNote => 'Öffnet die Web-App auf ihrer eigenen Seite.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Bildschirmfoto von $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo von $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'Die Projekte ließen sich nicht laden: $error';
+  }
+
+  @override
+  String get neuronsSample => 'Beispiel zeichnen';
+
+  @override
+  String get neuronsNothingYet => 'Noch nichts gezeichnet.';
+
+  @override
+  String neuronsReads(int digit, String share) {
+    return 'Das Netz liest eine $digit ($share sicher).';
+  }
 }

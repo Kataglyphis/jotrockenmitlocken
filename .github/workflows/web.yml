@@ -21,6 +21,7 @@ jobs:
       exclude: third_party
       # The freeze files are committed, so CI grades as much as the dev box does.
       ratchets: true
+      agents-drift: true
 
   build:
     name: 🚀 Deploy website on push
@@ -52,6 +53,12 @@ jobs:
             --platform "linux/amd64"
             -e WEBDAV_HOSTNAME -e WEBDAV_USERNAME -e WEBDAV_PASSWORD -e WEBDAV_REMOTE_BASE_PATH -e LOCAL_ASSETS_FOLDER
           script: bash /workspace/scripts/sync-webdav-content.sh
+
+      # The "under the hood" page's numbers; a failed fetch keeps the committed file, so a GitHub hiccup never blocks a deploy.
+      - name: Refresh the engineering numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect_engineering_stats.py || python3 scripts/collect_engineering_stats.py --offline
 
       # Flutter runs only in the image; each phase of scripts/ci-container-steps.sh re-establishes per-container state.
       - name: Dart checks (format, analyze, test)
@@ -109,6 +116,16 @@ jobs:
           password: ${{ secrets.DEV_WASM_PW }}
           local-dir: "./build/web/"
 
+      # Before the CanvasKit build replaces build/web, which the check compares the live files with.
+      - name: 🔎 Live site check (dev wasm domain)
+        if: github.ref == 'refs/heads/develop'
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        env:
+          DEV_WASM_SITE_URL: ${{ secrets.DEV_WASM_SITE_URL }}
+        with:
+          extra-args: --platform "linux/amd64"
+          script: python3 /workspace/scripts/check-live-site.py "$DEV_WASM_SITE_URL"
+
       - name: "Build Web App with canavaskit"
         if: github.ref == 'refs/heads/develop'
         uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
@@ -124,6 +141,15 @@ jobs:
           username: ${{ secrets.DEV_USERNAME }}
           password: ${{ secrets.DEV_PW }}
           local-dir: "./build/web/"
+
+      - name: 🔎 Live site check (dev domain)
+        if: github.ref == 'refs/heads/develop'
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        env:
+          DEV_SITE_URL: ${{ secrets.DEV_SITE_URL }}
+        with:
+          extra-args: --platform "linux/amd64"
+          script: python3 /workspace/scripts/check-live-site.py "$DEV_SITE_URL"
 
   # Frame timings of the Linux profile build against the default branch's last runs; beside build, so it never holds a deploy back.
   perf:
