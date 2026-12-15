@@ -39,5 +39,43 @@
         "type": "String"
       }
     }
+  },
+  "underTheHood": "Under the hood",
+  "hoodIntro": "These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.",
+  "hoodAsOf": "As of {date}",
+  "@hoodAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hoodRepos": "public repositories, all built and checked by one shared tooling hub",
+  "hoodMutations": "mutations: bugs planted on purpose, each of which some test must catch",
+  "hoodTestSuites": "test suites for the shared build and check tooling alone",
+  "hoodChecks": "CI checks green on the main branches right now",
+  "hoodLanguages": "What the code is made of",
+  "hoodLanguagesNote": "Share of the source of all repositories, as GitHub measures it.",
+  "hoodOther": "Other",
+  "hoodRepositories": "The repositories",
+  "hoodChecksLine": "{passed} of {total} checks green",
+  "@hoodChecksLine": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hoodNoChecks": "no checks on the main branch",
+  "hoodLoadError": "The numbers could not be loaded: {error}",
+  "@hoodLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -99,4 +99,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String paletteOpenProfile(String name) {
     return '$name öffnen';
   }
+
+  @override
+  String get underTheHood => 'Unter der Haube';
+
+  @override
+  String get hoodIntro =>
+      'Diese Zahlen entstehen bei jedem Deploy aus GitHub und den gemeinsamen Werkzeugen, nicht aus einem Lebenslauf.';
+
+  @override
+  String hoodAsOf(String date) {
+    return 'Stand: $date';
+  }
+
+  @override
+  String get hoodRepos =>
+      'öffentliche Repositorys, alle von einem gemeinsamen Werkzeug-Hub gebaut und geprüft';
+
+  @override
+  String get hoodMutations =>
+      'Mutationen: absichtlich eingebaute Fehler, von denen jeder einen Test rot machen muss';
+
+  @override
+  String get hoodTestSuites =>
+      'Testsuiten allein für die gemeinsamen Build- und Prüfwerkzeuge';
+
+  @override
+  String get hoodChecks => 'CI-Checks gerade grün auf den Hauptzweigen';
+
+  @override
+  String get hoodLanguages => 'Woraus der Code besteht';
+
+  @override
+  String get hoodLanguagesNote =>
+      'Anteil am Quelltext aller Repositorys, wie GitHub ihn misst.';
+
+  @override
+  String get hoodOther => 'Andere';
+
+  @override
+  String get hoodRepositories => 'Die Repositorys';
+
+  @override
+  String hoodChecksLine(int passed, int total) {
+    return '$passed von $total Checks grün';
+  }
+
+  @override
+  String get hoodNoChecks => 'keine Checks auf dem Hauptzweig';
+
+  @override
+  String hoodLoadError(String error) {
+    return 'Die Zahlen ließen sich nicht laden: $error';
+  }
 }

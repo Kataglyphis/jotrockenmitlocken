@@ -25,5 +25,19 @@
   "homePalette": "Chercher sur le site",
   "paletteHint": "Aller à une page ou ouvrir un profil",
   "paletteNoMatch": "Rien ne correspond à « {query} ».",
-  "paletteOpenProfile": "Ouvrir {name}"
+  "paletteOpenProfile": "Ouvrir {name}",
+  "underTheHood": "Sous le capot",
+  "hoodIntro": "Ces chiffres sont collectés à chaque déploiement depuis GitHub et l'outillage commun, pas écrits dans un CV.",
+  "hoodAsOf": "Au {date}",
+  "hoodRepos": "dépôts publics, tous construits et vérifiés par un même hub d'outillage",
+  "hoodMutations": "mutations : des bogues placés exprès, que chaque fois un test doit détecter",
+  "hoodTestSuites": "suites de tests pour le seul outillage commun de build et de vérification",
+  "hoodChecks": "vérifications CI au vert sur les branches principales",
+  "hoodLanguages": "De quoi le code est fait",
+  "hoodLanguagesNote": "Part du code source de tous les dépôts, mesurée par GitHub.",
+  "hoodOther": "Autres",
+  "hoodRepositories": "Les dépôts",
+  "hoodChecksLine": "{passed} sur {total} vérifications au vert",
+  "hoodNoChecks": "aucune vérification sur la branche principale",
+  "hoodLoadError": "Impossible de charger les chiffres : {error}"
 }

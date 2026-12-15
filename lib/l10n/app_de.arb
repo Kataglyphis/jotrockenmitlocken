@@ -25,5 +25,19 @@
   "homePalette": "Seite durchsuchen",
   "paletteHint": "Zu einer Seite springen oder ein Profil öffnen",
   "paletteNoMatch": "Nichts passt zu „{query}“.",
-  "paletteOpenProfile": "{name} öffnen"
+  "paletteOpenProfile": "{name} öffnen",
+  "underTheHood": "Unter der Haube",
+  "hoodIntro": "Diese Zahlen entstehen bei jedem Deploy aus GitHub und den gemeinsamen Werkzeugen, nicht aus einem Lebenslauf.",
+  "hoodAsOf": "Stand: {date}",
+  "hoodRepos": "öffentliche Repositorys, alle von einem gemeinsamen Werkzeug-Hub gebaut und geprüft",
+  "hoodMutations": "Mutationen: absichtlich eingebaute Fehler, von denen jeder einen Test rot machen muss",
+  "hoodTestSuites": "Testsuiten allein für die gemeinsamen Build- und Prüfwerkzeuge",
+  "hoodChecks": "CI-Checks gerade grün auf den Hauptzweigen",
+  "hoodLanguages": "Woraus der Code besteht",
+  "hoodLanguagesNote": "Anteil am Quelltext aller Repositorys, wie GitHub ihn misst.",
+  "hoodOther": "Andere",
+  "hoodRepositories": "Die Repositorys",
+  "hoodChecksLine": "{passed} von {total} Checks grün",
+  "hoodNoChecks": "keine Checks auf dem Hauptzweig",
+  "hoodLoadError": "Die Zahlen ließen sich nicht laden: {error}"
 }

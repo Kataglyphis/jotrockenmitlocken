@@ -54,6 +54,12 @@ jobs:
             -e WEBDAV_HOSTNAME -e WEBDAV_USERNAME -e WEBDAV_PASSWORD -e WEBDAV_REMOTE_BASE_PATH -e LOCAL_ASSETS_FOLDER
           script: bash /workspace/scripts/sync-webdav-content.sh
 
+      # The "under the hood" page's numbers; a failed fetch keeps the committed file, so a GitHub hiccup never blocks a deploy.
+      - name: Refresh the engineering numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect_engineering_stats.py || python3 scripts/collect_engineering_stats.py --offline
+
       # Flutter runs only in the image; each phase of scripts/ci-container-steps.sh re-establishes per-container state.
       - name: Dart checks (format, analyze, test)
         uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop

@@ -1,0 +1,292 @@
+{
+ "generatedAt": "2026-12-14T20:29:33Z",
+ "hub": {
+  "mutations": 8947,
+  "testSuites": 935
+ },
+ "languages": {
+  "Shell": 10107290,
+  "Python": 9231786,
+  "PowerShell": 7739621,
+  "Rust": 5491574,
+  "C++": 4626661,
+  "Dart": 2173486,
+  "WGSL": 554377,
+  "CMake": 406817,
+  "TeX": 394312,
+  "JavaScript": 354467,
+  "Slang": 309155,
+  "CSS": 55031,
+  "C": 51922,
+  "HTML": 33614,
+  "Lua": 23717,
+  "Dockerfile": 13516,
+  "Kotlin": 13324,
+  "Makefile": 10075,
+  "Batchfile": 6321,
+  "NSIS": 6088,
+  "Java": 4149,
+  "Slim": 4007,
+  "Ruby": 3821,
+  "Swift": 2181,
+  "Objective-C": 2102,
+  "HIP": 154,
+  "Cuda": 152
+ },
+ "repositories": [
+  {
+   "name": "jotrockenmitlocken",
+   "description": "Responsive website supporting WASM, blog posts based on .md files, and many more 🤘🤘🤘",
+   "url": "https://github.com/Kataglyphis/jotrockenmitlocken",
+   "pushedAt": "2026-12-14T20:28:02Z",
+   "languages": {
+    "Dart": 114554,
+    "Shell": 25624,
+    "C++": 24285,
+    "CMake": 18365,
+    "Python": 3432,
+    "HTML": 3419,
+    "CSS": 3222,
+    "JavaScript": 3053,
+    "Swift": 1704,
+    "C": 1425,
+    "Kotlin": 131,
+    "Objective-C": 38
+   },
+   "checks": {
+    "passed": 18,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ANTfrastructure",
+   "description": "Ease your developer life with common reciepes for making infrastructure usage easy 🐜",
+   "url": "https://github.com/Kataglyphis/ANTfrastructure",
+   "pushedAt": "2026-12-14T20:12:34Z",
+   "languages": {
+    "Shell": 8756094,
+    "PowerShell": 6790000,
+    "Python": 4763524,
+    "CMake": 155076,
+    "JavaScript": 141759,
+    "C++": 112474,
+    "Rust": 51322,
+    "C": 31960,
+    "Dockerfile": 11113,
+    "Lua": 10840,
+    "NSIS": 6088,
+    "Slim": 4007,
+    "Batchfile": 3592,
+    "Dart": 3314,
+    "CSS": 3222,
+    "Makefile": 2517,
+    "HTML": 869,
+    "HIP": 154,
+    "Cuda": 152
+   },
+   "checks": {
+    "passed": 1,
+    "failed": 0
+   }
+  },
+  {
+   "name": "BeschleunigerBallett",
+   "description": "🚀 C++23 based acceleration playground. Contains renderer with Vulkan support. Serves as playground for me to test new CMake/C++/Vulkan... features🚀 ",
+   "url": "https://github.com/Kataglyphis/BeschleunigerBallett",
+   "pushedAt": "2026-12-14T20:04:51Z",
+   "languages": {
+    "C++": 3659187,
+    "PowerShell": 187746,
+    "Shell": 102949,
+    "Slang": 71962,
+    "CMake": 49416,
+    "C": 2220
+   },
+   "checks": {
+    "passed": 11,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ANThology",
+   "description": " 🥦 🥦 Build beautiful cross platform UIs fast. This repo enables me to build beautiful UIs in browser, native Linux/Windows/MacOS, Android, Native 🥦 🥦 ",
+   "url": "https://github.com/Kataglyphis/ANThology",
+   "pushedAt": "2026-12-14T20:03:44Z",
+   "languages": {
+    "Dart": 409931,
+    "Shell": 24698,
+    "CSS": 33
+   },
+   "checks": {
+    "passed": 9,
+    "failed": 0
+   }
+  },
+  {
+   "name": "OmniAccelerANT",
+   "description": "Deploy your AI easily on Linux/Windows/iOS/Android/Web with ⚡blazingly⚡ fast inference times and native UI. 🔥",
+   "url": "https://github.com/Kataglyphis/OmniAccelerANT",
+   "pushedAt": "2026-12-14T17:44:23Z",
+   "languages": {
+    "Dart": 1645687,
+    "Shell": 541951,
+    "PowerShell": 369269,
+    "Python": 281449,
+    "C++": 145020,
+    "JavaScript": 139651,
+    "CMake": 88282,
+    "Rust": 19715,
+    "Kotlin": 13193,
+    "C": 4430,
+    "Java": 4149,
+    "HTML": 4088,
+    "Ruby": 3821,
+    "CSS": 3222,
+    "Batchfile": 2441,
+    "Objective-C": 2064,
+    "Swift": 477
+   },
+   "checks": {
+    "passed": 21,
+    "failed": 1
+   }
+  },
+  {
+   "name": "Kataglyphis",
+   "description": "Simply me.",
+   "url": "https://github.com/Kataglyphis/Kataglyphis",
+   "pushedAt": "2026-12-14T16:54:20Z",
+   "languages": {
+    "HTML": 16172,
+    "Shell": 11368
+   },
+   "checks": {
+    "passed": 3,
+    "failed": 0
+   }
+  },
+  {
+   "name": "OxidANT",
+   "description": "🦀 My collecrion of various best practices and how to's for Rust 🦀",
+   "url": "https://github.com/Kataglyphis/OxidANT",
+   "pushedAt": "2026-12-14T16:12:01Z",
+   "languages": {
+    "Rust": 5406887,
+    "WGSL": 554377,
+    "Python": 344305,
+    "Shell": 242346,
+    "Slang": 237193,
+    "PowerShell": 134426,
+    "JavaScript": 69756,
+    "HTML": 9066,
+    "CSS": 1697,
+    "C": 656,
+    "CMake": 425,
+    "Batchfile": 288
+   },
+   "checks": {
+    "passed": 22,
+    "failed": 1
+   }
+  },
+  {
+   "name": "AssetANT",
+   "description": "3D scenes and textures for the Kataglyphis projects, one reproducible archive per release, pinned by SHA-256",
+   "url": "https://github.com/Kataglyphis/AssetANT",
+   "pushedAt": "2026-12-14T14:09:55Z",
+   "languages": {
+    "Python": 84374,
+    "Shell": 28823
+   },
+   "checks": {
+    "passed": 9,
+    "failed": 0
+   }
+  },
+  {
+   "name": "OrchestrANT",
+   "description": "🥨 Python AI prototyping template and package, the family's LLM benchmark lab and its flet frontend 🥨",
+   "url": "https://github.com/Kataglyphis/OrchestrANT",
+   "pushedAt": "2026-12-14T12:38:08Z",
+   "languages": {
+    "Python": 3073468,
+    "PowerShell": 78148,
+    "Shell": 53363,
+    "Rust": 13424,
+    "C": 862
+   },
+   "checks": {
+    "passed": 26,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ModelANT",
+   "description": "ML models for the Kataglyphis projects, built from pinned upstream sources and published as releases",
+   "url": "https://github.com/Kataglyphis/ModelANT",
+   "pushedAt": "2026-12-14T11:51:56Z",
+   "languages": {
+    "Python": 109711,
+    "Shell": 22279
+   },
+   "checks": {
+    "passed": 11,
+    "failed": 0
+   }
+  },
+  {
+   "name": "AccelerANTgine",
+   "description": "☕️ Inference on caffeine boost ☕️",
+   "url": "https://github.com/Kataglyphis/AccelerANTgine",
+   "pushedAt": "2026-12-14T08:00:14Z",
+   "languages": {
+    "C++": 685695,
+    "Shell": 268486,
+    "Python": 197223,
+    "PowerShell": 173934,
+    "CMake": 95253,
+    "C": 10369,
+    "Rust": 226
+   },
+   "checks": {
+    "passed": 19,
+    "failed": 0
+   }
+  },
+  {
+   "name": "DocumANTation",
+   "description": "Everything regarding makeing documentation easy. 📖",
+   "url": "https://github.com/Kataglyphis/DocumANTation",
+   "pushedAt": "2026-12-14T03:18:30Z",
+   "languages": {
+    "TeX": 394312,
+    "Python": 317063,
+    "CSS": 43635,
+    "Shell": 15149,
+    "Lua": 12877,
+    "Makefile": 7558,
+    "Dockerfile": 2403,
+    "JavaScript": 248
+   },
+   "checks": {
+    "passed": 16,
+    "failed": 0
+   }
+  },
+  {
+   "name": "WebDavClient",
+   "description": "🐈 WebDav client for easily download files and folders from your data storage (f.e. cloud, NAS) automatically. Helpful in scenarios like CI to get data from remote. 🐈",
+   "url": "https://github.com/Kataglyphis/WebDavClient",
+   "pushedAt": "2026-12-14T01:39:39Z",
+   "languages": {
+    "Python": 57237,
+    "Shell": 14160,
+    "PowerShell": 6098
+   },
+   "checks": {
+    "passed": 16,
+    "failed": 0
+   }
+  }
+ ]
+}

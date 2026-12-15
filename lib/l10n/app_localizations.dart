@@ -262,6 +262,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {name}'**
   String paletteOpenProfile(String name);
+
+  /// No description provided for @underTheHood.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the hood'**
+  String get underTheHood;
+
+  /// No description provided for @hoodIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.'**
+  String get hoodIntro;
+
+  /// No description provided for @hoodAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String hoodAsOf(String date);
+
+  /// No description provided for @hoodRepos.
+  ///
+  /// In en, this message translates to:
+  /// **'public repositories, all built and checked by one shared tooling hub'**
+  String get hoodRepos;
+
+  /// No description provided for @hoodMutations.
+  ///
+  /// In en, this message translates to:
+  /// **'mutations: bugs planted on purpose, each of which some test must catch'**
+  String get hoodMutations;
+
+  /// No description provided for @hoodTestSuites.
+  ///
+  /// In en, this message translates to:
+  /// **'test suites for the shared build and check tooling alone'**
+  String get hoodTestSuites;
+
+  /// No description provided for @hoodChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'CI checks green on the main branches right now'**
+  String get hoodChecks;
+
+  /// No description provided for @hoodLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'What the code is made of'**
+  String get hoodLanguages;
+
+  /// No description provided for @hoodLanguagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the source of all repositories, as GitHub measures it.'**
+  String get hoodLanguagesNote;
+
+  /// No description provided for @hoodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get hoodOther;
+
+  /// No description provided for @hoodRepositories.
+  ///
+  /// In en, this message translates to:
+  /// **'The repositories'**
+  String get hoodRepositories;
+
+  /// No description provided for @hoodChecksLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed} of {total} checks green'**
+  String hoodChecksLine(int passed, int total);
+
+  /// No description provided for @hoodNoChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'no checks on the main branch'**
+  String get hoodNoChecks;
+
+  /// No description provided for @hoodLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers could not be loaded: {error}'**
+  String hoodLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

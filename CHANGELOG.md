@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-14 (under the hood)
+- A new page, "Under the hood", in the navigation and the palette: the public repositories, the hub's mutations
+  and test suites, the CI checks green on each default branch, and the languages as ranked bars. The numbers come
+  from `scripts/collect_engineering_stats.py`, which `web.yml` runs before each build; imported copies of upstream
+  projects (the onnxruntime mirrors) are left out.
+
 ### 2026-12-14 (the real sun and a command palette)
 - The sky compass starts with the sun where it stands now (NOAA's solar position, the place guessed from the
   time zone, no location asked for); a slider runs the day, and below the horizon the sky turns to night.
