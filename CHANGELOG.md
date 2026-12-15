@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-15 (the first screen in the Kataglyphis colours)
+- The cookie button's white text had a contrast of 1.4 on light green; it now has 6.5. The loading screen, the phone's
+  browser bar and the installed app's start screen take the theme's colours too, instead of mint and blue.
+
 ### 2026-12-15 (2.4 MB less to load)
 - The web build keeps only the icons the app uses: the four icon fonts shrink from 2.5 MB to 15 KB. The built
   `.htaccess` also compresses the remaining fonts.
