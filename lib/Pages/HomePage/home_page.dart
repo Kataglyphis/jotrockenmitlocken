@@ -11,7 +11,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
-import 'package:jotrockenmitlocken/CommandPalette/command_palette.dart';
+import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';

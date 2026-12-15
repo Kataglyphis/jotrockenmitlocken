@@ -2,6 +2,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
@@ -39,15 +40,15 @@ class _ProjectsPageState extends State<ProjectsPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final AppAttributes a = widget.appAttributes;
-    final TextTheme text = Theme.of(context).textTheme;
     return FutureBuilder<EngineeringStats>(
       future: _stats,
       builder: (BuildContext context, AsyncSnapshot<EngineeringStats> snap) {
-        return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final bool wide = constraints.maxWidth >= 900;
-            final double pad = wide ? 56 : 24;
+        return ContentPage(
+          appAttributes: widget.appAttributes,
+          footer: widget.footer,
+          title: l10n.projectsTitle,
+          intro: l10n.projectsIntro,
+          builder: (BuildContext context, bool wide) {
             final List<Widget> body;
             if (snap.hasData) {
               final List<(FeaturedProject, RepoStats)> showcase =
@@ -71,44 +72,9 @@ class _ProjectsPageState extends State<ProjectsPage> {
             } else {
               body = <Widget>[const Center(child: CircularProgressIndicator())];
             }
-            return ListView(
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.fromLTRB(pad, 48, pad, 48),
-                  child: Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1100),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              l10n.projectsTitle,
-                              style: text.displayMedium,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 640),
-                            child: Text(
-                              l10n.projectsIntro,
-                              style: text.bodyLarge?.copyWith(height: 1.55),
-                            ),
-                          ),
-                          const SizedBox(height: 32),
-                          ...body,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                if (!a.appSettings.disableFooter &&
-                    !a.showMediumSizeLayout &&
-                    !a.showLargeSizeLayout)
-                  widget.footer,
-              ],
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: body,
             );
           },
         );
