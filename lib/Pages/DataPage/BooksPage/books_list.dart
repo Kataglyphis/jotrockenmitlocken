@@ -43,7 +43,10 @@ class _BooksListState extends CsvDataListState<Book, BooksList> {
         .map((List e) {
           return Book(
             title: e.elementAt(0).toString(),
-            author: e.elementAt(1).toString(),
+            author: e
+                .elementAt(1)
+                .toString()
+                .replaceAll(RegExp(r',(?=\S)'), ', '),
             isbn: e.elementAt(2).toString(),
             comment: resolveMediaCommentRoute(
               configs,
@@ -60,7 +63,7 @@ class _BooksListState extends CsvDataListState<Book, BooksList> {
     if (isMobileDevice) {
       return [0.4, 0.3, 0.2, 0.3];
     } else {
-      return [0.2, 0.2, 0.2, 0.2];
+      return [0.35, 0.25, 0.2, 0.2];
     }
   }
 

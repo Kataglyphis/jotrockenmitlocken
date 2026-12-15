@@ -1,102 +1,86 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
-import 'package:anthology/Decoration/row_divider.dart';
-import 'package:anthology/Pages/data_page_entry.dart';
-
 import 'package:anthology/Pages/Footer/footer.dart';
-import 'package:anthology/Layout/ResponsiveDesign/one_two_transition_widget.dart';
+import 'package:anthology/Pages/content_page.dart';
+import 'package:anthology/Pages/data_page_entry.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
-class DataPage extends StatefulWidget {
-  final AppAttributes appAttributes;
-  final Footer footer;
+/// The collections: quotations, books, films and games, and the browser's SQLite check.
+class DataPage extends StatelessWidget {
   const DataPage({
     super.key,
     required this.appAttributes,
     required this.footer,
   });
 
-  @override
-  State<StatefulWidget> createState() => DataPageState();
-}
+  final AppAttributes appAttributes;
+  final Footer footer;
 
-class DataPageState extends State<DataPage> {
-  List<List<Widget>> _createLandingPageChildWidgets(BuildContext context) {
-    final sqliteTestLabel =
-        (Localizations.localeOf(context) == const Locale('de'))
-        ? 'SQLite Self-Test'
-        : 'SQLite self test';
-    final sqliteTestDescription =
-        (Localizations.localeOf(context) == const Locale('de'))
-        ? 'Prüft sqlite3 im Browser (WASM) mit einer Test-Query.'
-        : 'Checks sqlite3 in the browser (WASM) with a test query.';
+  static const String _covers = 'packages/anthology/assets/images/Pages/Data';
 
-    List<Widget> childWidgetsLeftPage = [
-      DataPageEntry(
-        label: AppLocalizations.of(context)!.quotations,
-        routerPath: '/quotations',
-        imagePath:
-            'packages/anthology/assets/images/Pages/Data/Quotes_cover.jpg',
-        description: AppLocalizations.of(context)!.quotationsDescription,
-        lastModified: 'babbeln',
-        followLabel: AppLocalizations.of(context)!.follow,
-      ),
-      rowDivider,
-      DataPageEntry(
-        label: AppLocalizations.of(context)!.films,
-        routerPath: '/films',
-        imagePath: 'packages/anthology/assets/images/Pages/Data/Film_cover.jpg',
-        description: AppLocalizations.of(context)!.filmsDescription,
-        lastModified: 'glotze',
-        followLabel: AppLocalizations.of(context)!.follow,
-      ),
-      rowDivider,
-      DataPageEntry(
-        label: sqliteTestLabel,
-        routerPath: '/sqliteTest',
-        imagePath: 'packages/anthology/assets/images/Pages/Data/Book_cover.jpg',
-        description: sqliteTestDescription,
-        lastModified: 'sqlite3',
-        followLabel: AppLocalizations.of(context)!.follow,
-      ),
-      rowDivider,
-    ];
-    List<Widget> childWidgetsRightPage = [
-      DataPageEntry(
-        label: AppLocalizations.of(context)!.books,
-        routerPath: '/books',
-        imagePath: 'packages/anthology/assets/images/Pages/Data/Book_cover.jpg',
-        description: AppLocalizations.of(context)!.booksDescription,
-        lastModified: '.._..',
-        followLabel: AppLocalizations.of(context)!.follow,
-      ),
-      rowDivider,
-      DataPageEntry(
-        label: AppLocalizations.of(context)!.games,
-        routerPath: '/games',
-        imagePath:
-            'packages/anthology/assets/images/Pages/Data/Spiele_cover.jpg',
-        description: AppLocalizations.of(context)!.gamesDescription,
-        lastModified: 'Go rust',
-        followLabel: AppLocalizations.of(context)!.follow,
-      ),
-    ];
-
-    return [childWidgetsLeftPage, childWidgetsRightPage];
-  }
+  List<Widget> _entries(AppLocalizations l10n) => <Widget>[
+    DataPageEntry(
+      label: l10n.quotations,
+      routerPath: '/quotations',
+      imagePath: '$_covers/Quotes_cover.jpg',
+      description: l10n.quotationsDescription,
+      note: 'babbeln',
+    ),
+    DataPageEntry(
+      label: l10n.books,
+      routerPath: '/books',
+      imagePath: '$_covers/Book_cover.jpg',
+      description: l10n.booksDescription,
+    ),
+    DataPageEntry(
+      label: l10n.films,
+      routerPath: '/films',
+      imagePath: '$_covers/Film_cover.jpg',
+      description: l10n.filmsDescription,
+      note: 'glotze',
+    ),
+    DataPageEntry(
+      label: l10n.games,
+      routerPath: '/games',
+      imagePath: '$_covers/Spiele_cover.jpg',
+      description: l10n.gamesDescription,
+      note: 'Go rust',
+    ),
+    DataPageEntry(
+      label: l10n.sqliteTest,
+      routerPath: '/sqliteTest',
+      icon: Icons.storage_outlined,
+      description: l10n.sqliteTestDescription,
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    var homePagesLeftRight = _createLandingPageChildWidgets(context);
-
-    return OneTwoTransitionPage(
-      childWidgetsLeftPage: homePagesLeftRight[0],
-      childWidgetsRightPage: homePagesLeftRight[1],
-      appAttributes: widget.appAttributes,
-      footer: widget.footer,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      railAnimation: widget.appAttributes.railAnimation,
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    return ContentPage(
+      appAttributes: appAttributes,
+      footer: footer,
+      title: l10n.data,
+      intro: l10n.dataIntro,
+      builder: (BuildContext context, _) => LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          const double gap = 24;
+          final bool two = constraints.maxWidth >= 760;
+          return Wrap(
+            spacing: gap,
+            runSpacing: 12,
+            children: <Widget>[
+              for (final Widget entry in _entries(l10n))
+                SizedBox(
+                  width: two
+                      ? (constraints.maxWidth - gap) / 2
+                      : constraints.maxWidth,
+                  child: entry,
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

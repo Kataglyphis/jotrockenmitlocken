@@ -28,7 +28,7 @@ class _FilmsListState extends CsvDataListState<Film, FilmsList> {
         .map(
           (List e) => Film(
             title: e.elementAt(0).toString(),
-            genre: e.elementAt(1).toString(),
+            genre: e.elementAt(1).toString().replaceAll(';', ', '),
             actor: e.elementAt(2).toString(),
             sonstiges: e.elementAt(3).toString(),
           ),
@@ -42,7 +42,7 @@ class _FilmsListState extends CsvDataListState<Film, FilmsList> {
     if (isMobileDevice) {
       return [0.35, 0.3, 0.3, 0.2];
     } else {
-      return [0.2, 0.2, 0.2, 0.2];
+      return [0.35, 0.3, 0.2, 0.15];
     }
   }
 

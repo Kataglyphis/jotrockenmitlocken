@@ -39,7 +39,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get filmsDescription => 'Sehenswerte Filme';
 
   @override
-  String get data => 'Data';
+  String get data => 'Daten';
 
   @override
   String get documents => 'Dokumente';
@@ -53,9 +53,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get renderingPlayground => 'Rendering Spielwiese';
-
-  @override
-  String get follow => 'Hier geht\'s weiter';
 
   @override
   String get homeIntro =>
@@ -269,4 +266,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String neuronsReads(int digit, String share) {
     return 'Das Netz liest eine $digit ($share sicher).';
   }
+
+  @override
+  String get dataIntro =>
+      'Was ich lese, schaue und spiele, und Sätze, die hängen geblieben sind.';
+
+  @override
+  String get sqliteTest => 'SQLite-Selbsttest';
+
+  @override
+  String get sqliteTestDescription =>
+      'Prüft sqlite3 im Browser (WASM) mit einer Testabfrage.';
+
+  @override
+  String get documentsIntro =>
+      'Mein Lebenslauf und beide Abschlussarbeiten, zum Öffnen oder Herunterladen.';
+
+  @override
+  String get cvGerman => 'Lebenslauf, Deutsch';
+
+  @override
+  String get cvEnglish => 'Lebenslauf, Englisch';
+
+  @override
+  String get masterThesis => 'Masterarbeit, Englisch';
+
+  @override
+  String get masterThesisTitle =>
+      'Gestaltung von nutzeradaptiven Inhalten für Mixed Reality mit Hilfe von Eye- und Hand-Tracking';
+
+  @override
+  String get bachelorThesis => 'Bachelorarbeit, Deutsch';
+
+  @override
+  String get bachelorThesisTitle =>
+      'Zeitlich stabile Blue-Noise-Fehlerverteilung im Bildraum für Echtzeitanwendungen';
+
+  @override
+  String get underTheHoodNav => 'Technik';
 }
