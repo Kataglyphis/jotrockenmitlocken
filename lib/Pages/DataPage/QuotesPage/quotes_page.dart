@@ -26,7 +26,7 @@ class QuotesPage extends StatelessWidget {
         )!.entryRedirectText,
         title: AppLocalizations.of(context)!.quotations,
         description:
-            "${AppLocalizations.of(context)!.quotationsDescription}\u{1F63A}",
+            "${AppLocalizations.of(context)!.quotationsDescription} \u{1F63A}",
         dataFilePath: "assets/data/Zitate.csv",
       ),
     );

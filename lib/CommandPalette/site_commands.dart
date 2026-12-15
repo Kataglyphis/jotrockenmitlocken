@@ -5,7 +5,7 @@ import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
-import 'package:jotrockenmitlocken/CommandPalette/command_palette.dart';
+import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Every page of the site and the external profiles, as palette commands in the current language.

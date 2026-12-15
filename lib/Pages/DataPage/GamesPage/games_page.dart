@@ -31,7 +31,7 @@ class GamesPage extends StatelessWidget {
         appAttributes: appAttributes,
         title: AppLocalizations.of(context)!.games,
         description:
-            "${AppLocalizations.of(context)!.gamesDescription}\u{1F63A}",
+            "${AppLocalizations.of(context)!.gamesDescription} \u{1F63A}",
         dataFilePath: "assets/data/Spiele.csv",
       ),
     );

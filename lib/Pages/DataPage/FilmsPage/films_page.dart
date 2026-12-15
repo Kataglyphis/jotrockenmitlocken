@@ -26,7 +26,7 @@ class FilmsPage extends StatelessWidget {
         )!.entryRedirectText,
         title: AppLocalizations.of(context)!.films,
         description:
-            "${AppLocalizations.of(context)!.filmsDescription}\u{1F63A}",
+            "${AppLocalizations.of(context)!.filmsDescription} \u{1F63A}",
         dataFilePath: "assets/data/Filmliste_gesehen.csv",
       ),
     );

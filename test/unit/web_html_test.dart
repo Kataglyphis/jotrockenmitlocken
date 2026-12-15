@@ -4,6 +4,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -140,6 +141,15 @@ void main() {
       expect(html, contains('<div id="background-animation"></div>'));
       expect(html, contains('<div class="loading">'));
       expect(html, contains('<section id="cookie-notice">'));
+    });
+
+    test('the cookie button keeps its white text readable', () async {
+      final hex = RegExp(
+        r'#cookie-consent \{\s*background-color: #([0-9A-F]{6});',
+      ).firstMatch(await _loadWebIndexHtml())![1]!;
+      final background = Color(int.parse('FF$hex', radix: 16));
+      // White's contrast ratio on it; WCAG asks for 4.5.
+      expect(1.05 / (background.computeLuminance() + 0.05), greaterThan(4.5));
     });
 
     test('loads the shell scripts in order, before Flutter', () async {

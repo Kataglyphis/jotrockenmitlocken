@@ -37,7 +37,7 @@ the ANThology package):
 - and the settings directory, with the options for your own needs.
 
 The owner's details are not in this repository. Name, email, photo, links and skills live in the
-Kataglyphis repository, mounted at `third_party/Kataglyphis`. `lib/profile.dart` reads its
+Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads its
 `third_party/Kataglyphis/profile/profile.json`. Change a detail there, then bump the submodule here.
 
 - **app settings:** the app name and title. The footer can be disabled; the `supportedLocales`

@@ -59,7 +59,8 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
       GenericNavBarPageConfig(
         icon: Icons.engineering_outlined,
         selectedIcon: Icons.engineering,
-        labelBuilder: (context) => AppLocalizations.of(context)!.underTheHood,
+        labelBuilder: (context) =>
+            AppLocalizations.of(context)!.underTheHoodNav,
         routingName: '/underTheHood',
       ),
     ];

@@ -8,7 +8,8 @@ the family's lanes run: the hub's
 
 | Workflow | When | What it runs |
 | --- | --- | --- |
-| `web.yml` | Push to `main` or `develop`, never a pull request | Lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
+| `release.yml` | Push to `main` | The version check, `web.yml`, then the tag `v<version>` and its notes. Every merge into `main` needs a new version in `pubspec.yaml` and its CHANGELOG section |
+| `web.yml` | Push to `develop`; `release.yml` calls it on `main` | Lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
 | `lint-gates.yml` | Push and pull request | The hub's lint gates |
 | `python-static.yml` | Push and pull request | The hub's Ruff and ty check |
 | `python-refactor.yml` | By hand | A refactor preview of one Python file; publishes nothing |

@@ -13,7 +13,6 @@
   "quotationsDescription": "Collection de diverses citations qui m'inspirent ou qui me font simplement rire",
   "aiPlayground": "Terrain de jeu IA",
   "renderingPlayground": "Terrain de jeu de rendu",
-  "follow": "Voir la page",
   "homeIntro": "J'écris sur le rendu et l'apprentissage automatique, et je garde ici ce qui en sort.",
   "homeReadBlog": "Lire le blog",
   "homeDocuments": "CV et documents",
@@ -69,5 +68,16 @@
   "projectsLoadError": "Impossible de charger les projets : {error}",
   "neuronsSample": "Dessiner un exemple",
   "neuronsNothingYet": "Rien n'est encore dessiné.",
-  "neuronsReads": "Le réseau lit un {digit} (sûr à {share})."
+  "neuronsReads": "Le réseau lit un {digit} (sûr à {share}).",
+  "dataIntro": "Ce que je lis, regarde et joue, et les phrases qui me sont restées.",
+  "sqliteTest": "Autotest SQLite",
+  "sqliteTestDescription": "Vérifie sqlite3 dans le navigateur (WASM) avec une requête de test.",
+  "documentsIntro": "Mon CV et mes deux mémoires, à ouvrir ou à télécharger.",
+  "cvGerman": "CV, allemand",
+  "cvEnglish": "CV, anglais",
+  "masterThesis": "Mémoire de master, anglais",
+  "masterThesisTitle": "Conception de contenus adaptés à l’utilisateur pour la réalité mixte grâce au suivi des yeux et des mains",
+  "bachelorThesis": "Mémoire de licence, allemand",
+  "bachelorThesisTitle": "Distribution d’erreur en bruit bleu, stable dans le temps, dans l’espace image pour le temps réel",
+  "underTheHoodNav": "Technique"
 }

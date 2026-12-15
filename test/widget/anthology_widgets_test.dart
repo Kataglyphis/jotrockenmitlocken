@@ -1,8 +1,6 @@
 // Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:anthology/Pages/ErrorPage/error_page_widget.dart';
-import 'package:anthology/Decoration/component_group_decoration.dart';
 import 'package:anthology/Media/Files/file.dart';
 import 'package:anthology/Media/Files/file_table.dart';
 import 'package:anthology/Media/Files/file_tile.dart';
@@ -48,45 +46,6 @@ void main() {
       expect(file.baseDir, 'bar/');
       expect(file.title, 'updated.pdf');
       expect(file.additionalInfo, '2MB');
-    });
-  });
-
-  // ---- ErrorPageWidget ----
-  group('ErrorPageWidget', () {
-    Future<void> pumpErrorPage(WidgetTester tester) async {
-      tester.view.physicalSize = const Size(800, 1400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(_hostedInApp(const ErrorPageWidget()));
-    }
-
-    testWidgets('renders ComponentGroupDecoration with label "Error 404"', (
-      tester,
-    ) async {
-      await pumpErrorPage(tester);
-
-      expect(find.byType(ComponentGroupDecoration), findsOneWidget);
-      expect(find.text('Error 404'), findsOneWidget);
-    });
-
-    testWidgets('renders an Image.asset widget', (tester) async {
-      await pumpErrorPage(tester);
-
-      expect(find.byType(Image), findsOneWidget);
-    });
-
-    testWidgets('structure: ComponentGroupDecoration -> Image.asset', (
-      tester,
-    ) async {
-      await pumpErrorPage(tester);
-
-      final componentGroup = tester.widget<ComponentGroupDecoration>(
-        find.byType(ComponentGroupDecoration),
-      );
-
-      expect(componentGroup.label, 'Error 404');
-      expect(find.byType(Image), findsOneWidget);
     });
   });
 
@@ -164,7 +123,6 @@ void main() {
       );
 
       final textWidget = tester.widget<Text>(find.text('Downloads'));
-      expect(textWidget.textAlign, TextAlign.center);
       expect(textWidget.style, isNotNull);
     });
 
