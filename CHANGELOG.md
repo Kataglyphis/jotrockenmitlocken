@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 2026-12-14 (the real sun and a command palette)
+- The sky compass starts with the sun where it stands now (NOAA's solar position, the place guessed from the
+  time zone, no location asked for); a slider runs the day, and below the horizon the sky turns to night.
+- Ctrl+K or Cmd+K opens a command palette over every page: the pages, the blog entries and the profiles,
+  searchable in the current language. The hero offers it as a button. It comes in through ANThology's new
+  `overlayBuilder` (Kataglyphis/ANThology#20).
+
 ### 2026-12-14 (back to the Kataglyphis style)
 - The site uses the Kataglyphis theme and layout again, as it must: the own theme, the Bricolage Grotesque font,
   its licence and the colour overrides in `web/index.html` are gone. The home page keeps the sky compass and the

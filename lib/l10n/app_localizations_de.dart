@@ -76,4 +76,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get homeSkyCaption =>
       'Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben.';
+
+  @override
+  String get homeSunNote =>
+      'Die Sonne steht, wo sie jetzt steht; den Ort schätzt die Seite grob aus deiner Zeitzone.';
+
+  @override
+  String get homeSunSlider => 'Uhrzeit für den Sonnenstand';
+
+  @override
+  String get homePalette => 'Seite durchsuchen';
+
+  @override
+  String get paletteHint => 'Zu einer Seite springen oder ein Profil öffnen';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Nichts passt zu „$query“.';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return '$name öffnen';
+  }
 }

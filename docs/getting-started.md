@@ -48,6 +48,12 @@ runtime shaders. The blog's entries follow in the order of `blog_settings.json`.
 `landingPageAlignment` no longer places them. Every page uses the Kataglyphis theme from ANThology's
 shell. The site sets no theme, font or colour of its own. The disc uses theme colours.
 
+The sun starts where it stands now. `solar_position.dart` computes it with NOAA's formulas. The
+place is a guess from the time zone. The page asks for no location. A slider runs the day.
+
+Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
+the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`.
+
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use
 ANThology's browser actions or native open/save dialogs and show feedback if an action fails.
