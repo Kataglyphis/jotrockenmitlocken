@@ -96,4 +96,48 @@ void main() {
       isA<Map<String, dynamic>>(),
     );
   }, testOn: 'vm');
+
+  test('featured projects keep their order and drop one GitHub lost', () {
+    final EngineeringStats s = EngineeringStats.fromJson(<String, dynamic>{
+      'generatedAt': '2026-12-14T20:00:00Z',
+      'hub': <String, int>{'mutations': 1, 'testSuites': 1},
+      'languages': <String, int>{},
+      'repositories': <Map<String, dynamic>>[
+        _repo('A', <String, int>{}, 1, 0),
+        <String, dynamic>{
+          ..._repo('B', <String, int>{}, 1, 0),
+          'homepage': 'https://b.example.org/',
+        },
+      ],
+      'featured': <Map<String, String>>[
+        <String, String>{
+          'repo': 'B',
+          'image': 'assets/projects/B.png',
+          'demo': 'https://b.example.org/app/',
+        },
+        <String, String>{'repo': 'Gone'},
+        <String, String>{'repo': 'A'},
+      ],
+    });
+    expect(s.showcase.map((p) => p.$1.repo), <String>['B', 'A']);
+    expect(s.showcase.first.$1.demo, 'https://b.example.org/app/');
+    expect(s.showcase.first.$2.homepage, 'https://b.example.org/');
+    expect(s.showcase.last.$1.image, isNull);
+    expect(s.showcase.last.$2.homepage, isEmpty);
+  });
+
+  test('an older file without featured projects still parses', () {
+    expect(stats.featured, isEmpty);
+    expect(stats.showcase, isEmpty);
+  });
+
+  test('the bundled showcase has images that exist', () async {
+    final EngineeringStats real = await loadEngineeringStats();
+    expect(real.showcase, isNotEmpty);
+    for (final (FeaturedProject f, _) in real.showcase) {
+      if (f.image == null) continue;
+      final ByteData data = await rootBundle.load(f.image!);
+      expect(data.lengthInBytes, greaterThan(0), reason: f.image);
+    }
+  }, testOn: 'vm');
 }

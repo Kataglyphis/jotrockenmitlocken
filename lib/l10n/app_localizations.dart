@@ -454,6 +454,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.'**
   String get colonyCataglyphis;
+
+  /// No description provided for @projectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsTitle;
+
+  /// No description provided for @projectsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.'**
+  String get projectsIntro;
+
+  /// No description provided for @projectsTryLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it live'**
+  String get projectsTryLive;
+
+  /// No description provided for @projectsDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get projectsDocs;
+
+  /// No description provided for @projectsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get projectsSource;
+
+  /// No description provided for @projectsLiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the web app on its own site.'**
+  String get projectsLiveNote;
+
+  /// No description provided for @projectsScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot of {name}'**
+  String projectsScreenshot(String name);
+
+  /// No description provided for @projectsLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo of {name}'**
+  String projectsLogo(String name);
+
+  /// No description provided for @projectsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The projects could not be loaded: {error}'**
+  String projectsLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

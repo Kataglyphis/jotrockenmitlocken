@@ -57,5 +57,14 @@
   "colonyPause": "Pause",
   "colonyReset": "Recommencer",
   "colonyDelivered": "{count, plural, =0{Rien encore au nid} =1{1 morceau au nid} other{{count} morceaux au nid}}",
-  "colonyCataglyphis": "Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d'accueil dessine ce trajet."
+  "colonyCataglyphis": "Cataglyphis, la fourmi du désert qui a donné son nom à ce site, ne fait pas cela. Sur le sable brûlant, l'odeur disparaît en quelques secondes. Elle compte ses pas, lit le soleil et le ciel polarisé, et rentre tout droit. La page d'accueil dessine ce trajet.",
+  "projectsTitle": "Projets",
+  "projectsIntro": "Ce que je construis pendant mon temps libre, tout en open source. Les descriptions, liens et résultats de CI viennent de GitHub à chaque déploiement.",
+  "projectsTryLive": "Essayer en direct",
+  "projectsDocs": "Documentation",
+  "projectsSource": "Code source",
+  "projectsLiveNote": "Ouvre l'application web sur son propre site.",
+  "projectsScreenshot": "Capture d'écran de {name}",
+  "projectsLogo": "Logo de {name}",
+  "projectsLoadError": "Impossible de charger les projets : {error}"
 }

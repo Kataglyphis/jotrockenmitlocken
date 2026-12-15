@@ -51,6 +51,12 @@ class JotrockenmitLockenScreenConfigurations extends ScreenConfigurations
         routingName: '/documents',
       ),
       GenericNavBarPageConfig(
+        icon: Icons.rocket_launch_outlined,
+        selectedIcon: Icons.rocket_launch,
+        labelBuilder: (context) => AppLocalizations.of(context)!.projectsTitle,
+        routingName: '/projects',
+      ),
+      GenericNavBarPageConfig(
         icon: Icons.engineering_outlined,
         selectedIcon: Icons.engineering,
         labelBuilder: (context) => AppLocalizations.of(context)!.underTheHood,

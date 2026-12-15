@@ -223,4 +223,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get colonyCataglyphis =>
       'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.';
+
+  @override
+  String get projectsTitle => 'Projects';
+
+  @override
+  String get projectsIntro =>
+      'What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.';
+
+  @override
+  String get projectsTryLive => 'Try it live';
+
+  @override
+  String get projectsDocs => 'Documentation';
+
+  @override
+  String get projectsSource => 'Source code';
+
+  @override
+  String get projectsLiveNote => 'Opens the web app on its own site.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Screenshot of $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo of $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'The projects could not be loaded: $error';
+  }
 }

@@ -8,6 +8,7 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
@@ -292,17 +293,8 @@ class _RepoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
-    final bool dark = scheme.brightness == Brightness.dark;
-    final int total = repo.checksPassed + repo.checksFailed;
-    final bool green = total > 0 && repo.checksFailed == 0;
-    final Color statusColor = total == 0
-        ? scheme.onSurfaceVariant
-        : green
-        ? (dark ? const Color(0xFF7FD69A) : const Color(0xFF1B6B36))
-        : scheme.error;
     final Uri uri = Uri.parse(repo.url);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 18),
@@ -335,27 +327,7 @@ class _RepoRow extends StatelessWidget {
                   color: scheme.onSurfaceVariant,
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    total == 0
-                        ? Icons.remove_circle_outline
-                        : green
-                        ? Icons.check_circle_outline
-                        : Icons.error_outline,
-                    size: 18,
-                    color: statusColor,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    total == 0
-                        ? l10n.hoodNoChecks
-                        : l10n.hoodChecksLine(repo.checksPassed, total),
-                    style: text.bodyMedium,
-                  ),
-                ],
-              ),
+              CheckStatus(repo: repo),
             ],
           ),
         ],

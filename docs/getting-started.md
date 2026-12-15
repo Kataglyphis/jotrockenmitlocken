@@ -70,6 +70,10 @@ The page "An ant colony" (`/colony`) runs 600 ants in plain Dart. The model is i
 straight to what it sees close by. Scent fades and blurs, so only busy trails last. The page starts
 paused when the system asks for less motion. A tap puts down food.
 
+The page "Projects" (`/projects`) shows the featured projects. The Kataglyphis profile lists them
+in `profile/projects.json`. The collector fetches each image into `assets/projects/`. Names,
+descriptions, docs links and checks come from GitHub. OmniAccelerANT links to its live web app.
+
 Changing language, theme or window size keeps the current route and page state. Localized
 Markdown and skills reload their selected asset without remounting the page. File buttons use
 ANThology's browser actions or native open/save dialogs and show feedback if an action fails.
