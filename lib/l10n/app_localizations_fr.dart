@@ -152,4 +152,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String hoodLoadError(String error) {
     return 'Impossible de charger les chiffres : $error';
   }
+
+  @override
+  String get neuronsTitle => 'Des neurones à toucher';
+
+  @override
+  String get neuronsTry => 'Essayez vous-même';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Dessinez un chiffre. Un réseau de 64 neurones cachés le lit, directement dans votre navigateur, sans serveur. Il a été entraîné avec scripts/train_digit_model.py sur MNIST et lit correctement $accuracy des chiffres de test.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Dessinez un chiffre ici';
+
+  @override
+  String get neuronsClear => 'Effacer';
+
+  @override
+  String get neuronsSees => 'Ce que voit le réseau';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count neurones cachés';
+  }
+
+  @override
+  String get neuronsGuess => 'Il lit';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'Impossible de charger le réseau : $error';
+  }
 }

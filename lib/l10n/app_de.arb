@@ -39,5 +39,14 @@
   "hoodRepositories": "Die Repositorys",
   "hoodChecksLine": "{passed} von {total} Checks grün",
   "hoodNoChecks": "keine Checks auf dem Hauptzweig",
-  "hoodLoadError": "Die Zahlen ließen sich nicht laden: {error}"
+  "hoodLoadError": "Die Zahlen ließen sich nicht laden: {error}",
+  "neuronsTitle": "Neuronen zum Anfassen",
+  "neuronsTry": "Selbst ausprobieren",
+  "neuronsIntro": "Zeichne eine Ziffer. Ein Netz mit 64 versteckten Neuronen liest sie, direkt in deinem Browser, ohne Server. Trainiert wurde es mit scripts/train_digit_model.py auf MNIST; es liest {accuracy} der Testziffern richtig.",
+  "neuronsDrawHere": "Hier eine Ziffer zeichnen",
+  "neuronsClear": "Löschen",
+  "neuronsSees": "Was das Netz sieht",
+  "neuronsHidden": "{count} versteckte Neuronen",
+  "neuronsGuess": "Es liest",
+  "neuronsLoadError": "Das Netz ließ sich nicht laden: {error}"
 }

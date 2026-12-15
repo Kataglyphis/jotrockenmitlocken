@@ -346,6 +346,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The numbers could not be loaded: {error}'**
   String hoodLoadError(String error);
+
+  /// No description provided for @neuronsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Neurons you can touch'**
+  String get neuronsTitle;
+
+  /// No description provided for @neuronsTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try them yourself'**
+  String get neuronsTry;
+
+  /// No description provided for @neuronsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads {accuracy} of the test digits correctly.'**
+  String neuronsIntro(String accuracy);
+
+  /// No description provided for @neuronsDrawHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a digit here'**
+  String get neuronsDrawHere;
+
+  /// No description provided for @neuronsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get neuronsClear;
+
+  /// No description provided for @neuronsSees.
+  ///
+  /// In en, this message translates to:
+  /// **'What the net sees'**
+  String get neuronsSees;
+
+  /// No description provided for @neuronsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hidden neurons'**
+  String neuronsHidden(int count);
+
+  /// No description provided for @neuronsGuess.
+  ///
+  /// In en, this message translates to:
+  /// **'It reads'**
+  String get neuronsGuess;
+
+  /// No description provided for @neuronsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The net could not be loaded: {error}'**
+  String neuronsLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

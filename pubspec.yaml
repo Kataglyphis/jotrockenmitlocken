@@ -73,6 +73,8 @@ flutter:
     - assets/settings/
     - assets/settings/user_settings/
     - assets/licenses/
+    # The digit net's int8 weights and test accuracy (scripts/train_digit_model.py).
+    - assets/models/
     # The app's own licence, listed on its licences page (lib/project_license.dart).
     - LICENSE
 

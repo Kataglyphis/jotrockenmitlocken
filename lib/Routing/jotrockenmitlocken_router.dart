@@ -6,6 +6,7 @@ import 'package:jotrockenmitlocken/Pages/DataPage/FilmsPage/films_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/GamesPage/games_page.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/data_page.dart';
 import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
+import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/home_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
@@ -72,6 +73,10 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
         ),
         // Labels come from the anthology catalogue, so the fr locale gets French too.
         SqliteTestPage(
+          footer: getFooter(appAttributes),
+          appAttributes: appAttributes,
+        ),
+        DigitPage(
           footer: getFooter(appAttributes),
           appAttributes: appAttributes,
         ),

@@ -151,4 +151,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String hoodLoadError(String error) {
     return 'The numbers could not be loaded: $error';
   }
+
+  @override
+  String get neuronsTitle => 'Neurons you can touch';
+
+  @override
+  String get neuronsTry => 'Try them yourself';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads $accuracy of the test digits correctly.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Draw a digit here';
+
+  @override
+  String get neuronsClear => 'Clear';
+
+  @override
+  String get neuronsSees => 'What the net sees';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count hidden neurons';
+  }
+
+  @override
+  String get neuronsGuess => 'It reads';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'The net could not be loaded: $error';
+  }
 }

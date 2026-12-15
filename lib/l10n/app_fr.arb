@@ -39,5 +39,14 @@
   "hoodRepositories": "Les dépôts",
   "hoodChecksLine": "{passed} sur {total} vérifications au vert",
   "hoodNoChecks": "aucune vérification sur la branche principale",
-  "hoodLoadError": "Impossible de charger les chiffres : {error}"
+  "hoodLoadError": "Impossible de charger les chiffres : {error}",
+  "neuronsTitle": "Des neurones à toucher",
+  "neuronsTry": "Essayez vous-même",
+  "neuronsIntro": "Dessinez un chiffre. Un réseau de 64 neurones cachés le lit, directement dans votre navigateur, sans serveur. Il a été entraîné avec scripts/train_digit_model.py sur MNIST et lit correctement {accuracy} des chiffres de test.",
+  "neuronsDrawHere": "Dessinez un chiffre ici",
+  "neuronsClear": "Effacer",
+  "neuronsSees": "Ce que voit le réseau",
+  "neuronsHidden": "{count} neurones cachés",
+  "neuronsGuess": "Il lit",
+  "neuronsLoadError": "Impossible de charger le réseau : {error}"
 }
