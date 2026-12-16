@@ -1,0 +1,54 @@
+# Every push to main is a release: the checks and the deploy on that commit, then v<version> when they are green (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
+name: Release · deploy, then v<version>
+
+on:
+  push:
+    branches: ["main"]
+  # On main: the release again, when the pushed run can no longer be rerun. Elsewhere: a dry run.
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Run web.yml on this branch (on develop it deploys the dev sites), but tag and publish nothing
+        type: boolean
+        default: false
+
+permissions: {}
+
+# Never two releases at once, and never a cancelled one; a dry run on develop does not hold up main's.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # A minute, so a merge without a new version stops before the checks; elsewhere only a dry run runs.
+  version:
+    if: github.ref == 'refs/heads/main' || inputs.dry-run
+    # The grant covers the publish job of the same file; the check job itself takes contents: read.
+    permissions:
+      contents: write
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/release-publish.yml@develop
+    with:
+      stage: check
+      name: jotrockenmitlocken
+      version-file: pubspec.yaml
+      dry-run: ${{ inputs.dry-run == true }}
+
+  web:
+    needs: version
+    permissions:
+      contents: read
+    uses: ./.github/workflows/web.yml
+    secrets: inherit
+
+  # The site itself is deployed, so the release is the tag and its notes.
+  release:
+    needs: web
+    permissions:
+      contents: write
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/release-publish.yml@develop
+    with:
+      stage: publish
+      name: jotrockenmitlocken
+      version-file: pubspec.yaml
+      source-only: true
+      dry-run: ${{ inputs.dry-run == true }}

@@ -92,7 +92,7 @@ Without Flutter on the host, run a step in the image:
 | Local web server | `flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0` | host |
 | HTTP smoke test | `bash scripts/run-nginx-integration-test.sh` | host with nerdctl or docker |
 | Browser console test | `python3 scripts/capture_console_errors.py` | host ([prerequisites](docs/ci.md#end-to-end-tests)) |
-| Docs site | `bash scripts/ci-container-steps.sh dart-doc` | CI image |
+| Docs site | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` | CI image |
 | Pull the blog content | `bash scripts/sync-webdav-content.sh`, with the four `WEBDAV_*` variables | CI image |
 | What is behind | `bash scripts/renovate-local.sh` | host |
 
@@ -102,7 +102,7 @@ Without Flutter on the host, run a step in the image:
   zero tolerance, and a failure blocks the deploy.
 - Before a commit, the HTTP smoke test and the browser console test must both exit 0.
 - Program: `jotrockenmitlocken`, the web app.
-- Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `lint-gates.yml`,
+- Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `release.yml`, `lint-gates.yml`,
   `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`,
   `submodule-pins.yml`, `renovate-entrypoint.yml`.
 
@@ -110,13 +110,12 @@ Without Flutter on the host, run a step in the image:
 
 | Page | Topic |
 | --- | --- |
-| [README.md](README.md) | The overview; `dart doc` renders it as the site's front page, so its links are absolute GitHub URLs |
+| [README.md](README.md) | The overview, and the docs site's start page; `dart doc` shows it too, so its links are absolute GitHub URLs |
 | [docs/getting-started.md](docs/getting-started.md) | Running it locally, app icons, literature |
 | [docs/architecture.md](docs/architecture.md) | Pages, routing, the web shell, fonts, storage, platform folders |
 | [docs/publishing-posts.md](docs/publishing-posts.md) | The content layout, publishing a post or a review, localization |
 | [docs/ci.md](docs/ci.md) | Every workflow, the deploy and its checks, the script wrappers |
 
-- A new page goes into `DARTDOC_BUILD_GUIDES` in `scripts/ci-container-steps.sh` and the README's
-  documentation table.
-- Link a non-Markdown file by its GitHub URL: the site rewrites only `*.md` links.
+- A new page gets a row in the README's documentation table. The row is its card and its place in the
+  sidebar. [How the site is laid out](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
 - A page that restates a hub page fails `doc-dupes --against-hub`: link the hub instead.

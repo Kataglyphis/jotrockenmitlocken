@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ci-container-steps.sh <phase> - one CI step per phase (dart-doc: build-docs.yml's build), each in a fresh container, so the prologue re-establishes state.
+# ci-container-steps.sh <phase> - one CI step per phase, each in a fresh container, so the prologue re-establishes state.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -12,7 +12,7 @@ antfrastructure_source linux/scripts/05-frameworks/flutter/lane-prologue.sh
 antfrastructure_source linux/scripts/01-core/http-readiness.sh
 
 usage() {
-  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf|dart-doc>" >&2
+  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf>" >&2
 }
 
 # The floor sits under the 76.1 % of lib/ measured on 2026-10-21 without the WebDAV content.
@@ -96,29 +96,6 @@ phase_perf() {
   xvfb-run -a flutter drive --profile -d linux     --driver=test_driver/perf_driver.dart --target=integration_test/performance_test.dart
 }
 
-phase_dart_doc() {
-  # rootUris into the repo's own .pub-cache make dartdoc die with "'_PhysicalFile' is not a subtype of type 'Folder'".
-  export PUB_CACHE=/tmp/pub-cache
-  # dart doc writes over doc/api without clearing it, so a staged .htaccess or a deleted page would survive a rebuild.
-  rm -rf "${KATAGLYPHIS_REPO_ROOT}/.dart_tool" "${KATAGLYPHIS_REPO_ROOT}/doc/api"
-  flutter pub get
-  (cd "${KATAGLYPHIS_REPO_ROOT}/third_party/ANThology" && flutter pub get)
-  antfrastructure_source linux/scripts/lib/dartdoc-build.sh
-  # The hub's builder: dartdoc set-up, plus the docs/ guides that builder cannot take.
-  DARTDOC_BUILD_THEME_CSS="$(antfrastructure_path third_party/DocumANTation/style/dartdoc.css)"
-  DARTDOC_BUILD_IMAGES_DIR="${KATAGLYPHIS_REPO_ROOT}/images"
-  export DARTDOC_BUILD_THEME_CSS DARTDOC_BUILD_IMAGES_DIR
-  # <source>|<slug>|<nav title>; the slug names guide-<slug>.html, so renaming one moves a URL.
-  # shellcheck disable=SC2034 # read by dartdoc_build_stage_guides and dartdoc_build_render_guides
-  DARTDOC_BUILD_GUIDES=(
-    "${KATAGLYPHIS_REPO_ROOT}/docs/getting-started.md|getting-started|Getting started"
-    "${KATAGLYPHIS_REPO_ROOT}/docs/publishing-posts.md|publishing-posts|Publishing posts"
-    "${KATAGLYPHIS_REPO_ROOT}/docs/architecture.md|architecture|Architecture"
-    "${KATAGLYPHIS_REPO_ROOT}/docs/ci.md|ci|Continuous integration"
-  )
-  dartdoc_build_main
-}
-
 if [ "$#" -ne 1 ]; then
   echo "Error: exactly one phase argument required (got: $#)." >&2
   usage
@@ -133,7 +110,6 @@ case "${PHASE}" in
   smoke-test) phase_smoke_test ;;
   build-web-canvaskit) phase_build_web_canvaskit ;;
   perf) phase_perf ;;
-  dart-doc) phase_dart_doc ;;
   *)
     echo "Error: unknown phase: ${PHASE}" >&2
     usage

@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+## [1.5.0] - 2026-12-16
+
+### Versions and releases
+- A push to `main` is a release: `release.yml` checks, deploys the site and its docs, then tags `v<version>`, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md). The README
+  shows the newest release in its Release row.
+
+### 2026-12-15 (the docs site looks like its family)
+- The hub's markdown builder makes the docs site (`builder: markdown`, `api: dartdoc`). The README is the start page, its
+  documentation table the cards and the sidebar, and the API reference sits under `api/`.
+- The `dart-doc` phase of `ci-container-steps.sh` is gone. A guide moves from `guide-<name>.html` to `docs/<name>.html`.
 
 ### 2026-12-15 (one look on every page)
 - About me, Data, Documents, the tables, the text pages and the 404 page now look like the newer pages: title on the
