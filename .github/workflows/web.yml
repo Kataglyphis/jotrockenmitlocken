@@ -8,7 +8,9 @@ permissions:
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches: ["develop"]
+  # release.yml calls it on main, so one run deploys the site and releases.
+  workflow_call:
 
 jobs:
   # Gates `build` (live FTP deploys); must match scripts/run-lint-gates.sh; a `uses:` job may not set timeout-minutes.
@@ -179,8 +181,8 @@ jobs:
   docs:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
-      command: bash scripts/ci-container-steps.sh dart-doc
-      site-dir: doc/api
+      builder: markdown
+      api: dartdoc
       container-args: --platform linux/amd64
     secrets:
       FTP_SERVER: ${{ secrets.DOC_WEBSITE_SERVER }}
