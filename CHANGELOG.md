@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### CI on the family's three tiers
+- A pull request runs `web.yml`'s fast check: the Dart checks, one WASM build and its smoke test, with no deploy.
+- `nightly.yml` runs the full `web.yml` on `develop` once a night when it moved: the dev-domain deploys, the frame
+  timings and the docs site move there from every `develop` push. A push to `main` still deploys and releases.
+- `codeql.yml` runs CodeQL weekly and on `main`. Every push and pull request gate runs only for `main` and `develop`, one
+  run per ref.
+
 ## [1.5.0] - 2026-12-16
 
 ### Versions and releases

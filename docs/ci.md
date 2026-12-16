@@ -9,18 +9,27 @@ the family's lanes run: the hub's
 | Workflow | When | What it runs |
 | --- | --- | --- |
 | `release.yml` | Push to `main` | The version check, `web.yml`, then the tag `v<version>` and its notes. Every merge into `main` needs a new version in `pubspec.yaml` and its CHANGELOG section |
-| `web.yml` | Push to `develop`; `release.yml` calls it on `main` | Lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
-| `lint-gates.yml` | Push and pull request | The hub's lint gates |
-| `python-static.yml` | Push and pull request | The hub's Ruff and ty check |
+| `web.yml` | Pull request; `nightly.yml` calls it on `develop`, `release.yml` on `main` | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
+| `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop`, then the `Nightly verdict` |
+| `codeql.yml` | Weekly, push to `main`, by hand | The hub's CodeQL workflow over Actions, JavaScript/TypeScript and Python |
+| `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates |
+| `python-static.yml` | Push and pull request, `main` and `develop` | The hub's Ruff and ty check |
 | `python-refactor.yml` | By hand | A refactor preview of one Python file; publishes nothing |
-| `code-quality-report.yml` | Push and pull request | The hub's quality report |
-| `security-audit.yml` | Push, pull request and weekly | The hub's lockfile audit |
+| `code-quality-report.yml` | Push and pull request, `main` and `develop` | The hub's quality report |
+| `security-audit.yml` | Push and pull request on `main` and `develop`, weekly | The hub's lockfile audit |
 | `submodule-pins.yml` | A change under `third_party/` or `.gitmodules` | The hub's pin suite |
-| `renovate-entrypoint.yml` | Push and pull request | The hub's check of the Renovate wrapper and config; no upgrade |
+| `renovate-entrypoint.yml` | Push and pull request, `main` and `develop` | The hub's check of the Renovate wrapper and config; no upgrade |
 
 ## The web workflow
 
-`web.yml` runs these jobs, in this order:
+The workflows follow the family's
+[three tiers](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md#nightly).
+A pull request runs only `web.yml`'s `check` job: `ci-container-steps.sh` `dart-checks`, `build-web-wasm` and
+`smoke-test`, without the WebDAV content or a secret. A push to `develop` no longer deploys: `nightly.yml` calls the full
+`web.yml` once a night, and so the dev domains and the docs site follow `develop` within a day. Each push gate runs only
+for `main` and `develop` and cancels an older run of the same ref, but never one on `develop`.
+
+Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this order:
 
 1. `lint`: the hub's lint gates. `build` needs it, so a lint failure stops the deploy before it starts.
 2. `build`: the WebDAV sync, then the Dart checks: format, analyze, VM tests with coverage, the `lib/`

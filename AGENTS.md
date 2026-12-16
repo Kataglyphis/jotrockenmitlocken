@@ -102,8 +102,8 @@ Without Flutter on the host, run a step in the image:
   zero tolerance, and a failure blocks the deploy.
 - Before a commit, the HTTP smoke test and the browser console test must both exit 0.
 - Program: `jotrockenmitlocken`, the web app.
-- Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `release.yml`, `lint-gates.yml`,
-  `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`,
+- Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `nightly.yml`, `release.yml`,
+  `codeql.yml`, `lint-gates.yml`, `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`,
   `submodule-pins.yml`, `renovate-entrypoint.yml`.
 
 ## 6. Docs owned by this repo
