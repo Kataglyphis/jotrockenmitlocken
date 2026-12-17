@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Hooks by absolute path
+- `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
+
 ### CI on the family's three tiers
 - A pull request runs `web.yml`'s fast check: the Dart checks, one WASM build and its smoke test, with no deploy.
 - `nightly.yml` runs the full `web.yml` on `develop` once a night when it moved: the dev-domain deploys, the frame
