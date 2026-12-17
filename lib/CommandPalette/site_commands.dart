@@ -1,0 +1,117 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:anthology/Url/browser_helper.dart';
+import 'package:anthology/Url/external_link_config.dart';
+import 'package:anthology/blog_page_config.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+
+/// Every page of the site and the external profiles, as palette commands in the current language.
+List<PaletteCommand> siteCommands(
+  BuildContext context, {
+  required GoRouter router,
+  required List<BlogPageConfig> blogEntries,
+  required Map<String, ExternalLinkConfig> socialLinks,
+}) {
+  final AppLocalizations l10n = AppLocalizations.of(context)!;
+  final AnthologyLocalizations shared = AnthologyLocalizations.of(context)!;
+  final bool german = Localizations.localeOf(context).languageCode == 'de';
+  PaletteCommand page(
+    String title,
+    IconData icon,
+    String route, [
+    List<String> keywords = const <String>[],
+  ]) => PaletteCommand(
+    title: title,
+    icon: icon,
+    detail: route,
+    keywords: keywords,
+    run: () => router.go(route),
+  );
+
+  return <PaletteCommand>[
+    page(l10n.homepage, Icons.house_outlined, '/landingPage', <String>[
+      'home',
+      'start',
+    ]),
+    page(l10n.aboutme, Icons.person_outline, '/aboutMe', <String>[
+      'about',
+      'whoami',
+      'skills',
+    ]),
+    page(l10n.documents, Icons.description_outlined, '/documents', <String>[
+      'cv',
+      'lebenslauf',
+      'thesis',
+      'pdf',
+    ]),
+    page(
+      shared.blockEntryOverview,
+      Icons.article_outlined,
+      '/blockEntries',
+      <String>['blog'],
+    ),
+    for (final BlogPageConfig entry in blogEntries)
+      page(
+        german ? entry.shortDescriptionDE : entry.shortDescriptionEN,
+        Icons.science_outlined,
+        entry.getRoutingName(),
+        <String>['blog', entry.githubRepo],
+      ),
+    page(
+      l10n.projectsTitle,
+      Icons.rocket_launch_outlined,
+      '/projects',
+      <String>['projekte', 'projets', 'demo', 'omniaccelerant'],
+    ),
+    page(
+      l10n.underTheHood,
+      Icons.engineering_outlined,
+      '/underTheHood',
+      <String>['stats', 'zahlen', 'ci'],
+    ),
+    page(l10n.neuronsTitle, Icons.draw_outlined, '/neurons', <String>[
+      'mnist',
+      'neural',
+      'ki',
+      'ai',
+      'digit',
+      'ziffer',
+    ]),
+    page(l10n.colonyTitle, Icons.bug_report_outlined, '/colony', <String>[
+      'ameisen',
+      'ants',
+      'fourmis',
+      'simulation',
+    ]),
+    page(l10n.data, Icons.folder_open_outlined, '/data'),
+    page(l10n.books, Icons.menu_book_outlined, '/books'),
+    page(l10n.films, Icons.movie_outlined, '/films'),
+    page(l10n.games, Icons.sports_esports_outlined, '/games'),
+    page(l10n.quotations, Icons.format_quote_outlined, '/quotations'),
+    page(shared.imprint, Icons.gavel_outlined, '/imprint', <String>[
+      'impressum',
+    ]),
+    page(shared.contact, Icons.mail_outline, '/contact', <String>['mail']),
+    page(shared.privacyPolicy, Icons.shield_outlined, '/privacyPolicy'),
+    page(
+      shared.openSourceLicenses,
+      Icons.balance_outlined,
+      '/openSourceLicenses',
+      <String>['licenses', 'lizenzen'],
+    ),
+    for (final MapEntry<String, ExternalLinkConfig> link in socialLinks.entries)
+      PaletteCommand(
+        title: l10n.paletteOpenProfile(link.key),
+        icon: Icons.open_in_new,
+        detail:
+            link.value.host +
+            (link.value.path.startsWith('/') ? '' : '/') +
+            link.value.path,
+        keywords: <String>[link.key, 'link'],
+        run: () => BrowserHelper.launchInBrowser(link.value),
+      ),
+  ];
+}

@@ -54,5 +54,252 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renderingPlayground => 'Rendering Playground';
 
   @override
-  String get follow => 'Visit page';
+  String get homeIntro =>
+      'I write about rendering and machine learning, and keep what comes out of it here.';
+
+  @override
+  String get homeReadBlog => 'Read the blog';
+
+  @override
+  String get homeDocuments => 'CV and documents';
+
+  @override
+  String get homeEntriesHeading => 'From the blog';
+
+  @override
+  String get homeSourceCode => 'Source code';
+
+  @override
+  String get homeSkyCaption =>
+      'The sky as a Cataglyphis desert ant reads it: the bars show how its light is polarized, and that is how the ant finds its way home. Point at or tap the sky to move the sun.';
+
+  @override
+  String get homeSunNote =>
+      'The sun stands where it stands now; the place is a rough guess from your time zone.';
+
+  @override
+  String get homeSunSlider => 'Time of day for the sun';
+
+  @override
+  String get homePalette => 'Search the site';
+
+  @override
+  String get paletteHint => 'Go to a page or open a profile';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Nothing matches “$query”.';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get underTheHood => 'Under the hood';
+
+  @override
+  String get hoodIntro =>
+      'These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.';
+
+  @override
+  String hoodAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get hoodRepos =>
+      'public repositories, all built and checked by one shared tooling hub';
+
+  @override
+  String get hoodMutations =>
+      'mutations: bugs planted on purpose, each of which some test must catch';
+
+  @override
+  String get hoodTestSuites =>
+      'test suites for the shared build and check tooling alone';
+
+  @override
+  String get hoodChecks => 'CI checks green on the main branches right now';
+
+  @override
+  String get hoodLanguages => 'What the code is made of';
+
+  @override
+  String get hoodLanguagesNote =>
+      'Share of the source of all repositories, as GitHub measures it.';
+
+  @override
+  String get hoodOther => 'Other';
+
+  @override
+  String get hoodRepositories => 'The repositories';
+
+  @override
+  String hoodChecksLine(int passed, int total) {
+    return '$passed of $total checks green';
+  }
+
+  @override
+  String get hoodNoChecks => 'no checks on the main branch';
+
+  @override
+  String hoodLoadError(String error) {
+    return 'The numbers could not be loaded: $error';
+  }
+
+  @override
+  String get neuronsTitle => 'Neurons you can touch';
+
+  @override
+  String get neuronsTry => 'Try them yourself';
+
+  @override
+  String neuronsIntro(String accuracy) {
+    return 'Draw a digit. A net with 64 hidden neurons reads it, right in your browser, with no server. It was trained with scripts/train_digit_model.py on MNIST and reads $accuracy of the test digits correctly.';
+  }
+
+  @override
+  String get neuronsDrawHere => 'Draw a digit here';
+
+  @override
+  String get neuronsClear => 'Clear';
+
+  @override
+  String get neuronsSees => 'What the net sees';
+
+  @override
+  String neuronsHidden(int count) {
+    return '$count hidden neurons';
+  }
+
+  @override
+  String get neuronsGuess => 'It reads';
+
+  @override
+  String neuronsLoadError(String error) {
+    return 'The net could not be loaded: $error';
+  }
+
+  @override
+  String get colonyTitle => 'An ant colony';
+
+  @override
+  String get colonyTry => 'Watch a colony forage';
+
+  @override
+  String colonyIntro(int count) {
+    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.';
+  }
+
+  @override
+  String get colonyFieldLabel => 'The ant field. Tap to put down food.';
+
+  @override
+  String get colonyRun => 'Run';
+
+  @override
+  String get colonyPause => 'Pause';
+
+  @override
+  String get colonyReset => 'Start over';
+
+  @override
+  String colonyDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces of food home',
+      one: '1 piece of food home',
+      zero: 'No food home yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colonyCataglyphis =>
+      'Cataglyphis, the desert ant this site is named after, does not do this. On hot sand, scent burns off within seconds. It counts its steps instead, reads the sun and the polarised sky, and walks straight home. The home page draws that trail.';
+
+  @override
+  String get projectsTitle => 'Projects';
+
+  @override
+  String get projectsIntro =>
+      'What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.';
+
+  @override
+  String get projectsTryLive => 'Try it live';
+
+  @override
+  String get projectsDocs => 'Documentation';
+
+  @override
+  String get projectsSource => 'Source code';
+
+  @override
+  String get projectsLiveNote => 'Opens the web app on its own site.';
+
+  @override
+  String projectsScreenshot(String name) {
+    return 'Screenshot of $name';
+  }
+
+  @override
+  String projectsLogo(String name) {
+    return 'Logo of $name';
+  }
+
+  @override
+  String projectsLoadError(String error) {
+    return 'The projects could not be loaded: $error';
+  }
+
+  @override
+  String get neuronsSample => 'Draw an example';
+
+  @override
+  String get neuronsNothingYet => 'Nothing drawn yet.';
+
+  @override
+  String neuronsReads(int digit, String share) {
+    return 'The net reads a $digit ($share sure).';
+  }
+
+  @override
+  String get dataIntro =>
+      'What I read, watch and play, and the sentences that stayed with me.';
+
+  @override
+  String get sqliteTest => 'SQLite self test';
+
+  @override
+  String get sqliteTestDescription =>
+      'Checks sqlite3 in the browser (WASM) with a test query.';
+
+  @override
+  String get documentsIntro => 'My CV and both theses, to open or download.';
+
+  @override
+  String get cvGerman => 'CV, German';
+
+  @override
+  String get cvEnglish => 'CV, English';
+
+  @override
+  String get masterThesis => 'Master\'s thesis, English';
+
+  @override
+  String get masterThesisTitle =>
+      'Designing User-adaptive Content for Mixed Reality Using Eye and Hand Tracking';
+
+  @override
+  String get bachelorThesis => 'Bachelor\'s thesis, German';
+
+  @override
+  String get bachelorThesisTitle =>
+      'Temporally stable blue noise error distribution in image space for real-time applications';
+
+  @override
+  String get underTheHoodNav => 'Engineering';
 }

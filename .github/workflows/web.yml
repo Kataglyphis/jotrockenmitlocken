@@ -7,13 +7,52 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches: ["main", "develop"]
+  pull_request:
+    branches: [main, develop]
+  # release.yml calls it on main, nightly.yml on develop: the only runs that build the full site and deploy.
+  workflow_call:
+
+# Only a pull request run is cancelled; a called run may be mid-deploy.
+concurrency:
+  group: web-${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Tier 1: the Dart checks, one WASM build and its smoke test; no WebDAV content, no deploy, no secrets.
+  check:
+    name: ✅ Dart checks + WASM build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: 🚚 Prepare CI host
+        uses: Kataglyphis/ANTfrastructure/.github/actions/prepare-linux-ci-host@develop
+        with:
+          submodules: recursive
+
+      - name: Dart checks (format, analyze, test)
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        with:
+          extra-args: --platform "linux/amd64"
+          script: bash /workspace/scripts/ci-container-steps.sh dart-checks
+
+      - name: Build Web App (WASM)
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        with:
+          extra-args: --platform "linux/amd64"
+          script: bash /workspace/scripts/ci-container-steps.sh build-web-wasm
+
+      - name: 🔍 Integration smoke test
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        with:
+          extra-args: --platform "linux/amd64"
+          script: bash /workspace/scripts/ci-container-steps.sh smoke-test
+
   # Gates `build` (live FTP deploys); must match scripts/run-lint-gates.sh; a `uses:` job may not set timeout-minutes.
   lint:
     name: 🧹 lint gates
+    # Tier 2 and release: the nightly run and release.yml's call (a push event on main); lint-gates.yml grades a pull request.
+    if: github.event_name != 'pull_request'
     uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
     with:
       # Top-level only: every scope excludes third_party, so nested submodules would be checked out for nothing.
@@ -29,6 +68,7 @@ jobs:
     timeout-minutes: 60
     # The deploy job is gated on the lint job: see the block above `lint:`.
     needs: lint
+    if: github.event_name != 'pull_request'
 
     # No `image:` input: omitted, it defaults to the family ref; an expression that resolves empty would not.
     steps:
@@ -53,6 +93,12 @@ jobs:
             --platform "linux/amd64"
             -e WEBDAV_HOSTNAME -e WEBDAV_USERNAME -e WEBDAV_PASSWORD -e WEBDAV_REMOTE_BASE_PATH -e LOCAL_ASSETS_FOLDER
           script: bash /workspace/scripts/sync-webdav-content.sh
+
+      # The "under the hood" page's numbers; a failed fetch keeps the committed file, so a GitHub hiccup never blocks a deploy.
+      - name: Refresh the engineering numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect_engineering_stats.py || python3 scripts/collect_engineering_stats.py --offline
 
       # Flutter runs only in the image; each phase of scripts/ci-container-steps.sh re-establishes per-container state.
       - name: Dart checks (format, analyze, test)
@@ -151,6 +197,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     needs: lint
+    if: github.event_name != 'pull_request'
     steps:
       - name: 🚚 Prepare CI host
         uses: Kataglyphis/ANTfrastructure/.github/actions/prepare-linux-ci-host@develop
@@ -171,10 +218,13 @@ jobs:
 
   # The hub's lane builds, link-checks and publishes the docs site, on its own so a red website build cannot hold it back (third_party/ANTfrastructure/docs/docs-sites.md).
   docs:
+    if: github.event_name != 'pull_request'
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
-      command: bash scripts/ci-container-steps.sh dart-doc
-      site-dir: doc/api
+      builder: markdown
+      # The nightly run is develop's only one now, so it publishes the site.
+      publish-on-schedule: true
+      api: dartdoc
       container-args: --platform linux/amd64
     secrets:
       FTP_SERVER: ${{ secrets.DOC_WEBSITE_SERVER }}

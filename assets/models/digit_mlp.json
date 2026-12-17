@@ -1,0 +1,5 @@
+{
+ "float32TestAccuracy": 0.972,
+ "int8TestAccuracy": 0.9719,
+ "hidden": 64
+}
