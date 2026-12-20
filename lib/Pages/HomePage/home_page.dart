@@ -12,8 +12,10 @@ import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:jotrockenmitlocken/Pages/HomePage/reveal.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
+import 'package:jotrockenmitlocken/Widgets/hover_zoom.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
@@ -56,59 +58,87 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    return ColoredBox(
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final bool wide = constraints.maxWidth >= 840;
-          final double pad = wide ? 56 : 24;
-          final Widget sky = Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: const SkyCompass(),
-              ),
-              const SizedBox(height: 16),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Text(
-                  l10n.homeSkyCaption,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    height: 1.5,
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      // Two faint glows of the theme's own colours over the low container, fading into the page below.
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[scheme.surfaceContainerLow, scheme.surface],
+        ),
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0.75, -0.35),
+            radius: 1.1,
+            colors: <Color>[
+              scheme.primaryContainer.withValues(alpha: 0.28),
+              scheme.primaryContainer.withValues(alpha: 0),
+            ],
+          ),
+        ),
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final bool wide = constraints.maxWidth >= 840;
+            final double pad = wide ? 56 : 24;
+            // A tablet stacks the sky under the text; centred, it no longer leaves a void to its right.
+            final bool centreSky = !wide && constraints.maxWidth >= 600;
+            final Widget sky = Column(
+              crossAxisAlignment: centreSky
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
+              children: <Widget>[
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: const SkyCompass(),
+                ),
+                const SizedBox(height: 16),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Text(
+                    l10n.homeSkyCaption,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      height: 1.5,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          );
-          final Widget text = _HeroText(appAttributes: appAttributes);
-          return Stack(
-            children: <Widget>[
-              const Positioned.fill(child: SearchTrail()),
-              Padding(
-                padding: EdgeInsets.fromLTRB(pad, wide ? 72 : 40, pad, 56),
-                child: wide
-                    ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          Expanded(flex: 6, child: text),
-                          const SizedBox(width: 48),
-                          Expanded(flex: 5, child: sky),
-                        ],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          text,
-                          const SizedBox(height: 40),
-                          sky,
-                        ],
-                      ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+            final Widget text = _HeroText(appAttributes: appAttributes);
+            final Widget revealedSky = Reveal(
+              delay: const Duration(milliseconds: 180),
+              child: sky,
+            );
+            return Stack(
+              children: <Widget>[
+                const Positioned.fill(child: SearchTrail()),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(pad, wide ? 72 : 40, pad, 56),
+                  child: wide
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            Expanded(flex: 6, child: text),
+                            const SizedBox(width: 48),
+                            Expanded(flex: 5, child: revealedSky),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            text,
+                            const SizedBox(height: 40),
+                            revealedSky,
+                          ],
+                        ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -127,7 +157,7 @@ class _HeroText extends StatelessWidget {
         ? appAttributes.appSettings.appTitleDe
         : appAttributes.appSettings.appTitleEn;
     final double width = MediaQuery.sizeOf(context).width;
-    final double nameSize = (width / 7).clamp(52, 120);
+    final double nameSize = (width / 8).clamp(48, 120);
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final String name =
@@ -135,40 +165,74 @@ class _HeroText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Semantics(
-          header: true,
-          child: Text(
-            name,
-            style: text.displayLarge?.copyWith(
-              fontSize: nameSize,
-              fontWeight: FontWeight.w800,
-              color: scheme.onSurface,
-              height: 0.95,
+        Reveal(
+          child: Semantics(
+            header: true,
+            // The name runs from the text colour into the theme's primary, top left to bottom right.
+            child: ShaderMask(
+              blendMode: BlendMode.srcIn,
+              shaderCallback: (Rect bounds) => LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[
+                  scheme.onSurface,
+                  Color.lerp(scheme.onSurface, scheme.primary, 0.75)!,
+                ],
+              ).createShader(bounds),
+              child: Text(
+                name,
+                style: text.displayLarge?.copyWith(
+                  fontSize: nameSize,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.onSurface,
+                  height: 0.95,
+                  letterSpacing: -nameSize * 0.03,
+                ),
+              ),
             ),
           ),
         ),
         const SizedBox(height: 24),
-        Text(title, style: text.headlineSmall?.copyWith(color: scheme.primary)),
-        TextButton.icon(
-          style: TextButton.styleFrom(padding: EdgeInsets.zero),
-          onPressed: () => context.go('/neurons'),
-          icon: const Icon(Icons.draw_outlined),
-          label: Text(l10n.neuronsTry),
+        Reveal(
+          delay: const Duration(milliseconds: 90),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title,
+                style: text.headlineSmall?.copyWith(color: scheme.primary),
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                ),
+                onPressed: () => context.go('/neurons'),
+                icon: const Icon(Icons.draw_outlined),
+                label: Text(l10n.neuronsTry),
+              ),
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                ),
+                onPressed: () => context.go('/colony'),
+                icon: const Icon(Icons.bug_report_outlined),
+                label: Text(l10n.colonyTry),
+              ),
+            ],
+          ),
         ),
-        TextButton.icon(
-          style: TextButton.styleFrom(padding: EdgeInsets.zero),
-          onPressed: () => context.go('/colony'),
-          icon: const Icon(Icons.bug_report_outlined),
-          label: Text(l10n.colonyTry),
-        ),
-        const SizedBox(height: 8),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Text(
-            l10n.homeIntro,
-            style: text.bodyLarge?.copyWith(
-              color: scheme.onSurface,
-              height: 1.55,
+        const SizedBox(height: 16),
+        Reveal(
+          delay: const Duration(milliseconds: 160),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(
+              l10n.homeIntro,
+              style: text.bodyLarge?.copyWith(
+                color: scheme.onSurface,
+                height: 1.6,
+              ),
             ),
           ),
         ),
@@ -177,9 +241,11 @@ class _HeroText extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: <Widget>[
-            FilledButton(
+            FilledButton.icon(
               onPressed: () => context.go('/blockEntries'),
-              child: Text(l10n.homeReadBlog),
+              icon: const Icon(Icons.arrow_forward, size: 18),
+              iconAlignment: IconAlignment.end,
+              label: Text(l10n.homeReadBlog),
             ),
             OutlinedButton(
               onPressed: () => context.go('/documents'),
@@ -224,32 +290,39 @@ class _Entries extends StatelessWidget {
         final double pad = wide ? 56 : 24;
         return Padding(
           padding: EdgeInsets.fromLTRB(pad, 56, pad, 40),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.homeEntriesHeading,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
+          // As wide as ContentPage lets the other pages grow, so the rows do not stretch across a large screen.
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1100),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.homeEntriesHeading,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  for (final BlogPageConfig entry in entries) ...<Widget>[
+                    const Divider(height: 1),
+                    _EntryRow(
+                      entry: entry,
+                      wide: wide,
+                      repo: gitHub == null
+                          ? null
+                          : ExternalLinkConfig(
+                              host: gitHub.host,
+                              path: gitHub.path + entry.githubRepo,
+                            ),
+                    ),
+                  ],
+                  const Divider(height: 1),
+                ],
               ),
-              const SizedBox(height: 24),
-              for (final BlogPageConfig entry in entries) ...<Widget>[
-                const Divider(height: 1),
-                _EntryRow(
-                  entry: entry,
-                  wide: wide,
-                  repo: gitHub == null
-                      ? null
-                      : ExternalLinkConfig(
-                          host: gitHub.host,
-                          path: gitHub.path + entry.githubRepo,
-                        ),
-                ),
-              ],
-              const Divider(height: 1),
-            ],
+            ),
           ),
         );
       },
@@ -274,13 +347,15 @@ class _EntryRow extends StatelessWidget {
         ? entry.shortDescriptionDE
         : entry.shortDescriptionEN;
     final Widget image = ClipRRect(
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(14),
       child: AspectRatio(
         aspectRatio: 16 / 10,
-        child: Image.asset(
-          entry.landingPageEntryImagePath,
-          fit: BoxFit.cover,
-          semanticLabel: entry.landingPageEntryImageCaptioning,
+        child: HoverZoom(
+          child: Image.asset(
+            entry.landingPageEntryImagePath,
+            fit: BoxFit.cover,
+            semanticLabel: entry.landingPageEntryImageCaptioning,
+          ),
         ),
       ),
     );
@@ -289,6 +364,7 @@ class _EntryRow extends StatelessWidget {
       children: <Widget>[
         InkWell(
           onTap: () => context.go(entry.getRoutingName()),
+          borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Text(label, style: text.headlineMedium),
@@ -299,15 +375,17 @@ class _EntryRow extends StatelessWidget {
           '${shared.lastModified} ${entry.lastModified}',
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         Wrap(
           spacing: 8,
-          runSpacing: 4,
+          runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            TextButton(
+            FilledButton.tonalIcon(
               onPressed: () => context.go(entry.getRoutingName()),
-              child: Text(shared.visitBlogEntry),
+              icon: const Icon(Icons.arrow_forward, size: 18),
+              iconAlignment: IconAlignment.end,
+              label: Text(shared.visitBlogEntry),
             ),
             if (repo != null)
               TextButton.icon(
@@ -317,6 +395,7 @@ class _EntryRow extends StatelessWidget {
               ),
           ],
         ),
+        const SizedBox(height: 8),
         // Its own row, at most 320 wide: in the Wrap a fixed width overflowed a phone at double text size.
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 320),
@@ -338,13 +417,13 @@ class _EntryRow extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 28),
+      padding: EdgeInsets.symmetric(vertical: wide ? 36 : 28),
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                SizedBox(width: 300, child: image),
-                const SizedBox(width: 36),
+                SizedBox(width: 320, child: image),
+                const SizedBox(width: 40),
                 Expanded(child: details),
               ],
             )
@@ -365,10 +444,11 @@ class _KeyCap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).colorScheme.outline),
-        borderRadius: BorderRadius.circular(4),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         keys,

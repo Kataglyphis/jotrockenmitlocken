@@ -231,8 +231,8 @@ class _DrawingPad extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: scheme.outline),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: scheme.outlineVariant),
                     ),
                     child: CustomPaint(
                       painter: _StrokePainter(strokes, scheme.onSurface),
@@ -442,16 +442,20 @@ class _ProbabilityRow extends StatelessWidget {
           SizedBox(width: 20, child: Text('$digit', style: text.bodyLarge)),
           Expanded(
             child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints c) => Align(
+              builder: (BuildContext context, BoxConstraints c) => Container(
+                height: 10,
                 alignment: AlignmentDirectional.centerStart,
-                child: Container(
-                  height: 10,
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
                   width: c.maxWidth * probability,
                   decoration: BoxDecoration(
                     color: best ? scheme.primary : scheme.outline,
-                    borderRadius: const BorderRadiusDirectional.horizontal(
-                      end: Radius.circular(4),
-                    ),
+                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
               ),

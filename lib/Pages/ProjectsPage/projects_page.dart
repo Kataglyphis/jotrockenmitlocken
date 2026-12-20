@@ -9,6 +9,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
+import 'package:jotrockenmitlocken/Widgets/hover_zoom.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Opens a full `https://` URL through ANThology's browser helper.
@@ -105,17 +106,20 @@ class _ProjectRow extends StatelessWidget {
     final Widget? picture = image == null
         ? null
         : ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(lead ? 16 : 14),
             child: lead
-                ? Image.asset(
-                    image,
-                    fit: BoxFit.cover,
-                    semanticLabel: l10n.projectsScreenshot(repo.name),
+                ? HoverZoom(
+                    scale: 1.03,
+                    child: Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      semanticLabel: l10n.projectsScreenshot(repo.name),
+                    ),
                   )
                 : ColoredBox(
                     color: scheme.surfaceContainerHigh,
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       child: Image.asset(
                         image,
                         width: 72,

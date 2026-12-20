@@ -174,7 +174,7 @@ class _ColonyPageState extends State<ColonyPage>
                         _render();
                       },
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(16),
                         child: CustomPaint(
                           size: Size.infinite,
                           painter: _ColonyPainter(

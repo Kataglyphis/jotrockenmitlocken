@@ -223,19 +223,21 @@ class _LanguageBars extends StatelessWidget {
                     child: Text(s.language, style: text.bodyLarge),
                   ),
                   Expanded(
+                    // A faint full-length track under each bar, so short shares still read against the whole.
                     child: LayoutBuilder(
                       builder: (BuildContext context, BoxConstraints c) =>
-                          Align(
+                          Container(
+                            height: 12,
                             alignment: AlignmentDirectional.centerStart,
+                            decoration: BoxDecoration(
+                              color: scheme.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
                             child: Container(
-                              height: 14,
                               width: c.maxWidth * s.share / maxShare,
                               decoration: BoxDecoration(
                                 color: scheme.primary,
-                                borderRadius:
-                                    const BorderRadiusDirectional.horizontal(
-                                      end: Radius.circular(4),
-                                    ),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                             ),
                           ),

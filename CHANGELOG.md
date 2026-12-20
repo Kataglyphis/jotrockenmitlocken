@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### A finer look on laptops and phones
+- The site has its own theme (`lib/site_theme.dart`), still seeded by the chosen colour: flat surfaces with hairline
+  outlines, tighter headings, one corner radius, buttons at least 44 px high, slim scrollbars and fading page changes.
+- On a phone the bottom bar shows only the selected page's label, so no label breaks over two lines.
+- The start page's hero glows softly in the theme's colours and fades in; on a tablet its name is smaller and the sky
+  sits centred. The blog's entries keep to the width of the other pages.
+- The language and digit bars run on a faint track; images, the colony and the drawing pad share the rounder corners.
+- Every page fades in and rises a little when it is opened from the navigation, and keeps its state and scroll position;
+  the name on the start page runs from the text colour into the theme's colour. Neither moves when the system asks for
+  less motion.
+- With a mouse, the blog's and the lead project's images grow slightly under the pointer.
+
 ### Hooks by absolute path
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
 

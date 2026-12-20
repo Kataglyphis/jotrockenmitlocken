@@ -19,6 +19,7 @@ import 'package:anthology/Routing/router_creater.dart';
 
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/Pages/stateful_branch_info_provider.dart';
+import 'package:jotrockenmitlocken/Routing/page_entrance.dart';
 
 /// Every jotrockenmitlocken route, each paired with its [StatefulBranchInfoProvider]; the navigation bar's pages first.
 class JotrockenMitLockenRoutes extends RoutesCreator {
@@ -32,7 +33,7 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
   ) {
     final screens =
         blogDependentAppAttributes.blogDependentScreenConfigurations;
-    return [
+    final List<(Widget, StatefulBranchInfoProvider)> pages = [
       ..._getNavBarPagesAndConfigs(appAttributes),
       ...footerPagesWithConfigs(appAttributes),
       ...blogPagesWithConfigs(appAttributes, screens.getBlogPagesConfig()),
@@ -42,6 +43,10 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
         screens.getMediaCriticsPagesConfig(),
       ),
       ...errorPagesWithConfigs(appAttributes),
+    ];
+    return <(Widget, StatefulBranchInfoProvider)>[
+      for (final (Widget page, StatefulBranchInfoProvider config) in pages)
+        (PageEntrance(child: page), config),
     ];
   }
 
