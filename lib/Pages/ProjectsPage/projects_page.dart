@@ -2,6 +2,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Media/Images/sized_asset_image.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
@@ -9,7 +10,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
-import 'package:jotrockenmitlocken/Widgets/hover_zoom.dart';
+import 'package:anthology/Widgets/Motion/hover_zoom.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Opens a full `https://` URL through ANThology's browser helper.
@@ -110,7 +111,7 @@ class _ProjectRow extends StatelessWidget {
             child: lead
                 ? HoverZoom(
                     scale: 1.03,
-                    child: Image.asset(
+                    child: SizedAssetImage(
                       image,
                       fit: BoxFit.cover,
                       semanticLabel: l10n.projectsScreenshot(repo.name),

@@ -11,6 +11,8 @@ import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
+import 'package:anthology/Widgets/Motion/grow_in.dart';
+import 'package:anthology/Decoration/section_heading.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// The bundled numbers; `scripts/collect_engineering_stats.py` refreshes them on every deploy.
@@ -92,21 +94,20 @@ class _StatsBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         _Ledger(
-          rows: <(String, String)>[
-            (n.format(stats.repositories.length), l10n.hoodRepos),
-            (n.format(stats.mutations), l10n.hoodMutations),
-            (n.format(stats.testSuites), l10n.hoodTestSuites),
+          rows: <(int, String Function(int), String)>[
+            (stats.repositories.length, n.format, l10n.hoodRepos),
+            (stats.mutations, n.format, l10n.hoodMutations),
+            (stats.testSuites, n.format, l10n.hoodTestSuites),
             (
-              '${n.format(stats.checksPassed)}/${n.format(stats.checksTotal)}',
+              stats.checksPassed,
+              (int passed) =>
+                  '${n.format(passed)}/${n.format(stats.checksTotal)}',
               l10n.hoodChecks,
             ),
           ],
         ),
         const SizedBox(height: 56),
-        Semantics(
-          header: true,
-          child: Text(l10n.hoodLanguages, style: text.headlineLarge),
-        ),
+        SectionHeading(l10n.hoodLanguages),
         const SizedBox(height: 8),
         Text(
           l10n.hoodLanguagesNote,
@@ -121,10 +122,7 @@ class _StatsBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 56),
-        Semantics(
-          header: true,
-          child: Text(l10n.hoodRepositories, style: text.headlineLarge),
-        ),
+        SectionHeading(l10n.hoodRepositories),
         const SizedBox(height: 16),
         for (final RepoStats repo in stats.repositories) ...<Widget>[
           const Divider(height: 1),
@@ -136,11 +134,11 @@ class _StatsBody extends StatelessWidget {
   }
 }
 
-/// Each row a number set large beside the sentence that says what it counts.
+/// Each row a number set large beside the sentence that says what it counts; the numbers count up once.
 class _Ledger extends StatelessWidget {
   const _Ledger({required this.rows});
 
-  final List<(String, String)> rows;
+  final List<(int, String Function(int), String)> rows;
 
   @override
   Widget build(BuildContext context) {
@@ -161,32 +159,38 @@ class _Ledger extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            for (final (String value, String label) in rows)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: wide
-                    ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          SizedBox(
-                            width: 260,
-                            child: Text(
-                              value,
-                              style: number,
-                              textAlign: TextAlign.end,
-                            ),
+            for (final (int target, String Function(int) format, String label)
+                in rows)
+              GrowIn(
+                builder: (BuildContext context, double t) {
+                  final String value = format((target * t).round());
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: wide
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: <Widget>[
+                              SizedBox(
+                                width: 260,
+                                child: Text(
+                                  value,
+                                  style: number,
+                                  textAlign: TextAlign.end,
+                                ),
+                              ),
+                              const SizedBox(width: 28),
+                              Expanded(child: Text(label, style: sentence)),
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(value, style: number),
+                              Text(label, style: sentence),
+                            ],
                           ),
-                          const SizedBox(width: 28),
-                          Expanded(child: Text(label, style: sentence)),
-                        ],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(value, style: number),
-                          Text(label, style: sentence),
-                        ],
-                      ),
+                  );
+                },
               ),
           ],
         );
@@ -233,12 +237,15 @@ class _LanguageBars extends StatelessWidget {
                               color: scheme.surfaceContainerHighest,
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: Container(
-                              width: c.maxWidth * s.share / maxShare,
-                              decoration: BoxDecoration(
-                                color: scheme.primary,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
+                            child: GrowIn(
+                              builder: (BuildContext context, double t) =>
+                                  Container(
+                                    width: c.maxWidth * s.share / maxShare * t,
+                                    decoration: BoxDecoration(
+                                      color: scheme.primary,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                  ),
                             ),
                           ),
                     ),

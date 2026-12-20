@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Media/Files/file.dart';
 import 'package:anthology/Media/Files/file_tile.dart';
+import 'package:anthology/Media/Images/sized_asset_image.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
@@ -12,10 +13,12 @@ import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
-import 'package:jotrockenmitlocken/Pages/HomePage/reveal.dart';
+import 'package:anthology/Widgets/Motion/reveal.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
-import 'package:jotrockenmitlocken/Widgets/hover_zoom.dart';
+import 'package:anthology/Decoration/hover_card.dart';
+import 'package:anthology/Widgets/Motion/hover_zoom.dart';
+import 'package:anthology/Decoration/section_heading.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
@@ -114,7 +117,10 @@ class _Hero extends StatelessWidget {
             );
             return Stack(
               children: <Widget>[
-                const Positioned.fill(child: SearchTrail()),
+                // The trail animates for seconds; on its own layer the text and the sky are not repainted with it.
+                const Positioned.fill(
+                  child: RepaintBoundary(child: SearchTrail()),
+                ),
                 Padding(
                   padding: EdgeInsets.fromLTRB(pad, wide ? 72 : 40, pad, 56),
                   child: wide
@@ -298,16 +304,9 @@ class _Entries extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.homeEntriesHeading,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
+                  SectionHeading(l10n.homeEntriesHeading),
+                  const SizedBox(height: 28),
                   for (final BlogPageConfig entry in entries) ...<Widget>[
-                    const Divider(height: 1),
                     _EntryRow(
                       entry: entry,
                       wide: wide,
@@ -318,8 +317,8 @@ class _Entries extends StatelessWidget {
                               path: gitHub.path + entry.githubRepo,
                             ),
                     ),
+                    const SizedBox(height: 20),
                   ],
-                  const Divider(height: 1),
                 ],
               ),
             ),
@@ -351,7 +350,7 @@ class _EntryRow extends StatelessWidget {
       child: AspectRatio(
         aspectRatio: 16 / 10,
         child: HoverZoom(
-          child: Image.asset(
+          child: SizedAssetImage(
             entry.landingPageEntryImagePath,
             fit: BoxFit.cover,
             semanticLabel: entry.landingPageEntryImageCaptioning,
@@ -416,8 +415,8 @@ class _EntryRow extends StatelessWidget {
         ],
       ],
     );
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: wide ? 36 : 28),
+    return HoverCard(
+      padding: EdgeInsets.all(wide ? 28 : 16),
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,

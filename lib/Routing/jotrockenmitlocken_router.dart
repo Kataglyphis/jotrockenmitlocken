@@ -19,7 +19,7 @@ import 'package:anthology/Routing/router_creater.dart';
 
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/Pages/stateful_branch_info_provider.dart';
-import 'package:jotrockenmitlocken/Routing/page_entrance.dart';
+import 'package:anthology/Widgets/Motion/page_entrance.dart';
 
 /// Every jotrockenmitlocken route, each paired with its [StatefulBranchInfoProvider]; the navigation bar's pages first.
 class JotrockenMitLockenRoutes extends RoutesCreator {
