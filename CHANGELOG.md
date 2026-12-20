@@ -24,6 +24,7 @@
   cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
 - On a phone a project's logo sits above its text, so the text gets the whole width.
 - A long page offers a button back to its top once you are more than a screen down (ANThology's `BackToTop`).
+- Every blog post shows how far down you are in a thin bar under the title bar (ANThology's `ReadingProgress`).
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
   it on GitHub.
 - The engineering numbers are read and parsed once for the whole app instead of once per page.
