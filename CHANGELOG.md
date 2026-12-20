@@ -27,6 +27,7 @@
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
   it on GitHub.
 - The engineering numbers are read and parsed once for the whole app instead of once per page.
+- On a Mac or an iPad the start page's palette hint reads ⌘ K instead of Ctrl K.
 
 ### Hooks by absolute path
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.

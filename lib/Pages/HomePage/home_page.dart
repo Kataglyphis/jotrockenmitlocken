@@ -267,7 +267,11 @@ class _HeroText extends StatelessWidget {
                   // A phone has no Ctrl key, and the cap would push the label past its width.
                   if (width >= 600) ...<Widget>[
                     const SizedBox(width: 10),
-                    const _KeyCap('Ctrl K'),
+                    // The palette answers both; a Mac's keyboard says ⌘.
+                    _KeyCap(switch (Theme.of(context).platform) {
+                      TargetPlatform.macOS || TargetPlatform.iOS => '⌘ K',
+                      _ => 'Ctrl K',
+                    }),
                   ],
                 ],
               ),
