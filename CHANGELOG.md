@@ -23,6 +23,7 @@
   it on GitHub, the biggest first, with chips to narrow them down by main language and a live count. One, two or three
   cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
 - On a phone a project's logo sits above its text, so the text gets the whole width.
+- A long page offers a button back to its top once you are more than a screen down (ANThology's `BackToTop`).
 
 ### Hooks by absolute path
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
