@@ -25,8 +25,7 @@ class CheckStatus extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        // Font Awesome's regular style, not Material's: a family the app takes no icon from is shipped whole (85 KB),
-        // one it does use is cut down to those glyphs. See also the repository cards' arrow.
+        // Font Awesome, not Material: a font family the app uses no icon from ships whole (85 KB), a used one as its glyphs.
         FaIcon(
           total == 0
               ? FontAwesomeIcons.circle
