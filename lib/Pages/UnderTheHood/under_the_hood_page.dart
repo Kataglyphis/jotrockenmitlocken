@@ -18,10 +18,26 @@ import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 /// The bundled numbers; `scripts/collect_engineering_stats.py` refreshes them on every deploy.
 const String engineeringStatsPath = 'assets/settings/engineering_stats.json';
 
-Future<EngineeringStats> loadEngineeringStats([AssetBundle? bundle]) async {
-  final String raw = await (bundle ?? rootBundle).loadString(
-    engineeringStatsPath,
+Future<EngineeringStats> loadEngineeringStats([AssetBundle? bundle]) {
+  if (bundle != null) return _readEngineeringStats(bundle);
+  // Read and parsed once for the whole app: the projects page, this page and the palette share it.
+  return _engineeringStats ??= _readEngineeringStats(rootBundle).then(
+    (EngineeringStats stats) => _loadedEngineeringStats = stats,
+    onError: (Object error, StackTrace stack) {
+      _engineeringStats = null; // A later visit tries again.
+      Error.throwWithStackTrace(error, stack);
+    },
   );
+}
+
+Future<EngineeringStats>? _engineeringStats;
+EngineeringStats? _loadedEngineeringStats;
+
+/// The numbers once [loadEngineeringStats] has read them, else null; for code that cannot wait.
+EngineeringStats? get loadedEngineeringStats => _loadedEngineeringStats;
+
+Future<EngineeringStats> _readEngineeringStats(AssetBundle bundle) async {
+  final String raw = await bundle.loadString(engineeringStatsPath);
   return EngineeringStats.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 }
 

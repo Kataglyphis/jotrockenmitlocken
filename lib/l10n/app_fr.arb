@@ -25,6 +25,7 @@
   "paletteHint": "Aller à une page ou ouvrir un profil",
   "paletteNoMatch": "Rien ne correspond à « {query} ».",
   "paletteOpenProfile": "Ouvrir {name}",
+  "paletteRepository": "Dépôt sur GitHub",
   "underTheHood": "Sous le capot",
   "hoodIntro": "Ces chiffres sont collectés à chaque déploiement depuis GitHub et l'outillage commun, pas écrits dans un CV.",
   "hoodAsOf": "Au {date}",

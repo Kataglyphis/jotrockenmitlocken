@@ -257,6 +257,12 @@ abstract class AppLocalizations {
   /// **'Open {name}'**
   String paletteOpenProfile(String name);
 
+  /// No description provided for @paletteRepository.
+  ///
+  /// In en, this message translates to:
+  /// **'Repository on GitHub'**
+  String get paletteRepository;
+
   /// No description provided for @underTheHood.
   ///
   /// In en, this message translates to:

@@ -19,6 +19,8 @@ import 'package:anthology/user_settings.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/CommandPalette/site_commands.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configurations.dart';
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
 import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
@@ -75,31 +77,36 @@ class App extends StatelessWidget {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
       themeBuilder: editorialTheme,
-      overlayBuilder: (BuildContext context, Widget child, GoRouter router) =>
-          CommandPalette(
-            commands: (BuildContext context) {
-              final attributes = AppAttributesScope.maybeOf(context);
-              final screens = attributes?.screenConfigurations;
-              return siteCommands(
-                context,
-                router: router,
-                blogEntries: screens is BlogDependentScreenConfigurations
-                    ? screens.getBlogPagesConfig()
-                    : const <BlogPageConfig>[],
-                socialLinks:
-                    attributes?.userSettings.socialMediaLinksConfig ??
-                    const <String, ExternalLinkConfig>{},
-              );
-            },
-            texts: (BuildContext context) {
-              final AppLocalizations l10n = AppLocalizations.of(context)!;
-              return PaletteTexts(
-                hint: l10n.paletteHint,
-                noMatch: l10n.paletteNoMatch,
-              );
-            },
-            child: child,
-          ),
+      overlayBuilder: (BuildContext context, Widget child, GoRouter router) {
+        // Read early, so the palette lists the repositories the first time it opens.
+        loadEngineeringStats().ignore();
+        return CommandPalette(
+          commands: (BuildContext context) {
+            final attributes = AppAttributesScope.maybeOf(context);
+            final screens = attributes?.screenConfigurations;
+            return siteCommands(
+              context,
+              router: router,
+              blogEntries: screens is BlogDependentScreenConfigurations
+                  ? screens.getBlogPagesConfig()
+                  : const <BlogPageConfig>[],
+              socialLinks:
+                  attributes?.userSettings.socialMediaLinksConfig ??
+                  const <String, ExternalLinkConfig>{},
+              repositories:
+                  loadedEngineeringStats?.repositories ?? const <RepoStats>[],
+            );
+          },
+          texts: (BuildContext context) {
+            final AppLocalizations l10n = AppLocalizations.of(context)!;
+            return PaletteTexts(
+              hint: l10n.paletteHint,
+              noMatch: l10n.paletteNoMatch,
+            );
+          },
+          child: child,
+        );
+      },
       appLocalizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
       ],

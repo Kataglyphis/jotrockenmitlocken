@@ -98,6 +98,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get paletteRepository => 'Repository auf GitHub';
+
+  @override
   String get underTheHood => 'Unter der Haube';
 
   @override

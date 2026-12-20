@@ -39,6 +39,7 @@
       }
     }
   },
+  "paletteRepository": "Repository on GitHub",
   "underTheHood": "Under the hood",
   "hoodIntro": "These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.",
   "hoodAsOf": "As of {date}",

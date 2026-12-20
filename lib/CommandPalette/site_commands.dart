@@ -6,6 +6,7 @@ import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Every page of the site and the external profiles, as palette commands in the current language.
@@ -14,6 +15,7 @@ List<PaletteCommand> siteCommands(
   required GoRouter router,
   required List<BlogPageConfig> blogEntries,
   required Map<String, ExternalLinkConfig> socialLinks,
+  List<RepoStats> repositories = const <RepoStats>[],
 }) {
   final AppLocalizations l10n = AppLocalizations.of(context)!;
   final AnthologyLocalizations shared = AnthologyLocalizations.of(context)!;
@@ -102,6 +104,24 @@ List<PaletteCommand> siteCommands(
       '/openSourceLicenses',
       <String>['licenses', 'lizenzen'],
     ),
+    for (final RepoStats repo in repositories)
+      PaletteCommand(
+        title: repo.name,
+        icon: Icons.code,
+        detail: l10n.paletteRepository,
+        keywords: <String>[
+          'github',
+          'repo',
+          ...repo.topLanguages(),
+          repo.description,
+        ],
+        run: () {
+          final Uri uri = Uri.parse(repo.url);
+          BrowserHelper.launchInBrowser(
+            ExternalLinkConfig(host: uri.host, path: uri.path),
+          );
+        },
+      ),
     for (final MapEntry<String, ExternalLinkConfig> link in socialLinks.entries)
       PaletteCommand(
         title: l10n.paletteOpenProfile(link.key),
