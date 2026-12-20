@@ -1,3 +1,4 @@
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
@@ -24,13 +25,15 @@ class CheckStatus extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(
+        // Font Awesome's regular style, not Material's: a family the app takes no icon from is shipped whole (85 KB),
+        // one it does use is cut down to those glyphs. See also the repository cards' arrow.
+        FaIcon(
           total == 0
-              ? Icons.remove_circle_outline
+              ? FontAwesomeIcons.circle
               : green
-              ? Icons.check_circle_outline
-              : Icons.error_outline,
-          size: 18,
+              ? FontAwesomeIcons.circleCheck
+              : FontAwesomeIcons.circleXmark,
+          size: 16,
           color: color,
         ),
         const SizedBox(width: 6),

@@ -1,3 +1,4 @@
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Decoration/hover_card.dart';
@@ -185,9 +186,10 @@ class _RepoCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Icon(
-                  Icons.north_east,
-                  size: 18,
+                // Font Awesome's solid style: used once, its 405 KB font ships as these few glyphs instead of whole.
+                FaIcon(
+                  FontAwesomeIcons.arrowUpRightFromSquare,
+                  size: 14,
                   color: scheme.onSurfaceVariant,
                 ),
               ],
