@@ -257,6 +257,30 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsMoreHeading => 'Weitere Repositorys';
+
+  @override
+  String get projectsMoreIntro =>
+      'Alles andere, was ich offen baue, das größte zuerst. Wähle eine Sprache, um die Liste einzugrenzen.';
+
+  @override
+  String get projectsFilterAll => 'Alle';
+
+  @override
+  String get projectsFilterLabel => 'Hauptsprache';
+
+  @override
+  String projectsMoreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Repositorys',
+      one: '1 Repository',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get neuronsSample => 'Beispiel zeichnen';
 
   @override

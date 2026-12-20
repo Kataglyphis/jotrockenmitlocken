@@ -1,0 +1,249 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:anthology/Decoration/hover_card.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/projects_page.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+
+/// GitHub's colours for the languages these repositories are mostly written in; a dot beside the name, never alone.
+const Map<String, Color> _languageColors = <String, Color>{
+  'C++': Color(0xFFF34B7D),
+  'Dart': Color(0xFF00B4AB),
+  'HTML': Color(0xFFE34C26),
+  'Python': Color(0xFF3572A5),
+  'Rust': Color(0xFFDEA584),
+  'Shell': Color(0xFF89E051),
+  'TeX': Color(0xFF3D6117),
+};
+
+/// Every other repository as a card that opens it, narrowed down by its main language.
+class RepositoryGrid extends StatefulWidget {
+  const RepositoryGrid({super.key, required this.repositories});
+
+  final List<RepoStats> repositories;
+
+  /// A repository's largest language, or null when GitHub counts no code.
+  static String? mainLanguage(RepoStats repo) =>
+      repo.topLanguages(1).firstOrNull;
+
+  /// The main languages, the most common first, then by name.
+  static List<String> languagesOf(List<RepoStats> repositories) {
+    final Map<String, int> count = <String, int>{};
+    for (final RepoStats r in repositories) {
+      final String? language = mainLanguage(r);
+      if (language != null) count[language] = (count[language] ?? 0) + 1;
+    }
+    return count.keys.toList()..sort((String a, String b) {
+      final int byCount = count[b]!.compareTo(count[a]!);
+      return byCount != 0 ? byCount : a.compareTo(b);
+    });
+  }
+
+  @override
+  State<RepositoryGrid> createState() => _RepositoryGridState();
+}
+
+class _RepositoryGridState extends State<RepositoryGrid> {
+  String? _language;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final List<String> languages = RepositoryGrid.languagesOf(
+      widget.repositories,
+    );
+    final List<RepoStats> shown = <RepoStats>[
+      for (final RepoStats r in widget.repositories)
+        if (_language == null || RepositoryGrid.mainLanguage(r) == _language) r,
+    ];
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Semantics(
+          container: true,
+          label: l10n.projectsFilterLabel,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              ChoiceChip(
+                label: Text(l10n.projectsFilterAll),
+                selected: _language == null,
+                onSelected: (_) => setState(() => _language = null),
+              ),
+              for (final String language in languages)
+                ChoiceChip(
+                  avatar: _Dot(language),
+                  label: Text(language),
+                  selected: _language == language,
+                  onSelected: (bool on) =>
+                      setState(() => _language = on ? language : null),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            l10n.projectsMoreCount(shown.length),
+            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        const SizedBox(height: 20),
+        AnimatedSize(
+          duration: still ? Duration.zero : const Duration(milliseconds: 320),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: AnimatedSwitcher(
+            duration: still ? Duration.zero : const Duration(milliseconds: 220),
+            layoutBuilder: (Widget? current, List<Widget> previous) => Stack(
+              alignment: Alignment.topCenter,
+              children: <Widget>[...previous, ?current],
+            ),
+            child: _Cards(key: ValueKey<String?>(_language), repos: shown),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The cards in rows of one, two or three by the width; the cards in a row share its height.
+class _Cards extends StatelessWidget {
+  const _Cards({super.key, required this.repos});
+
+  final List<RepoStats> repos;
+
+  static const double _gap = 16;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (BuildContext context, BoxConstraints constraints) {
+      final double width = constraints.maxWidth;
+      final int columns = width >= 900
+          ? 3
+          : width >= 560
+          ? 2
+          : 1;
+      return Column(
+        children: <Widget>[
+          for (int start = 0; start < repos.length; start += columns)
+            Padding(
+              padding: EdgeInsets.only(top: start == 0 ? 0 : _gap),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (int i = start; i < start + columns; i++) ...<Widget>[
+                      if (i > start) const SizedBox(width: _gap),
+                      Expanded(
+                        child: i < repos.length
+                            ? _RepoCard(repo: repos[i])
+                            : const SizedBox(),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+class _RepoCard extends StatelessWidget {
+  const _RepoCard({required this.repo});
+
+  final RepoStats repo;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme text = Theme.of(context).textTheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final String? language = RepositoryGrid.mainLanguage(repo);
+    return HoverCard(
+      padding: const EdgeInsets.all(20),
+      onTap: () => openUrl(repo.url),
+      child: Semantics(
+        link: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    repo.name,
+                    style: text.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.north_east,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+            if (repo.description.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              Text(
+                repo.description.trim(),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+            const Spacer(),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 16,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                if (language != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      _Dot(language),
+                      const SizedBox(width: 6),
+                      Text(language, style: text.bodySmall),
+                    ],
+                  ),
+                CheckStatus(repo: repo),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot(this.language);
+
+  final String language;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: 10,
+      height: 10,
+      decoration: BoxDecoration(
+        color:
+            _languageColors[language] ?? Theme.of(context).colorScheme.primary,
+        shape: BoxShape.circle,
+      ),
+    ),
+  );
+}

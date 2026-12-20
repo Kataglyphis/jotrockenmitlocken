@@ -160,6 +160,18 @@
       }
     }
   },
+  "projectsMoreHeading": "More repositories",
+  "projectsMoreIntro": "Everything else I build in the open, the biggest first. Pick a language to narrow it down.",
+  "projectsFilterAll": "All",
+  "projectsFilterLabel": "Main language",
+  "projectsMoreCount": "{count, plural, =1{1 repository} other{{count} repositories}}",
+  "@projectsMoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "neuronsSample": "Draw an example",
   "neuronsNothingYet": "Nothing drawn yet.",
   "neuronsReads": "The net reads a {digit} ({share} sure).",

@@ -19,6 +19,10 @@
   entrances fade a cached picture instead of repainting the page; blog and project images are decoded at the size they
   are drawn.
 - The theme, the motion widgets, the cards, the headings and the image helper live in ANThology, for every app.
+- New on the projects page: "More repositories" shows every public repository that is not featured, as cards that open
+  it on GitHub, the biggest first, with chips to narrow them down by main language and a live count. One, two or three
+  cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
+- On a phone a project's logo sits above its text, so the text gets the whole width.
 
 ### Hooks by absolute path
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.

@@ -10,7 +10,9 @@ import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
+import 'package:anthology/Decoration/section_heading.dart';
 import 'package:anthology/Widgets/Motion/hover_zoom.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/repository_grid.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Opens a full `https://` URL through ANThology's browser helper.
@@ -65,6 +67,20 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   ),
                 ],
                 const Divider(height: 1),
+                if (snap.requireData.more.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 64),
+                  SectionHeading(l10n.projectsMoreHeading),
+                  const SizedBox(height: 12),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: Text(
+                      l10n.projectsMoreIntro,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  RepositoryGrid(repositories: snap.requireData.more),
+                ],
               ];
             } else if (snap.hasError) {
               body = <Widget>[
@@ -205,7 +221,8 @@ class _ProjectRow extends StatelessWidget {
           Expanded(flex: 5, child: details),
         ],
       );
-    } else if (lead) {
+    } else if (lead || !wide) {
+      // On a phone the text gets the whole width; beside a logo it would wrap every few words.
       layout = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[picture, const SizedBox(height: 20), details],

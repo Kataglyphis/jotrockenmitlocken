@@ -503,6 +503,36 @@ abstract class AppLocalizations {
   /// **'The projects could not be loaded: {error}'**
   String projectsLoadError(String error);
 
+  /// No description provided for @projectsMoreHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'More repositories'**
+  String get projectsMoreHeading;
+
+  /// No description provided for @projectsMoreIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else I build in the open, the biggest first. Pick a language to narrow it down.'**
+  String get projectsMoreIntro;
+
+  /// No description provided for @projectsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get projectsFilterAll;
+
+  /// No description provided for @projectsFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Main language'**
+  String get projectsFilterLabel;
+
+  /// No description provided for @projectsMoreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 repository} other{{count} repositories}}'**
+  String projectsMoreCount(int count);
+
   /// No description provided for @neuronsSample.
   ///
   /// In en, this message translates to:

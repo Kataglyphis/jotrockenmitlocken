@@ -1,0 +1,90 @@
+// Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/repository_grid.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
+import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+
+RepoStats _repo(String name, Map<String, int> languages) => RepoStats(
+  name: name,
+  description: 'About $name',
+  url: 'https://github.com/Kataglyphis/$name',
+  pushedAt: DateTime.utc(2026, 12, 14),
+  languages: languages,
+  checksPassed: 1,
+  checksFailed: 0,
+);
+
+final List<RepoStats> _repos = <RepoStats>[
+  _repo('Alpha', <String, int>{'Python': 9, 'Shell': 1}),
+  _repo('Beta', <String, int>{'C++': 5}),
+  _repo('Gamma', <String, int>{'Python': 3}),
+  _repo('Delta', <String, int>{}),
+];
+
+/// English, so the assertions hold on a German or French machine; [width] picks the number of columns.
+Widget _host({double width = 1000}) => MaterialApp(
+  locale: const Locale('en'),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: Scaffold(
+    body: SingleChildScrollView(
+      child: Center(
+        child: SizedBox(
+          width: width,
+          child: RepositoryGrid(repositories: _repos),
+        ),
+      ),
+    ),
+  ),
+);
+
+void main() {
+  test('the main languages, the most common first, then by name', () {
+    expect(RepositoryGrid.languagesOf(_repos), <String>['Python', 'C++']);
+    expect(RepositoryGrid.mainLanguage(_repos.last), isNull);
+  });
+
+  testWidgets('a language chip narrows the cards and All brings them back', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_host());
+    expect(find.text('4 repositories'), findsOneWidget);
+    expect(find.text('Beta'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Python'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 repositories'), findsOneWidget);
+    expect(find.text('Alpha'), findsOneWidget);
+    expect(find.text('Gamma'), findsOneWidget);
+    expect(find.text('Beta'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+    await tester.pumpAndSettle();
+    expect(find.text('4 repositories'), findsOneWidget);
+    expect(find.text('Delta'), findsOneWidget);
+  });
+
+  testWidgets('three cards share a row on a laptop and stack on a phone', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_host());
+    expect(
+      tester.getTopLeft(find.text('Alpha')).dy,
+      tester.getTopLeft(find.text('Gamma')).dy,
+    );
+
+    await tester.pumpWidget(_host(width: 360));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Beta')).dy,
+      greaterThan(tester.getTopLeft(find.text('Alpha')).dy),
+    );
+  });
+}

@@ -107,6 +107,17 @@ class EngineeringStats {
   final List<RepoStats> repositories;
   final List<FeaturedProject> featured;
 
+  /// The repositories not featured, the most code first, so the bigger projects lead.
+  List<RepoStats> get more {
+    final Set<String> shown = <String>{
+      for (final FeaturedProject f in featured) f.repo,
+    };
+    int size(RepoStats r) =>
+        r.languages.values.fold(0, (int a, int b) => a + b);
+    return repositories.where((RepoStats r) => !shown.contains(r.name)).toList()
+      ..sort((RepoStats a, RepoStats b) => size(b).compareTo(size(a)));
+  }
+
   /// Each featured project with its repository; one GitHub no longer lists is left out.
   List<(FeaturedProject, RepoStats)> get showcase =>
       <(FeaturedProject, RepoStats)>[
