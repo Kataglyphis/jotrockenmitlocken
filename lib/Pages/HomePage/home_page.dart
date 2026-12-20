@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Media/Files/file.dart';
 import 'package:anthology/Media/Files/file_tile.dart';
-import 'package:anthology/Media/Images/sized_asset_image.dart';
+import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
