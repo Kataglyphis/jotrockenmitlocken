@@ -23,6 +23,7 @@ import 'package:anthology/Decoration/section_heading.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/reading_time.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
+import 'package:jotrockenmitlocken/Widgets/load_when_near.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
 class HomePage extends StatelessWidget {
@@ -358,11 +359,14 @@ class _EntryRow extends StatelessWidget {
         aspectRatio: 16 / 10,
         // An animated entry just below a laptop's screen kept the page drawing 13 frames a second.
         child: OnScreenTickers(
-          child: HoverZoom(
-            child: SizedAssetImage(
-              entry.landingPageEntryImagePath,
-              fit: BoxFit.cover,
-              semanticLabel: entry.landingPageEntryImageCaptioning,
+          // Most of the first visit's pictures by weight; fetched when the reader nears them.
+          child: LoadWhenNear(
+            child: HoverZoom(
+              child: SizedAssetImage(
+                entry.landingPageEntryImagePath,
+                fit: BoxFit.cover,
+                semanticLabel: entry.landingPageEntryImageCaptioning,
+              ),
             ),
           ),
         ),
