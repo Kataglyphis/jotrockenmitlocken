@@ -181,6 +181,13 @@
   "@colonyKeyR": {
     "description": "Tooltip of the start-again button on the colony page, naming its keyboard shortcut."
   },
+  "colonyKey": "Shortcut: {key}",
+  "@colonyKey": {
+    "description": "Tooltip naming a control's keyboard shortcut on the colony page.",
+    "placeholders": {
+      "key": {"type": "String"}
+    }
+  },
   "colonyDelivered": "{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}",
   "@colonyDelivered": {
     "placeholders": {

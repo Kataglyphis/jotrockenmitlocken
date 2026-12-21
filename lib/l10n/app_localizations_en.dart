@@ -274,6 +274,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyKeyR => 'Shortcut: R';
 
   @override
+  String colonyKey(String key) {
+    return 'Shortcut: $key';
+  }
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

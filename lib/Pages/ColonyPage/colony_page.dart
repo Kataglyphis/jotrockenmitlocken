@@ -142,6 +142,13 @@ class _ColonyPageState extends State<ColonyPage>
   ///
   /// A focused button or text field keeps its own use of the key, and R with a modifier (a browser's reload) is left
   /// alone.
+  static final Map<LogicalKeyboardKey, int> _speedKeys =
+      <LogicalKeyboardKey, int>{
+        LogicalKeyboardKey.digit1: 1,
+        LogicalKeyboardKey.digit2: 2,
+        LogicalKeyboardKey.digit4: 4,
+      };
+
   bool _onKey(KeyEvent event) {
     if (event is! KeyDownEvent || !_shown) return false;
     final HardwareKeyboard keys = HardwareKeyboard.instance;
@@ -156,6 +163,19 @@ class _ColonyPageState extends State<ColonyPage>
     }
     if (event.logicalKey == LogicalKeyboardKey.keyR) {
       _reset();
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyW) {
+      setState(
+        () => _tool = _tool == ColonyTool.wall
+            ? ColonyTool.food
+            : ColonyTool.wall,
+      );
+      return true;
+    }
+    final int? speed = _speedKeys[event.logicalKey];
+    if (speed != null) {
+      setState(() => _speed = speed);
       return true;
     }
     return false;
@@ -344,7 +364,7 @@ class _ColonyPageState extends State<ColonyPage>
                       ButtonSegment<int>(
                         value: speed,
                         label: Text('$speed×'),
-                        tooltip: l10n.colonySpeed,
+                        tooltip: l10n.colonyKey('$speed'),
                       ),
                   ],
                   selected: <int>{_speed},
@@ -362,11 +382,13 @@ class _ColonyPageState extends State<ColonyPage>
                       value: ColonyTool.food,
                       icon: const Icon(Icons.grain, size: 18),
                       label: Text(l10n.colonyToolFood),
+                      tooltip: l10n.colonyKey('W'),
                     ),
                     ButtonSegment<ColonyTool>(
                       value: ColonyTool.wall,
                       icon: const Icon(Icons.draw_outlined, size: 18),
                       label: Text(l10n.colonyToolWall),
+                      tooltip: l10n.colonyKey('W'),
                     ),
                   ],
                   selected: <ColonyTool>{_tool},

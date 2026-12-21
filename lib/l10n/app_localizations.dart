@@ -563,6 +563,12 @@ abstract class AppLocalizations {
   /// **'Shortcut: R'**
   String get colonyKeyR;
 
+  /// Tooltip naming a control's keyboard shortcut on the colony page.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut: {key}'**
+  String colonyKey(String key);
+
   /// No description provided for @colonyDelivered.
   ///
   /// In en, this message translates to:

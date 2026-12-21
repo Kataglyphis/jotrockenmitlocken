@@ -46,6 +46,27 @@ void main() {
       await tester.pump();
       expect(find.byIcon(Icons.pause), findsOneWidget);
 
+      // W switches to walls and back; 1, 2 and 4 pick the speed.
+      ColonyTool tool() => tester
+          .widget<SegmentedButton<ColonyTool>>(
+            find.byType(SegmentedButton<ColonyTool>),
+          )
+          .selected
+          .single;
+      int speed() => tester
+          .widget<SegmentedButton<int>>(find.byType(SegmentedButton<int>).first)
+          .selected
+          .single;
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyW);
+      await tester.pump();
+      expect(tool(), ColonyTool.wall);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyW);
+      await tester.pump();
+      expect(tool(), ColonyTool.food);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+      await tester.pump();
+      expect(speed(), 2);
+
       await tester.tap(find.text('4×'));
       await _frames(tester, 400);
       expect(find.text(l10n.colonyDelivered(0)), findsNothing);

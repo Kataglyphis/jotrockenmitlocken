@@ -275,6 +275,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonyKeyR => 'Raccourci : R';
 
   @override
+  String colonyKey(String key) {
+    return 'Raccourci : $key';
+  }
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

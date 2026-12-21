@@ -111,16 +111,10 @@ class _DigitPageState extends State<DigitPage> {
     super.dispose();
   }
 
-  // Ctrl+Z or ⌘Z takes back a stroke, only while this page is shown and no text field (the palette's) has the keys.
+  // Ctrl+Z or ⌘Z takes back a stroke and Delete or Backspace clears the pad, only while this page is shown and no text field (the palette's) has the keys.
   bool _onKey(KeyEvent event) {
     final DigitNet? net = _loaded;
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.keyZ ||
-        !(HardwareKeyboard.instance.isControlPressed ||
-            HardwareKeyboard.instance.isMetaPressed) ||
-        !_shown ||
-        net == null ||
-        _strokes.isEmpty) {
+    if (event is! KeyDownEvent || !_shown || net == null || _strokes.isEmpty) {
       return false;
     }
     final BuildContext? focused = FocusManager.instance.primaryFocus?.context;
@@ -128,9 +122,27 @@ class _DigitPageState extends State<DigitPage> {
         focused.findAncestorWidgetOfExactType<EditableText>() != null) {
       return false;
     }
-    _undo(net);
-    return true;
+    final HardwareKeyboard keys = HardwareKeyboard.instance;
+    final bool command = keys.isControlPressed || keys.isMetaPressed;
+    final LogicalKeyboardKey key = event.logicalKey;
+    if (command && key == LogicalKeyboardKey.keyZ) {
+      _undo(net);
+      return true;
+    }
+    if (!command &&
+        !keys.isAltPressed &&
+        (key == LogicalKeyboardKey.delete ||
+            key == LogicalKeyboardKey.backspace)) {
+      _clear();
+      return true;
+    }
+    return false;
   }
+
+  void _clear() => setState(() {
+    _strokes.clear();
+    _reading = null;
+  });
 
   void _undo(DigitNet net) {
     _strokes.removeLast();
@@ -175,10 +187,7 @@ class _DigitPageState extends State<DigitPage> {
                 undoLabel: l10n.neuronsUndo,
                 onUndo: () => _undo(net),
                 clearLabel: l10n.neuronsClear,
-                onClear: () => setState(() {
-                  _strokes.clear();
-                  _reading = null;
-                }),
+                onClear: _clear,
                 sampleLabel: l10n.neuronsSample,
                 onSample: () {
                   final (_, List<List<Offset>> sample) =
