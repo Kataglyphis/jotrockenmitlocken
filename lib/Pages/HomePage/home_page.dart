@@ -20,7 +20,7 @@ import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
 import 'package:anthology/Decoration/hover_card.dart';
 import 'package:anthology/Widgets/Motion/hover_zoom.dart';
 import 'package:anthology/Decoration/section_heading.dart';
-import 'package:jotrockenmitlocken/Pages/HomePage/reading_time.dart';
+import 'package:anthology/Pages/post_meta.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
 import 'package:jotrockenmitlocken/Widgets/load_when_near.dart';
@@ -384,16 +384,7 @@ class _EntryRow extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        FutureBuilder<int?>(
-          future: loadReadingMinutes(entry.filePath),
-          builder: (BuildContext context, AsyncSnapshot<int?> minutes) => Text(
-            <String>[
-              '${shared.lastModified} ${entry.lastModified}',
-              if (minutes.data case final int m) l10n.homeReadingTime(m),
-            ].join(' · '),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-        ),
+        PostMeta(lastModified: entry.lastModified, filePath: entry.filePath),
         const SizedBox(height: 16),
         Wrap(
           spacing: 8,

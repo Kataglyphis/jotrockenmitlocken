@@ -58,6 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- Each blog post opens with its date, reading time and a button that copies its address (ANThology #50); the reading-time code moved to ANThology, and the home cards use the same line.
 - In the dark theme, the 404 page's picture is dimmed, so its white ground no longer glares (ANThology #49).
 - A mistyped address offers the page it probably meant on the 404 page, such as "Meintest du /colony?" for `/colonie` (ANThology #48).
 - Each repository card on the projects page copies its clone command, `git clone --recurse-submodules …`, from a button beside its name.

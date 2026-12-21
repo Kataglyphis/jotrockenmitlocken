@@ -239,12 +239,6 @@ abstract class AppLocalizations {
   /// **'Search the site'**
   String get homePalette;
 
-  /// Estimated reading time of a blog post, beside its date on the start page.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes} min read'**
-  String homeReadingTime(int minutes);
-
   /// No description provided for @paletteHint.
   ///
   /// In en, this message translates to:
