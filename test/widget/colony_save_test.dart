@@ -3,6 +3,7 @@ library;
 
 import 'package:anthology/Media/Files/file_actions.dart';
 import 'package:anthology_test_support/fake_file_actions.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +45,16 @@ void main() {
     expect(saved.filename, 'colony.png');
     expect(saved.mimeType, 'image/png');
     expect(saved.bytes.sublist(0, 4), <int>[0x89, 0x50, 0x4E, 0x47]);
+
+    // S saves too, as the button's tooltip says.
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+    for (int i = 0; i < 20 && actions.savedBytes.length < 2; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+    }
+    expect(actions.savedBytes, hasLength(2));
 
     await tester.pumpWidget(const SizedBox());
     for (int i = 0; i < 60; i++) {

@@ -201,6 +201,10 @@ class _ColonyPageState extends State<ColonyPage>
       );
       return true;
     }
+    if (event.logicalKey == LogicalKeyboardKey.keyS) {
+      _savePicture(context);
+      return true;
+    }
     final int? speed = _speedKeys[event.logicalKey];
     if (speed != null) {
       setState(() => _speed = speed);
@@ -427,10 +431,13 @@ class _ColonyPageState extends State<ColonyPage>
                       setState(() => _tool = s.first),
                 ),
               ),
-              TextButton.icon(
-                onPressed: () => _savePicture(context),
-                icon: const Icon(Icons.image_outlined),
-                label: Text(l10n.colonySave),
+              Tooltip(
+                message: l10n.keyShortcut('S'),
+                child: TextButton.icon(
+                  onPressed: () => _savePicture(context),
+                  icon: const Icon(Icons.image_outlined),
+                  label: Text(l10n.colonySave),
+                ),
               ),
               Semantics(
                 container: true,
