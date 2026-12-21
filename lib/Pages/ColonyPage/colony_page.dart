@@ -14,10 +14,14 @@ import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 const int colonyWidth = 240;
 const int colonyHeight = 150;
 
-/// A fresh colony with two food piles, the same on every visit.
-ColonySim newColony() => ColonySim(width: colonyWidth, height: colonyHeight)
-  ..addFood(40, 30)
-  ..addFood(200, 120);
+/// The colony sizes a visitor can pick; the middle one is where the page starts.
+const List<int> colonySizes = <int>[200, 600, 1500];
+
+/// A fresh colony of [ants] with two food piles, the same on every visit.
+ColonySim newColony({int ants = 600}) =>
+    ColonySim(width: colonyWidth, height: colonyHeight, ants: ants)
+      ..addFood(40, 30)
+      ..addFood(200, 120);
 
 /// The field's colours, all from the Kataglyphis theme.
 class ColonyColors {
@@ -151,7 +155,12 @@ class _ColonyPageState extends State<ColonyPage>
   }
 
   void _reset() {
-    setState(() => _sim = newColony());
+    setState(() => _sim = newColony(ants: _sim.antCount));
+    _render();
+  }
+
+  void _resize(int ants) {
+    setState(() => _sim = newColony(ants: ants));
     _render();
   }
 
@@ -247,6 +256,25 @@ class _ColonyPageState extends State<ColonyPage>
                   selected: <int>{_speed},
                   onSelectionChanged: (Set<int> s) =>
                       setState(() => _speed = s.first),
+                ),
+              ),
+              Semantics(
+                container: true,
+                label: l10n.colonyAnts,
+                child: SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  segments: <ButtonSegment<int>>[
+                    for (final int ants in colonySizes)
+                      ButtonSegment<int>(
+                        value: ants,
+                        icon: const Icon(Icons.bug_report_outlined, size: 16),
+                        label: Text('$ants'),
+                        tooltip: l10n.colonyAnts,
+                      ),
+                  ],
+                  selected: <int>{_sim.antCount},
+                  // A new size starts a new colony; the old trails belong to the old one.
+                  onSelectionChanged: (Set<int> s) => _resize(s.first),
                 ),
               ),
               ValueListenableBuilder<int>(

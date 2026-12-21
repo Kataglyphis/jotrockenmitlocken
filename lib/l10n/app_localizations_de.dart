@@ -230,6 +230,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonySpeed => 'Tempo';
 
   @override
+  String get colonyAnts => 'Ameisen';
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

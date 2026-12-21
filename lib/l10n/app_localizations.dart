@@ -479,6 +479,12 @@ abstract class AppLocalizations {
   /// **'Speed'**
   String get colonySpeed;
 
+  /// Label of the choice of colony size on the colony page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ants'**
+  String get colonyAnts;
+
   /// No description provided for @colonyDelivered.
   ///
   /// In en, this message translates to:

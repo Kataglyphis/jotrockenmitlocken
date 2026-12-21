@@ -74,4 +74,13 @@ void main() {
     }
     expect(atEdge, lessThan(sim.antCount ~/ 50));
   });
+
+  test('every offered colony size starts with that many ants at the nest', () {
+    expect(colonySizes, contains(newColony().antCount));
+    for (final int ants in colonySizes) {
+      final ColonySim sim = newColony(ants: ants);
+      expect(sim.antCount, ants);
+      expect(sim.x.every((double v) => v == sim.nestX), isTrue);
+    }
+  });
 }
