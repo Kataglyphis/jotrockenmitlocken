@@ -8,9 +8,14 @@ arrows and maths, plus every character of the built assets' text and of lib/'s D
 over the same build only keeps what the first kept. The check at the end fails the build if a character that a source
 uses and the original font had is missing from its copy.
 
+Font files left byte for byte alike then share one URL in FontManifest.json, the package's: the app declares its own
+Roboto only so that the engine does not fetch one from Google, and that is the same Regular file as ANThology's.
+
 usage: subset-web-fonts.py BUILD_WEB_DIR REPO_ROOT
 """
 
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -53,7 +58,8 @@ def kept(used: set[int]) -> set[int]:
 
 def shrink(font_path: Path, unicodes: set[int], used: set[int]) -> tuple[int, int]:
     before = font_path.stat().st_size
-    font = TTFont(font_path)
+    # The original's timestamp, not the time of the run, so equal inputs give equal files.
+    font = TTFont(font_path, recalcTimestamp=False)
     had = set(font.getBestCmap())
     options = subset.Options()
     options.layout_features = ["*"]
@@ -68,6 +74,32 @@ def shrink(font_path: Path, unicodes: set[int], used: set[int]) -> tuple[int, in
         sample = "".join(sorted(map(chr, missing))[:20])
         raise SystemExit(f"{font_path}: lost {len(missing)} used characters, e.g. {sample!r}")
     return before, font_path.stat().st_size
+
+
+def share_identical(build: Path) -> int:
+    """Points every font asset in the manifest at one URL per distinct file; returns how many it moved."""
+    manifest_path = build / "assets" / "FontManifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = [font for family in manifest for font in family["fonts"]]
+    by_digest: dict[str, list[str]] = {}
+    for font in entries:
+        data = (build / "assets" / font["asset"]).read_bytes()
+        by_digest.setdefault(hashlib.sha256(data).hexdigest(), []).append(font["asset"])
+    # A package's path first, so the shared file is the one every app of the package has.
+    chosen = {
+        digest: sorted(set(assets), key=lambda a: (not a.startswith("packages/"), a))[0]
+        for digest, assets in by_digest.items()
+    }
+    moved = 0
+    for font in entries:
+        data = (build / "assets" / font["asset"]).read_bytes()
+        target = chosen[hashlib.sha256(data).hexdigest()]
+        if font["asset"] != target:
+            font["asset"] = target
+            moved += 1
+    if moved:
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    return moved
 
 
 def main() -> int:
@@ -87,6 +119,8 @@ def main() -> int:
         total_before += before
         total_after += after
     print(f"Roboto: {len(fonts)} files, {total_before // 1024} KB -> {total_after // 1024} KB")
+    moved = share_identical(build)
+    print(f"FontManifest: {moved} font(s) now share an identical file's URL")
     return 0
 
 
