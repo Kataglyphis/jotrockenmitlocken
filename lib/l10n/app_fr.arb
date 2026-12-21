@@ -73,6 +73,7 @@
   "colonyLegendHomeTrail": "Piste vers le nid",
   "colonyLegendFoodTrail": "Piste vers la nourriture",
   "colonyLegendWall": "Mur",
+  "colonyRate": "Nourriture rapportée tous les {steps} pas ; dernière valeur {count}",
   "colonyKeySpace": "Raccourci : barre d’espace",
   "colonyKeyR": "Raccourci : R",
   "colonyDelivered": "{count, plural, =0{Rien encore au nid} =1{1 morceau au nid} other{{count} morceaux au nid}}",

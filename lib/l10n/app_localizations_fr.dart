@@ -264,6 +264,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonyLegendWall => 'Mur';
 
   @override
+  String colonyRate(int steps, int count) {
+    return 'Nourriture rapportée tous les $steps pas ; dernière valeur $count';
+  }
+
+  @override
   String get colonyKeySpace => 'Raccourci : barre d’espace';
 
   @override

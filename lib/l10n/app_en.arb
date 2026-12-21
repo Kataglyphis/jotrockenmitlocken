@@ -165,6 +165,14 @@
   "colonyLegendHomeTrail": "Trail home",
   "colonyLegendFoodTrail": "Trail to food",
   "colonyLegendWall": "Wall",
+  "colonyRate": "Food brought home per {steps} steps; latest {count}",
+  "@colonyRate": {
+    "description": "Label of the sparkline of food delivered over time on the colony page.",
+    "placeholders": {
+      "steps": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
   "colonyKeySpace": "Shortcut: space bar",
   "@colonyKeySpace": {
     "description": "Tooltip of the run/pause button on the colony page, naming its keyboard shortcut."

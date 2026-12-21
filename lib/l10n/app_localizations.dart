@@ -545,6 +545,12 @@ abstract class AppLocalizations {
   /// **'Wall'**
   String get colonyLegendWall;
 
+  /// Label of the sparkline of food delivered over time on the colony page.
+  ///
+  /// In en, this message translates to:
+  /// **'Food brought home per {steps} steps; latest {count}'**
+  String colonyRate(int steps, int count);
+
   /// Tooltip of the run/pause button on the colony page, naming its keyboard shortcut.
   ///
   /// In en, this message translates to:

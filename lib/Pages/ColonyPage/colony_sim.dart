@@ -67,6 +67,12 @@ class ColonySim {
   int delivered = 0;
   int steps = 0;
 
+  /// [delivered] every [logEvery] steps, the oldest dropped past [logLength]: how fast food comes home over time.
+  final List<int> deliveredLog = <int>[];
+
+  static const int logEvery = 50;
+  static const int logLength = 120;
+
   static const double nestRadius = 5;
   static const double speed = 1;
   static const double sensorAngle = 0.6;
@@ -200,6 +206,10 @@ class ColonySim {
     }
     food.removeWhere((FoodSource f) => f.amount <= 0);
     steps++;
+    if (steps % logEvery == 0) {
+      deliveredLog.add(delivered);
+      if (deliveredLog.length > logLength) deliveredLog.removeAt(0);
+    }
     _fade(homeScent, blur: steps % 4 == 0);
     _fade(foodScent, blur: steps % 4 == 0);
   }

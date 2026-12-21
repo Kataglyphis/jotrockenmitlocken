@@ -263,6 +263,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyLegendWall => 'Wall';
 
   @override
+  String colonyRate(int steps, int count) {
+    return 'Food brought home per $steps steps; latest $count';
+  }
+
+  @override
   String get colonyKeySpace => 'Shortcut: space bar';
 
   @override

@@ -1,6 +1,6 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -395,9 +395,27 @@ class _ColonyPageState extends State<ColonyPage>
               ),
               ValueListenableBuilder<int>(
                 valueListenable: _frame,
-                builder: (BuildContext context, int _, Widget? _) => Text(
-                  l10n.colonyDelivered(_sim.delivered),
-                  style: text.titleMedium,
+                // A Wrap, so large text puts the sparkline under the count on a narrow phone.
+                builder: (BuildContext context, int _, Widget? _) => Wrap(
+                  spacing: 14,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Text(
+                      l10n.colonyDelivered(_sim.delivered),
+                      style: text.titleMedium,
+                    ),
+                    if (_sim.deliveredLog.length > 2) ...<Widget>[
+                      _RateSparkline(
+                        log: _sim.deliveredLog,
+                        label: l10n.colonyRate(
+                          ColonySim.logEvery,
+                          _sim.deliveredLog.last -
+                              _sim.deliveredLog[_sim.deliveredLog.length - 2],
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],
@@ -557,4 +575,67 @@ class _Legend extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Food brought home per [ColonySim.logEvery] steps, over the last [ColonySim.logLength] such spans: it climbs as
+/// trails form.
+class _RateSparkline extends StatelessWidget {
+  const _RateSparkline({required this.log, required this.label});
+
+  final List<int> log;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: label,
+    child: Semantics(
+      label: label,
+      child: CustomPaint(
+        size: const Size(140, 32),
+        painter: _SparklinePainter(
+          rates: <int>[
+            for (int i = 1; i < log.length; i++) log[i] - log[i - 1],
+          ],
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    ),
+  );
+}
+
+class _SparklinePainter extends CustomPainter {
+  _SparklinePainter({required this.rates, required this.color});
+
+  final List<int> rates;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (rates.length < 2) return;
+    final int top = rates.reduce((int a, int b) => a > b ? a : b);
+    final double scale = top == 0 ? 0 : (size.height - 2) / top;
+    final double dx = size.width / (rates.length - 1);
+    final Path line = Path();
+    for (int i = 0; i < rates.length; i++) {
+      final Offset p = Offset(i * dx, size.height - 1 - rates[i] * scale);
+      i == 0 ? line.moveTo(p.dx, p.dy) : line.lineTo(p.dx, p.dy);
+    }
+    final Path area = Path.from(line)
+      ..lineTo((rates.length - 1) * dx, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(area, Paint()..color = color.withValues(alpha: 0.15));
+    canvas.drawPath(
+      line,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SparklinePainter old) =>
+      old.color != color || !listEquals(old.rates, rates);
 }

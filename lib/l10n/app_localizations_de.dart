@@ -264,6 +264,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonyLegendWall => 'Wand';
 
   @override
+  String colonyRate(int steps, int count) {
+    return 'Futter im Nest je $steps Schritte; zuletzt $count';
+  }
+
+  @override
   String get colonyKeySpace => 'Tastenkürzel: Leertaste';
 
   @override

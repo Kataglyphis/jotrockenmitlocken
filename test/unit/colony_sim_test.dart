@@ -111,4 +111,23 @@ void main() {
     // The pile behind the wall is reached around its open end.
     expect(sim.delivered, greaterThan(0));
   });
+
+  test('the log keeps the food count every 50 steps, at most 120 of them', () {
+    final ColonySim sim = newColony();
+    for (int i = 0; i < 1000; i++) {
+      sim.step();
+    }
+    expect(sim.deliveredLog, hasLength(1000 ~/ ColonySim.logEvery));
+    expect(sim.deliveredLog.last, sim.delivered);
+    for (int i = 1; i < sim.deliveredLog.length; i++) {
+      expect(
+        sim.deliveredLog[i],
+        greaterThanOrEqualTo(sim.deliveredLog[i - 1]),
+      );
+    }
+    for (int i = 0; i < ColonySim.logEvery * (ColonySim.logLength + 10); i++) {
+      sim.step();
+    }
+    expect(sim.deliveredLog, hasLength(ColonySim.logLength));
+  });
 }
