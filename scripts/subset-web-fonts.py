@@ -11,6 +11,12 @@ uses and the original font had is missing from its copy.
 Font files left byte for byte alike then share one URL in FontManifest.json, the package's: the app declares its own
 Roboto only so that the engine does not fetch one from Google, and that is the same Regular file as ANThology's.
 
+The engine's emoji font comes in slices under fallback-fonts/ and loads one when a page shows an emoji from it, up to
+740 KB on a page with a few. A slice holding emoji the site's text uses keeps only those, with the joiner and the
+emoji variation selector for sequences; a slice the text never touches stays whole. An emoji a visitor types that the
+text never uses may then show as an empty box. Writing WOFF2 needs brotli; a Python without it leaves the slices whole
+and says so.
+
 usage: subset-web-fonts.py BUILD_WEB_DIR REPO_ROOT
 """
 
@@ -76,6 +82,44 @@ def shrink(font_path: Path, unicodes: set[int], used: set[int]) -> tuple[int, in
     return before, font_path.stat().st_size
 
 
+# The zero-width joiner and the emoji variation selector hold multi-character emoji together.
+EMOJI_GLUE = {0x200D, 0xFE0F}
+
+
+def shrink_emoji(build: Path, used: set[int]) -> str:
+    """Cuts each emoji slice the text uses down to its used characters; returns the line to print."""
+    slices = sorted((build / "fallback-fonts").glob("notocoloremoji/**/*.woff2"))
+    if not slices:
+        return "Emoji: no slices under fallback-fonts/"
+    try:
+        import brotli  # noqa: F401
+    except ImportError:
+        return f"Emoji: {len(slices)} slices left whole, this Python has no brotli to write WOFF2 (hub CON359)"
+    before = after = cut = 0
+    for path in slices:
+        size = path.stat().st_size
+        before += size
+        font = TTFont(path, recalcTimestamp=False)
+        had = set(font.getBestCmap())
+        wanted = (used - EMOJI_GLUE) & had
+        if not wanted:
+            after += size
+            continue
+        options = subset.Options()
+        options.layout_features = ["*"]
+        options.notdef_outline = True
+        options.flavor = "woff2"
+        subsetter = subset.Subsetter(options)
+        subsetter.populate(unicodes=wanted | (EMOJI_GLUE & had))
+        subsetter.subset(font)
+        font.save(path)
+        if missing := wanted - set(TTFont(path).getBestCmap()):
+            raise SystemExit(f"{path}: lost {len(missing)} used emoji, e.g. {''.join(map(chr, sorted(missing)[:10]))!r}")
+        after += path.stat().st_size
+        cut += 1
+    return f"Emoji: {cut} of {len(slices)} slices cut to the site's emoji, {before // 1024} KB -> {after // 1024} KB"
+
+
 def share_identical(build: Path) -> int:
     """Points every font asset in the manifest at one URL per distinct file; returns how many it moved."""
     manifest_path = build / "assets" / "FontManifest.json"
@@ -119,6 +163,7 @@ def main() -> int:
         total_before += before
         total_after += after
     print(f"Roboto: {len(fonts)} files, {total_before // 1024} KB -> {total_after // 1024} KB")
+    print(shrink_emoji(build, used))
     moved = share_identical(build)
     print(f"FontManifest: {moved} font(s) now share an identical file's URL")
     return 0
