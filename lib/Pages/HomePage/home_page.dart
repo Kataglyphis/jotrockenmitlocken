@@ -2,6 +2,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
 import 'package:anthology/Media/Files/file.dart';
 import 'package:anthology/Media/Files/file_tile.dart';
 import 'package:anthology/Media/Image/sized_asset_image.dart';
@@ -353,11 +354,14 @@ class _EntryRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: AspectRatio(
         aspectRatio: 16 / 10,
-        child: HoverZoom(
-          child: SizedAssetImage(
-            entry.landingPageEntryImagePath,
-            fit: BoxFit.cover,
-            semanticLabel: entry.landingPageEntryImageCaptioning,
+        // An animated entry just below a laptop's screen kept the page drawing 13 frames a second.
+        child: OnScreenTickers(
+          child: HoverZoom(
+            child: SizedAssetImage(
+              entry.landingPageEntryImagePath,
+              fit: BoxFit.cover,
+              semanticLabel: entry.landingPageEntryImageCaptioning,
+            ),
           ),
         ),
       ),
