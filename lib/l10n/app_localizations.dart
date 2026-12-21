@@ -653,6 +653,12 @@ abstract class AppLocalizations {
   /// **'Documentation'**
   String get projectsDocs;
 
+  /// Tooltip of the button on a repository card that copies its git clone command.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the git clone command'**
+  String get projectsCopyClone;
+
   /// No description provided for @projectsSource.
   ///
   /// In en, this message translates to:

@@ -91,6 +91,7 @@
   "projectsIntro": "Was ich in meiner Freizeit baue, alles Open Source. Beschreibungen, Links und CI-Ergebnisse kommen bei jedem Deploy frisch von GitHub.",
   "projectsTryLive": "Live ausprobieren",
   "projectsDocs": "Dokumentation",
+  "projectsCopyClone": "git-clone-Befehl kopieren",
   "projectsSource": "Quellcode",
   "projectsLiveNote": "Öffnet die Web-App auf ihrer eigenen Seite.",
   "projectsScreenshot": "Bildschirmfoto von {name}",

@@ -233,6 +233,10 @@
   "projectsIntro": "What I build in my spare time, all open source. The descriptions, links and CI results come from GitHub on every deploy.",
   "projectsTryLive": "Try it live",
   "projectsDocs": "Documentation",
+  "projectsCopyClone": "Copy the git clone command",
+  "@projectsCopyClone": {
+    "description": "Tooltip of the button on a repository card that copies its git clone command."
+  },
   "projectsSource": "Source code",
   "projectsLiveNote": "Opens the web app on its own site.",
   "projectsScreenshot": "Screenshot of {name}",

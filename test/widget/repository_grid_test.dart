@@ -1,4 +1,6 @@
 // Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
+import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jotrockenmitlocken/Pages/ProjectsPage/repository_grid.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
@@ -30,7 +32,10 @@ final List<RepoStats> _repos = <RepoStats>[
 /// English, so the assertions hold on a German or French machine; [width] picks the number of columns.
 Widget _host({double width = 1000}) => MaterialApp(
   locale: const Locale('en'),
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+    ...AppLocalizations.localizationsDelegates,
+    AnthologyLocalizations.delegate,
+  ],
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(
     body: SingleChildScrollView(
@@ -45,6 +50,40 @@ Widget _host({double width = 1000}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('each card copies its clone command, submodules included', (
+    WidgetTester tester,
+  ) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (MethodCall call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_host());
+    final Finder buttons = find.byTooltip('Copy the git clone command');
+    expect(buttons, findsNWidgets(_repos.length));
+    await tester.tap(buttons.at(1));
+    await tester.pump();
+    expect(
+      copied,
+      'git clone --recurse-submodules https://github.com/Kataglyphis/Beta.git',
+    );
+    await tester.pump(const Duration(seconds: 3));
+  });
+
   test('the main languages, the most common first, then by name', () {
     expect(RepositoryGrid.languagesOf(_repos), <String>['Python', 'C++']);
     expect(RepositoryGrid.mainLanguage(_repos.last), isNull);

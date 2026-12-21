@@ -58,6 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- Each repository card on the projects page copies its clone command, `git clone --recurse-submodules …`, from a button beside its name.
 - The home page's blog pictures load when the reader scrolls near them (`LoadWhenNear`), not with the page: the first visit without scrolling drops from 9846 to 9088 KB.
 - The first visit no longer downloads Roboto's two italic faces (144 KB): Flutter slants Roboto itself (ANThology #47).
 - The digit page has a game: it asks for a digit, and a drawing the net reads as that digit at 60 % or more scores; skip, next and end buttons, the score counted. An example on the pad never scores, nor what is drawn over it. On a phone at large text the bar wraps.

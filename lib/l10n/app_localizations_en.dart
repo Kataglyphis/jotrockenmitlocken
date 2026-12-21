@@ -332,6 +332,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsDocs => 'Documentation';
 
   @override
+  String get projectsCopyClone => 'Copy the git clone command';
+
+  @override
   String get projectsSource => 'Source code';
 
   @override

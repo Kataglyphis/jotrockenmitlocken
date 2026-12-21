@@ -333,6 +333,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsDocs => 'Dokumentation';
 
   @override
+  String get projectsCopyClone => 'git-clone-Befehl kopieren';
+
+  @override
   String get projectsSource => 'Quellcode';
 
   @override

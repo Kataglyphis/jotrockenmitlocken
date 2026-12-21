@@ -1,3 +1,5 @@
+import 'package:anthology/Media/copy_text_button.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +17,10 @@ class RepositoryGrid extends StatefulWidget {
   final List<RepoStats> repositories;
 
   /// A repository's largest language, or null when GitHub counts no code.
+  /// The command that clones [repo] with its submodules.
+  static String cloneCommand(RepoStats repo) =>
+      'git clone --recurse-submodules ${repo.url}.git';
+
   static String? mainLanguage(RepoStats repo) =>
       repo.topLanguages(1).firstOrNull;
 
@@ -221,6 +227,12 @@ class _RepoCard extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                ),
+                // Its own target inside the card, like the docs button: most of these repositories bring submodules.
+                CopyTextButton(
+                  text: RepositoryGrid.cloneCommand(repo),
+                  tooltip: AppLocalizations.of(context)!.projectsCopyClone,
+                  copiedTooltip: AnthologyLocalizations.of(context)!.copied,
                 ),
                 // Font Awesome's solid style: used once, its 405 KB font ships as these few glyphs instead of whole.
                 FaIcon(
