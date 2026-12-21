@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### The nightly build
+- The nightly and release builds read the hub's mutation count through the hub's own loader again. They had failed at that step since the hub split its mutation manifest into one file per target, and a test now runs the script on every pull request.
+
 ### A finer look on laptops and phones
 - The site uses ANThology's `editorialTheme`, still seeded by the chosen colour: flat surfaces with hairline
   outlines, tighter headings, one corner radius, buttons at least 44 px high, slim scrollbars and fading page changes.

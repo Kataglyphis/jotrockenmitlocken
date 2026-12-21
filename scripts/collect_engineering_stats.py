@@ -11,6 +11,7 @@ only, so CI needs no install.
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import sys
@@ -42,7 +43,11 @@ def _get(path: str) -> Any:
 
 def hub_numbers(hub: Path) -> dict[str, int]:
     """What the shared tooling checks: mutations that must be caught, and its test suites."""
-    mutations = json.loads((hub / "docs" / "scripts" / "mutations.json").read_text(encoding="utf-8"))
+    scripts = hub / "docs" / "scripts"
+    # The hub's own loader knows where the recipes live; it has moved once, from one file to a directory.
+    sys.path.insert(0, str(scripts))
+    manifest = importlib.import_module("mutation_manifest")
+    mutations = manifest.load(manifest.default_manifest(str(scripts)))
     tests = hub / "linux" / "scripts" / "tests"
     suites = sum(1 for p in tests.iterdir() if p.is_file() and p.suffix in {".sh", ".py"})
     return {"mutations": len(mutations), "testSuites": suites}
