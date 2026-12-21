@@ -234,6 +234,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonyAnts => 'Fourmis';
 
   @override
+  String get colonyKeySpace => 'Raccourci : barre d’espace';
+
+  @override
+  String get colonyKeyR => 'Raccourci : R';
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

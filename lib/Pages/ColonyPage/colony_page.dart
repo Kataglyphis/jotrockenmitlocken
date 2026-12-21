@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
@@ -95,6 +96,39 @@ class _ColonyPageState extends State<ColonyPage>
 
   /// Steps of the simulation per frame; the field is still drawn once a frame.
   int _speed = 1;
+
+  /// Whether this page is the shown one; a hidden shell branch keeps its state with its tickers off.
+  bool _shown = true;
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  /// Space runs or pauses the colony and R starts it again, only while nothing focusable has the keys.
+  ///
+  /// A focused button or text field keeps its own use of the key, and R with a modifier (a browser's reload) is left
+  /// alone.
+  bool _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent || !_shown) return false;
+    final HardwareKeyboard keys = HardwareKeyboard.instance;
+    if (keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed) {
+      return false;
+    }
+    final FocusNode? focus = FocusManager.instance.primaryFocus;
+    if (focus != null && focus is! FocusScopeNode) return false;
+    if (event.logicalKey == LogicalKeyboardKey.space) {
+      _setRunning(!_running);
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyR) {
+      _reset();
+      return true;
+    }
+    return false;
+  }
+
   ColonyColors? _colors;
 
   @override
@@ -166,6 +200,7 @@ class _ColonyPageState extends State<ColonyPage>
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
     _ticker.dispose();
     _scent?.dispose();
     _frame.dispose();
@@ -176,6 +211,7 @@ class _ColonyPageState extends State<ColonyPage>
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final TextTheme text = Theme.of(context).textTheme;
+    _shown = TickerMode.valuesOf(context).enabled;
     return ContentPage(
       appAttributes: widget.appAttributes,
       footer: widget.footer,
@@ -230,15 +266,21 @@ class _ColonyPageState extends State<ColonyPage>
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
-              FilledButton.icon(
-                onPressed: () => _setRunning(!_running),
-                icon: Icon(_running ? Icons.pause : Icons.play_arrow),
-                label: Text(_running ? l10n.colonyPause : l10n.colonyRun),
+              Tooltip(
+                message: l10n.colonyKeySpace,
+                child: FilledButton.icon(
+                  onPressed: () => _setRunning(!_running),
+                  icon: Icon(_running ? Icons.pause : Icons.play_arrow),
+                  label: Text(_running ? l10n.colonyPause : l10n.colonyRun),
+                ),
               ),
-              OutlinedButton.icon(
-                onPressed: _reset,
-                icon: const Icon(Icons.restart_alt),
-                label: Text(l10n.colonyReset),
+              Tooltip(
+                message: l10n.colonyKeyR,
+                child: OutlinedButton.icon(
+                  onPressed: _reset,
+                  icon: const Icon(Icons.restart_alt),
+                  label: Text(l10n.colonyReset),
+                ),
               ),
               Semantics(
                 container: true,

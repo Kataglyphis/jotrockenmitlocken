@@ -232,6 +232,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyAnts => 'Ants';
 
   @override
+  String get colonyKeySpace => 'Shortcut: space bar';
+
+  @override
+  String get colonyKeyR => 'Shortcut: R';
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

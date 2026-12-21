@@ -485,6 +485,18 @@ abstract class AppLocalizations {
   /// **'Ants'**
   String get colonyAnts;
 
+  /// Tooltip of the run/pause button on the colony page, naming its keyboard shortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut: space bar'**
+  String get colonyKeySpace;
+
+  /// Tooltip of the start-again button on the colony page, naming its keyboard shortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut: R'**
+  String get colonyKeyR;
+
   /// No description provided for @colonyDelivered.
   ///
   /// In en, this message translates to:
