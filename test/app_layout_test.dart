@@ -2,7 +2,9 @@
 library;
 
 import 'package:anthology_test_support/app_contracts.dart';
-import 'package:flutter_test/flutter_test.dart' show TestOn;
+import 'package:flutter_test/flutter_test.dart'
+    show TestOn, TestWidgetsFlutterBinding, setUp, tearDown;
+import 'package:material_ui/material_ui.dart' show Brightness;
 import 'package:jotrockenmitlocken/main.dart';
 
 void main() {
@@ -27,6 +29,21 @@ void main() {
       '/games',
       '/blockEntries',
     ],
+  );
+  // The app starts in the device's mode; the contract taps the switch a dark start shows.
+  setUp(
+    () =>
+        TestWidgetsFlutterBinding
+                .instance
+                .platformDispatcher
+                .platformBrightnessTestValue =
+            Brightness.dark,
+  );
+  tearDown(
+    TestWidgetsFlutterBinding
+        .instance
+        .platformDispatcher
+        .clearPlatformBrightnessTestValue,
   );
   registerAppNavigationContract(
     app: () => const App(),
