@@ -371,6 +371,12 @@ abstract class AppLocalizations {
   /// **'Draw a digit here'**
   String get neuronsDrawHere;
 
+  /// No description provided for @neuronsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get neuronsUndo;
+
   /// No description provided for @neuronsClear.
   ///
   /// In en, this message translates to:

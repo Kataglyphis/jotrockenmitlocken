@@ -44,6 +44,7 @@
   "neuronsTry": "Selbst ausprobieren",
   "neuronsIntro": "Zeichne eine Ziffer. Ein Netz mit 64 versteckten Neuronen liest sie, direkt in deinem Browser, ohne Server. Trainiert wurde es mit scripts/train_digit_model.py auf MNIST; es liest {accuracy} der Testziffern richtig.",
   "neuronsDrawHere": "Hier eine Ziffer zeichnen",
+  "neuronsUndo": "Rückgängig",
   "neuronsClear": "Löschen",
   "neuronsSees": "Was das Netz sieht",
   "neuronsHidden": "{count} versteckte Neuronen",

@@ -168,6 +168,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get neuronsDrawHere => 'Hier eine Ziffer zeichnen';
 
   @override
+  String get neuronsUndo => 'Rückgängig';
+
+  @override
   String get neuronsClear => 'Löschen';
 
   @override

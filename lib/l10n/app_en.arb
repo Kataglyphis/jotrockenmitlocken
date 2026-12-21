@@ -89,6 +89,7 @@
     }
   },
   "neuronsDrawHere": "Draw a digit here",
+  "neuronsUndo": "Undo",
   "neuronsClear": "Clear",
   "neuronsSees": "What the net sees",
   "neuronsHidden": "{count} hidden neurons",

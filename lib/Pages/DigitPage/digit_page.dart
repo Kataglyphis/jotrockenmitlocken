@@ -128,6 +128,13 @@ class _DigitPageState extends State<DigitPage> {
                 strokes: _strokes,
                 hint: l10n.neuronsDrawHere,
                 onChanged: () => _update(net),
+                undoLabel: l10n.neuronsUndo,
+                onUndo: () {
+                  _strokes.removeLast();
+                  _strokes.isEmpty
+                      ? setState(() => _reading = null)
+                      : _update(net);
+                },
                 clearLabel: l10n.neuronsClear,
                 onClear: () => setState(() {
                   _strokes.clear();
@@ -188,6 +195,8 @@ class _DrawingPad extends StatelessWidget {
     required this.strokes,
     required this.hint,
     required this.onChanged,
+    required this.undoLabel,
+    required this.onUndo,
     required this.clearLabel,
     required this.onClear,
     required this.sampleLabel,
@@ -197,6 +206,8 @@ class _DrawingPad extends StatelessWidget {
   final List<List<Offset>> strokes;
   final String hint;
   final VoidCallback onChanged;
+  final String undoLabel;
+  final VoidCallback onUndo;
   final String clearLabel;
   final VoidCallback onClear;
   final String sampleLabel;
@@ -257,6 +268,11 @@ class _DrawingPad extends StatelessWidget {
           spacing: 12,
           runSpacing: 8,
           children: <Widget>[
+            OutlinedButton.icon(
+              onPressed: strokes.isEmpty ? null : onUndo,
+              icon: const Icon(Icons.undo),
+              label: Text(undoLabel),
+            ),
             OutlinedButton.icon(
               onPressed: onClear,
               icon: const Icon(Icons.restart_alt),
