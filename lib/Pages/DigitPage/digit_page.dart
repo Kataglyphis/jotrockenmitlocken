@@ -263,6 +263,7 @@ class _DrawingPad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,15 +317,24 @@ class _DrawingPad extends StatelessWidget {
           spacing: 12,
           runSpacing: 8,
           children: <Widget>[
-            OutlinedButton.icon(
-              onPressed: strokes.isEmpty ? null : onUndo,
-              icon: const Icon(Icons.undo),
-              label: Text(undoLabel),
+            Tooltip(
+              message: l10n.keyShortcut(switch (Theme.of(context).platform) {
+                TargetPlatform.macOS || TargetPlatform.iOS => '⌘Z',
+                _ => 'Ctrl+Z',
+              }),
+              child: OutlinedButton.icon(
+                onPressed: strokes.isEmpty ? null : onUndo,
+                icon: const Icon(Icons.undo),
+                label: Text(undoLabel),
+              ),
             ),
-            OutlinedButton.icon(
-              onPressed: onClear,
-              icon: const Icon(Icons.restart_alt),
-              label: Text(clearLabel),
+            Tooltip(
+              message: l10n.keyShortcut(l10n.keyDelete),
+              child: OutlinedButton.icon(
+                onPressed: onClear,
+                icon: const Icon(Icons.restart_alt),
+                label: Text(clearLabel),
+              ),
             ),
             TextButton.icon(
               onPressed: onSample,

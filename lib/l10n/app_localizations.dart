@@ -563,11 +563,17 @@ abstract class AppLocalizations {
   /// **'Shortcut: R'**
   String get colonyKeyR;
 
-  /// Tooltip naming a control's keyboard shortcut on the colony page.
+  /// Tooltip naming a control's keyboard shortcut.
   ///
   /// In en, this message translates to:
   /// **'Shortcut: {key}'**
-  String colonyKey(String key);
+  String keyShortcut(String key);
+
+  /// The Delete key's name as printed on this language's keyboards.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get keyDelete;
 
   /// No description provided for @colonyDelivered.
   ///

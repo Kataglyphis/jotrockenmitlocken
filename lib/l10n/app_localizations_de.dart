@@ -275,9 +275,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonyKeyR => 'Tastenkürzel: R';
 
   @override
-  String colonyKey(String key) {
+  String keyShortcut(String key) {
     return 'Tastenkürzel: $key';
   }
+
+  @override
+  String get keyDelete => 'Entf';
 
   @override
   String colonyDelivered(int count) {

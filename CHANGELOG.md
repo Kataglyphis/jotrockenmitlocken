@@ -61,7 +61,7 @@
 - Beside the colony's food count, a sparkline of food brought home per 50 steps shows the colony learning: the rate climbs as trails form. It has a tooltip and a screen-reader label with the latest value.
 - A legend under the colony field names its colours: nest, food, ants with and without food, both trails and walls. The field's screen-reader label mentions walls.
 - The colony field takes walls too: with Wand picked, a drag draws one, and the ants find their way around it. Walls hold no scent, block the ants' sight and leave the nest open; only in wall mode does a drag on the field stop the page from scrolling. `StrokeCapture` moved to `lib/Widgets/` for the digit pad and the colony to share.
-- More keys: on the colony page W switches between food and wall and 1, 2 or 4 pick the speed, each named in its button's tooltip; on the digit page Delete or Backspace clears the pad. The same rules as before keep them away from focused buttons and text fields.
+- More keys: on the colony page W switches between food and wall and 1, 2 or 4 pick the speed, each named in its button's tooltip; on the digit page Delete or Backspace clears the pad, and its Undo and Clear buttons name their keys (⌘Z on Apple devices). The same rules as before keep them away from focused buttons and text fields.
 - On the colony page, Space runs or pauses the colony and R starts it again, unless a button or text field has the keys; the two buttons name their key.
 - The ant colony can be 200, 600 or 1500 ants strong; picking a size starts a fresh colony of it.
 - The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on
