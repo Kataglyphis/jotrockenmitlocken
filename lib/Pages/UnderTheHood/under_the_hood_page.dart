@@ -67,6 +67,8 @@ class _UnderTheHoodPageState extends State<UnderTheHoodPage> {
     final String locale = Localizations.localeOf(context).toString();
     return FutureBuilder<EngineeringStats>(
       future: _stats,
+      // Usually read already (the palette starts it): then the page opens with its data, not a spinner.
+      initialData: loadedEngineeringStats,
       builder: (BuildContext context, AsyncSnapshot<EngineeringStats> snap) {
         final Widget body;
         if (snap.hasData) {

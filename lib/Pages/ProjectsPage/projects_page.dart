@@ -46,6 +46,8 @@ class _ProjectsPageState extends State<ProjectsPage> {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     return FutureBuilder<EngineeringStats>(
       future: _stats,
+      // Usually read already (the palette starts it): then the page opens with its data, not a spinner.
+      initialData: loadedEngineeringStats,
       builder: (BuildContext context, AsyncSnapshot<EngineeringStats> snap) {
         return ContentPage(
           appAttributes: widget.appAttributes,
