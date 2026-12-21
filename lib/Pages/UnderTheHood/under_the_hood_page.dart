@@ -245,7 +245,7 @@ class _LanguageBars extends StatelessWidget {
           Tooltip(
             message:
                 '${s.language}: ${format.format(s.share)} '
-                '(${NumberFormat.compact().format(s.bytes)} B)',
+                '(${formatBytes(s.bytes, Localizations.localeOf(context).toString())})',
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(

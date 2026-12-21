@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 /// One public repository as `scripts/collect_engineering_stats.py` saw it.
 class RepoStats {
   const RepoStats({
@@ -149,4 +151,18 @@ class EngineeringStats {
     }
     return shares;
   }
+}
+
+/// [bytes] in B, kB, MB or GB (powers of 1000), at most one decimal, in [locale]'s digits: "4,7 MB" in German.
+String formatBytes(int bytes, String locale) {
+  const List<String> units = <String>['B', 'kB', 'MB', 'GB'];
+  double value = bytes.toDouble();
+  int unit = 0;
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1000;
+    unit++;
+  }
+  final NumberFormat number = NumberFormat.decimalPattern(locale)
+    ..maximumFractionDigits = unit == 0 ? 0 : 1;
+  return '${number.format(value)} ${units[unit]}';
 }

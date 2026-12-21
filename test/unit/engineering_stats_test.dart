@@ -162,4 +162,12 @@ void main() {
       expect(data.lengthInBytes, greaterThan(0), reason: f.image);
     }
   }, testOn: 'vm');
+
+  test('byte sizes read in the page\'s language, one decimal at most', () {
+    expect(formatBytes(4660000, 'de'), '4,7 MB');
+    expect(formatBytes(4660000, 'en'), '4.7 MB');
+    expect(formatBytes(999, 'en'), '999 B');
+    expect(formatBytes(12000, 'fr'), '12 kB');
+    expect(formatBytes(2500000000, 'en'), '2.5 GB');
+  });
 }
