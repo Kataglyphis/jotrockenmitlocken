@@ -90,7 +90,14 @@ class ColonySim {
   }
 
   /// Wall cells within [radius] of ([wx], [wy]), except around the nest, which stays open.
-  void addWall(double wx, double wy, {double radius = 2}) {
+  void addWall(double wx, double wy, {double radius = 2}) =>
+      _setWall(wx, wy, radius, 1);
+
+  /// Clears every wall cell within [radius] of ([wx], [wy]); the ground left behind holds no scent until ants cross it.
+  void removeWall(double wx, double wy, {double radius = 3}) =>
+      _setWall(wx, wy, radius, 0);
+
+  void _setWall(double wx, double wy, double radius, int value) {
     final int r = radius.ceil();
     for (int iy = wy.floor() - r; iy <= wy.floor() + r; iy++) {
       for (int ix = wx.floor() - r; ix <= wx.floor() + r; ix++) {
@@ -99,7 +106,7 @@ class ColonySim {
         if (!_near(cx, cy, wx, wy, radius)) continue;
         if (_near(cx, cy, nestX, nestY, nestRadius + 2)) continue;
         final int cell = iy * width + ix;
-        walls[cell] = 1;
+        walls[cell] = value;
         homeScent[cell] = 0;
         foodScent[cell] = 0;
       }

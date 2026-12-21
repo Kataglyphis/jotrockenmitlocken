@@ -60,6 +60,12 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyW);
       await tester.pump();
       expect(tool(), ColonyTool.wall);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await tester.pump();
+      expect(tool(), ColonyTool.erase);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyW);
+      await tester.pump();
+      expect(tool(), ColonyTool.wall);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyW);
       await tester.pump();
       expect(tool(), ColonyTool.food);

@@ -132,7 +132,7 @@
   },
   "colonyTitle": "An ant colony",
   "colonyTry": "Watch a colony forage",
-  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants' way.",
+  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants' way; the eraser takes them away again.",
   "@colonyIntro": {
     "placeholders": {
       "count": {
@@ -155,6 +155,10 @@
   },
   "colonyToolFood": "Food",
   "colonyToolWall": "Wall",
+  "colonyToolErase": "Eraser",
+  "@colonyToolErase": {
+    "description": "Tool that rubs out walls on the colony field."
+  },
   "colonySave": "Save picture",
   "@colonySave": {
     "description": "Button that saves the colony field as a PNG picture."

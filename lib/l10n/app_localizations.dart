@@ -446,7 +446,7 @@ abstract class AppLocalizations {
   /// No description provided for @colonyIntro.
   ///
   /// In en, this message translates to:
-  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way.'**
+  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way; the eraser takes them away again.'**
   String colonyIntro(int count);
 
   /// No description provided for @colonyFieldLabel.
@@ -502,6 +502,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wall'**
   String get colonyToolWall;
+
+  /// Tool that rubs out walls on the colony field.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get colonyToolErase;
 
   /// Button that saves the colony field as a PNG picture.
   ///

@@ -54,7 +54,7 @@ class ColonyColors {
 }
 
 /// What a tap or a drag on the field puts down.
-enum ColonyTool { food, wall }
+enum ColonyTool { food, wall, erase }
 
 /// Writes both scent fields into RGBA pixels over the ground: home scent in secondary, food scent in primary.
 Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
@@ -152,7 +152,11 @@ class _ColonyPageState extends State<ColonyPage>
     final int n = ((to - from).distance * 2).ceil().clamp(1, 1000);
     for (int k = 1; k <= n; k++) {
       final Offset p = Offset.lerp(from, to, k / n)!;
-      _sim.addWall(p.dx, p.dy);
+      if (_tool == ColonyTool.erase) {
+        _sim.removeWall(p.dx, p.dy);
+      } else {
+        _sim.addWall(p.dx, p.dy);
+      }
     }
     _wallEnd = to;
     _render();
@@ -186,11 +190,12 @@ class _ColonyPageState extends State<ColonyPage>
       keys: <String>['W'],
       action: '${l10n.colonyToolFood} / ${l10n.colonyToolWall}',
     ),
+    (keys: <String>['E'], action: l10n.colonyToolErase),
     (keys: <String>['S'], action: l10n.colonySave),
     (keys: <String>['?'], action: l10n.shortcutsTitle),
   ];
 
-  /// Space, R, 1, 2, 4, W, S and ? (see [_shortcuts]), only while the page is shown and nothing focusable has the keys.
+  /// Space, R, 1, 2, 4, W, E, S and ? (see [_shortcuts]), only while the page is shown and nothing focusable has the keys.
   ///
   /// A focused button or text field keeps its own use of the key, and a key with Ctrl, ⌘ or Alt (a browser's reload)
   /// is left alone.
@@ -220,6 +225,10 @@ class _ColonyPageState extends State<ColonyPage>
     }
     if (event.character == '?') {
       showShortcuts(context, _shortcuts(AppLocalizations.of(context)!));
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyE) {
+      setState(() => _tool = ColonyTool.erase);
       return true;
     }
     if (event.logicalKey == LogicalKeyboardKey.keyS) {
@@ -369,8 +378,8 @@ class _ColonyPageState extends State<ColonyPage>
                     );
                     return Semantics(
                       label: l10n.colonyFieldLabel,
-                      // Only while walls are drawn does a drag on the field belong to it, not to the page's scroll.
-                      child: _tool == ColonyTool.wall
+                      // Only while walls are drawn or erased does a drag on the field belong to it, not to the page's scroll.
+                      child: _tool != ColonyTool.food
                           ? StrokeCapture(
                               onStart: (Offset p) {
                                 _wallEnd = null;
@@ -445,6 +454,12 @@ class _ColonyPageState extends State<ColonyPage>
                       icon: const Icon(Icons.draw_outlined, size: 18),
                       label: Text(l10n.colonyToolWall),
                       tooltip: l10n.keyShortcut('W'),
+                    ),
+                    ButtonSegment<ColonyTool>(
+                      value: ColonyTool.erase,
+                      icon: const Icon(Icons.layers_clear_outlined, size: 18),
+                      label: Text(l10n.colonyToolErase),
+                      tooltip: l10n.keyShortcut('E'),
                     ),
                   ],
                   selected: <ColonyTool>{_tool},

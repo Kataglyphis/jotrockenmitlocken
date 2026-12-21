@@ -210,7 +210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way.';
+    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way; the eraser takes them away again.';
   }
 
   @override
@@ -240,6 +240,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colonyToolWall => 'Wall';
+
+  @override
+  String get colonyToolErase => 'Eraser';
 
   @override
   String get colonySave => 'Save picture';

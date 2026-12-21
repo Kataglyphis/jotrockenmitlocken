@@ -211,7 +211,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture, ou dessinez des murs sur le chemin des fourmis.';
+    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture, ou dessinez des murs sur le chemin des fourmis ; la gomme les efface.';
   }
 
   @override
@@ -241,6 +241,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colonyToolWall => 'Mur';
+
+  @override
+  String get colonyToolErase => 'Gomme';
 
   @override
   String get colonySave => 'Enregistrer l’image';

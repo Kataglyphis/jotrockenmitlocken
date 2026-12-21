@@ -112,6 +112,18 @@ void main() {
     expect(sim.delivered, greaterThan(0));
   });
 
+  test('the eraser opens a wall where it passes and leaves the rest', () {
+    final ColonySim sim = newColony();
+    for (double wy = 5; wy < 100; wy += 0.5) {
+      sim.addWall(80, wy);
+    }
+    sim.removeWall(80, 50);
+    expect(sim.blocked(80, 50), isFalse);
+    expect(sim.blocked(80, 52), isFalse);
+    expect(sim.blocked(80, 20), isTrue);
+    expect(sim.blocked(80, 80), isTrue);
+  });
+
   test('the log keeps the food count every 50 steps, at most 120 of them', () {
     final ColonySim sim = newColony();
     for (int i = 0; i < 1000; i++) {
