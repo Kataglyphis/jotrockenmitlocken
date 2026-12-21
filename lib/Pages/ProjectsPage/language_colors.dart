@@ -39,3 +39,53 @@ double contrast(Color a, Color b) {
   final double lb = b.computeLuminance();
   return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
 }
+
+/// GitHub's strip of the code's languages by size: the largest three in their colours, the rest grey. Decoration only;
+/// the main language is written under it.
+class LanguageBar extends StatelessWidget {
+  const LanguageBar(this.languages, {super.key});
+
+  final Map<String, int> languages;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final List<MapEntry<String, int>> sorted = languages.entries.toList()
+      ..sort(
+        (MapEntry<String, int> a, MapEntry<String, int> b) =>
+            b.value.compareTo(a.value),
+      );
+    final int total = sorted.fold(
+      0,
+      (int a, MapEntry<String, int> e) => a + e.value,
+    );
+    final int rest = sorted
+        .skip(3)
+        .fold(0, (int a, MapEntry<String, int> e) => a + e.value);
+    // Flex needs whole numbers; a thousandth keeps a tiny share visible.
+    int flex(int bytes) => (bytes * 1000 / total).ceil();
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: SizedBox(
+          height: 6,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (final MapEntry<String, int> e in sorted.take(3))
+                Expanded(
+                  flex: flex(e.value),
+                  child: ColoredBox(color: languageColor(e.key, scheme)),
+                ),
+              if (rest > 0)
+                Expanded(
+                  flex: flex(rest),
+                  child: ColoredBox(color: scheme.outlineVariant),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

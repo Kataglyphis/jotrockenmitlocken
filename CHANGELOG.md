@@ -25,6 +25,7 @@
 - Each repository card carries GitHub's thin language bar: its three largest languages in their colours, the rest grey.
 - A repository card whose project has a docs site links it with its own Documentation button; the card still opens
   the code.
+- "Under the hood" gives each repository the same thin language bar as the projects page's cards.
 - "Under the hood" draws its language bars in the same GitHub colours. A colour too close to the page, such as
   PowerShell's navy on the dark theme, moves toward the text colour until it stands out.
 - On a phone a project's logo sits above its text, so the text gets the whole width.

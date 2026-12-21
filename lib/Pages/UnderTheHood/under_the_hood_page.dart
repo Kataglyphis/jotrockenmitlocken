@@ -353,6 +353,14 @@ class _RepoRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text(repo.description, style: text.bodyLarge),
             ),
+          if (repo.languages.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            // As on the projects page's cards; the names stay written beside the checks.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: LanguageBar(repo.languages),
+            ),
+          ],
           const SizedBox(height: 8),
           Wrap(
             spacing: 20,
