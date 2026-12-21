@@ -216,6 +216,17 @@ class _RepoCard extends StatelessWidget {
                     ],
                   ),
                 CheckStatus(repo: repo),
+                if (repo.homepage.isNotEmpty)
+                  // Its own target inside the card: the card opens the code, this the docs site.
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                    onPressed: () => openUrl(repo.homepage),
+                    icon: const Icon(Icons.menu_book_outlined, size: 18),
+                    label: Text(AppLocalizations.of(context)!.projectsDocs),
+                  ),
               ],
             ),
           ],

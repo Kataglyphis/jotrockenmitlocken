@@ -5,10 +5,15 @@ import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-RepoStats _repo(String name, Map<String, int> languages) => RepoStats(
+RepoStats _repo(
+  String name,
+  Map<String, int> languages, {
+  String homepage = '',
+}) => RepoStats(
   name: name,
   description: 'About $name',
   url: 'https://github.com/Kataglyphis/$name',
+  homepage: homepage,
   pushedAt: DateTime.utc(2026, 12, 14),
   languages: languages,
   checksPassed: 1,
@@ -17,7 +22,7 @@ RepoStats _repo(String name, Map<String, int> languages) => RepoStats(
 
 final List<RepoStats> _repos = <RepoStats>[
   _repo('Alpha', <String, int>{'Python': 9, 'Shell': 1}),
-  _repo('Beta', <String, int>{'C++': 5}),
+  _repo('Beta', <String, int>{'C++': 5}, homepage: 'https://beta.example'),
   _repo('Gamma', <String, int>{'Python': 3}),
   _repo('Delta', <String, int>{}),
 ];
@@ -87,4 +92,29 @@ void main() {
       greaterThan(tester.getTopLeft(find.text('Alpha')).dy),
     );
   });
+
+  testWidgets(
+    'only a repository with a docs site shows a documentation button',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(_host());
+      await tester.pumpAndSettle();
+      final Finder docs = find.widgetWithText(TextButton, 'Documentation');
+      expect(docs, findsOneWidget);
+      expect(
+        find
+            .ancestor(of: docs, matching: find.byType(Column))
+            .evaluate()
+            .any(
+              (Element e) => find
+                  .descendant(
+                    of: find.byWidget(e.widget),
+                    matching: find.text('Beta'),
+                  )
+                  .evaluate()
+                  .isNotEmpty,
+            ),
+        isTrue,
+      );
+    },
+  );
 }
