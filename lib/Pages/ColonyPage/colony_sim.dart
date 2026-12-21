@@ -28,6 +28,7 @@ class ColonySim {
   }) : _random = math.Random(seed),
        homeScent = Float32List(width * height),
        foodScent = Float32List(width * height),
+       walls = Uint8List(width * height),
        x = Float32List(ants),
        y = Float32List(ants),
        heading = Float32List(ants),
@@ -48,6 +49,9 @@ class ColonySim {
   final math.Random _random;
   final Float32List homeScent;
   final Float32List foodScent;
+
+  /// 1 where a wall stands: it holds no scent, and no ant walks into it or sees through it.
+  final Uint8List walls;
   final Float32List x;
   final Float32List y;
   final Float32List heading;
@@ -63,13 +67,22 @@ class ColonySim {
   int delivered = 0;
   int steps = 0;
 
+  /// [delivered] every [logEvery] steps, the oldest dropped past [logLength]: how fast food comes home over time.
+  final List<int> deliveredLog = <int>[];
+
+  static const int logEvery = 50;
+  static const int logLength = 120;
+
   static const double nestRadius = 5;
   static const double speed = 1;
   static const double sensorAngle = 0.6;
   static const double sensorDistance = 4;
   static const double turn = 0.35;
   static const double wander = 0.25;
-  static const double evaporation = 0.997;
+  static const double defaultEvaporation = 0.997;
+
+  /// What each step leaves of every cell's scent; lower, trails fade before they form, higher, old ones mislead.
+  double evaporation = defaultEvaporation;
   static const double sight = 10;
   static const double explore = 0.02;
 
@@ -79,10 +92,50 @@ class ColonySim {
     food.add(FoodSource(fx, fy, amount));
   }
 
-  double _scent(Float32List field, double px, double py) {
+  /// Wall cells within [radius] of ([wx], [wy]), except around the nest, which stays open.
+  void addWall(double wx, double wy, {double radius = 2}) =>
+      _setWall(wx, wy, radius, 1);
+
+  /// Clears every wall cell within [radius] of ([wx], [wy]); the ground left behind holds no scent until ants cross it.
+  void removeWall(double wx, double wy, {double radius = 3}) =>
+      _setWall(wx, wy, radius, 0);
+
+  void _setWall(double wx, double wy, double radius, int value) {
+    final int r = radius.ceil();
+    for (int iy = wy.floor() - r; iy <= wy.floor() + r; iy++) {
+      for (int ix = wx.floor() - r; ix <= wx.floor() + r; ix++) {
+        if (ix < 0 || iy < 0 || ix >= width || iy >= height) continue;
+        final double cx = ix + 0.5, cy = iy + 0.5;
+        if (!_near(cx, cy, wx, wy, radius)) continue;
+        if (_near(cx, cy, nestX, nestY, nestRadius + 2)) continue;
+        final int cell = iy * width + ix;
+        walls[cell] = value;
+        homeScent[cell] = 0;
+        foodScent[cell] = 0;
+      }
+    }
+  }
+
+  /// Whether ([px], [py]) is off the field or in a wall.
+  bool blocked(double px, double py) {
     final int ix = px.floor(), iy = py.floor();
-    if (ix < 0 || iy < 0 || ix >= width || iy >= height) return -1;
-    return field[iy * width + ix];
+    if (ix < 0 || iy < 0 || ix >= width || iy >= height) return true;
+    return walls[iy * width + ix] == 1;
+  }
+
+  double _scent(Float32List field, double px, double py) {
+    if (blocked(px, py)) return -1;
+    return field[py.floor() * width + px.floor()];
+  }
+
+  /// Whether no wall stands on the straight line from ([ax], [ay]) to ([bx], [by]), checked every half cell.
+  bool _clearLine(double ax, double ay, double bx, double by) {
+    final double dx = bx - ax, dy = by - ay;
+    final int n = (math.sqrt(dx * dx + dy * dy) * 2).ceil();
+    for (int k = 1; k < n; k++) {
+      if (blocked(ax + dx * k / n, ay + dy * k / n)) return false;
+    }
+    return true;
   }
 
   /// Moves every ant once, then lets the scent fade; every fourth step also blurs it.
@@ -122,6 +175,12 @@ class ColonySim {
         next = -next;
         ny = y[i];
       }
+      // An ant caught by a new wall may walk out of it; none walks into one.
+      if (blocked(nx, ny) && !blocked(x[i], y[i])) {
+        next = h + math.pi + (_random.nextDouble() - 0.5) * 2;
+        nx = x[i];
+        ny = y[i];
+      }
       // Float32 storage can round a position just inside the edge onto it.
       x[i] = nx.clamp(0, width - 0.01);
       y[i] = ny.clamp(0, height - 0.01);
@@ -157,6 +216,10 @@ class ColonySim {
     }
     food.removeWhere((FoodSource f) => f.amount <= 0);
     steps++;
+    if (steps % logEvery == 0) {
+      deliveredLog.add(delivered);
+      if (deliveredLog.length > logLength) deliveredLog.removeAt(0);
+    }
     _fade(homeScent, blur: steps % 4 == 0);
     _fade(foodScent, blur: steps % 4 == 0);
   }
@@ -164,10 +227,17 @@ class ColonySim {
   /// The nest for a carrying ant, else the nearest pile, when it is within [sight].
   (double, double)? _visibleGoal(int i, bool full) {
     if (full) {
-      return _near(x[i], y[i], nestX, nestY, sight) ? (nestX, nestY) : null;
+      return _near(x[i], y[i], nestX, nestY, sight) &&
+              _clearLine(x[i], y[i], nestX, nestY)
+          ? (nestX, nestY)
+          : null;
     }
     for (final FoodSource f in food) {
-      if (f.amount > 0 && _near(x[i], y[i], f.x, f.y, sight)) return (f.x, f.y);
+      if (f.amount > 0 &&
+          _near(x[i], y[i], f.x, f.y, sight) &&
+          _clearLine(x[i], y[i], f.x, f.y)) {
+        return (f.x, f.y);
+      }
     }
     return null;
   }
@@ -199,7 +269,9 @@ class ColonySim {
         }
         final int i = yy * width + xx;
         // Beyond the edge counts as empty, so scent drains there as everywhere; else walls hold trails.
-        field[i] = (copy[i] * 0.7 + sum / 9 * 0.3) * evaporation;
+        field[i] = walls[i] == 1
+            ? 0
+            : (copy[i] * 0.7 + sum / 9 * 0.3) * evaporation;
       }
     }
   }

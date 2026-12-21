@@ -9,7 +9,10 @@ import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/Pages/DigitPage/digit_challenge.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
+import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
+import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 const String digitModelPath = 'assets/models/digit_mlp.bin';
@@ -95,16 +98,114 @@ class _DigitPageState extends State<DigitPage> {
   final List<List<Offset>> _strokes = <List<Offset>>[];
   DigitReading? _reading;
   int _nextSample = 0;
+  DigitNet? _loaded;
+  bool _shown = true;
 
+  /// The game, while it runs.
+  DigitChallenge? _challenge;
+
+  /// Whether the pad holds an example, until it is cleared; the game does not score it, nor what is drawn over it.
+  bool _example = false;
+
+  /// Clears the pad and asks for the next digit.
+  void _nextDigit() => setState(() {
+    _strokes.clear();
+    _reading = null;
+    _example = false;
+    _challenge?.next();
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    super.dispose();
+  }
+
+  // Ctrl+Z or ⌘Z takes back a stroke, Delete or Backspace clears the pad and ? lists the keys, only while this page is shown and no text field (the palette's) has the keys.
+  bool _onKey(KeyEvent event) {
+    final DigitNet? net = _loaded;
+    if (event is! KeyDownEvent || !_shown || net == null) return false;
+    final BuildContext? focused = FocusManager.instance.primaryFocus?.context;
+    if (focused != null &&
+        focused.findAncestorWidgetOfExactType<EditableText>() != null) {
+      return false;
+    }
+    final HardwareKeyboard keys = HardwareKeyboard.instance;
+    final bool command = keys.isControlPressed || keys.isMetaPressed;
+    if (!command && event.character == '?') {
+      _showShortcuts();
+      return true;
+    }
+    if (_strokes.isEmpty) return false;
+    final LogicalKeyboardKey key = event.logicalKey;
+    if (command && key == LogicalKeyboardKey.keyZ) {
+      _undo(net);
+      return true;
+    }
+    if (!command &&
+        !keys.isAltPressed &&
+        (key == LogicalKeyboardKey.delete ||
+            key == LogicalKeyboardKey.backspace)) {
+      _clear();
+      return true;
+    }
+    return false;
+  }
+
+  /// Ctrl+Z, or ⌘Z on Apple devices, as the Undo button's tooltip and the shortcut sheet name it.
+  String _undoKeys() => switch (Theme.of(context).platform) {
+    TargetPlatform.macOS || TargetPlatform.iOS => '⌘Z',
+    _ => 'Ctrl+Z',
+  };
+
+  void _showShortcuts() {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    showShortcuts(context, <Shortcut>[
+      (keys: <String>[_undoKeys()], action: l10n.neuronsUndo),
+      (keys: <String>[l10n.keyDelete, '⌫'], action: l10n.neuronsClear),
+      (keys: <String>['?'], action: l10n.shortcutsTitle),
+    ]);
+  }
+
+  void _clear() => setState(() {
+    _strokes.clear();
+    _reading = null;
+    _example = false;
+  });
+
+  void _undo(DigitNet net) {
+    _strokes.removeLast();
+    if (_strokes.isEmpty) {
+      setState(() {
+        _reading = null;
+        _example = false;
+      });
+    } else {
+      _update(net);
+    }
+  }
+
+  /// Reads the pad; in the game a reading scores unless an example is on the pad.
   void _update(DigitNet net) {
     final Float32List? image = strokesToMnist(_strokes);
-    setState(() => _reading = image == null ? null : net.read(image));
+    setState(() {
+      _reading = image == null ? null : net.read(image);
+      if (!_example) _challenge?.check(_reading);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final String locale = Localizations.localeOf(context).toString();
+    // A hidden shell branch keeps its state with its tickers off.
+    _shown = TickerMode.valuesOf(context).enabled;
     return FutureBuilder<(DigitNet, double)>(
       future: _net,
       builder: (BuildContext context, AsyncSnapshot<(DigitNet, double)> snap) {
@@ -124,15 +225,17 @@ class _DigitPageState extends State<DigitPage> {
             final Widget body;
             if (snap.hasData) {
               final DigitNet net = snap.requireData.$1;
+              _loaded = net;
               final Widget drawing = _DrawingPad(
                 strokes: _strokes,
                 hint: l10n.neuronsDrawHere,
                 onChanged: () => _update(net),
+                undoLabel: l10n.neuronsUndo,
+                undoKeys: _undoKeys(),
+                onUndo: () => _undo(net),
+                onShortcuts: _showShortcuts,
                 clearLabel: l10n.neuronsClear,
-                onClear: () => setState(() {
-                  _strokes.clear();
-                  _reading = null;
-                }),
+                onClear: _clear,
                 sampleLabel: l10n.neuronsSample,
                 onSample: () {
                   final (_, List<List<Offset>> sample) =
@@ -140,6 +243,7 @@ class _DigitPageState extends State<DigitPage> {
                   _strokes
                     ..clear()
                     ..addAll(sample.map((List<Offset> s) => s.toList()));
+                  _example = true;
                   _update(net);
                 },
               );
@@ -148,9 +252,28 @@ class _DigitPageState extends State<DigitPage> {
                 hiddenSize: net.hiddenSize,
                 compact: !wide,
               );
+              final DigitChallenge? challenge = _challenge;
               body = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
+                  if (challenge != null)
+                    ChallengeBar(
+                      challenge: challenge,
+                      onNext: _nextDigit,
+                      onStop: () => setState(() => _challenge = null),
+                    )
+                  else
+                    OutlinedButton.icon(
+                      onPressed: () => setState(() {
+                        _strokes.clear();
+                        _reading = null;
+                        _example = false;
+                        _challenge = DigitChallenge();
+                      }),
+                      icon: const Icon(Icons.emoji_events_outlined),
+                      label: Text(l10n.neuronsChallenge),
+                    ),
+                  const SizedBox(height: 20),
                   if (wide)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,6 +311,10 @@ class _DrawingPad extends StatelessWidget {
     required this.strokes,
     required this.hint,
     required this.onChanged,
+    required this.undoLabel,
+    required this.undoKeys,
+    required this.onUndo,
+    required this.onShortcuts,
     required this.clearLabel,
     required this.onClear,
     required this.sampleLabel,
@@ -197,13 +324,18 @@ class _DrawingPad extends StatelessWidget {
   final List<List<Offset>> strokes;
   final String hint;
   final VoidCallback onChanged;
+  final String undoLabel;
+  final VoidCallback onUndo;
   final String clearLabel;
   final VoidCallback onClear;
   final String sampleLabel;
+  final String undoKeys;
+  final VoidCallback onShortcuts;
   final VoidCallback onSample;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,20 +351,20 @@ class _DrawingPad extends StatelessWidget {
               );
               return Semantics(
                 label: hint,
-                child: GestureDetector(
-                  onPanStart: (DragStartDetails d) {
-                    strokes.add(<Offset>[unit(d.localPosition)]);
+                child: StrokeCapture(
+                  onStart: (Offset p) {
+                    strokes.add(<Offset>[unit(p)]);
                     onChanged();
                   },
-                  onPanUpdate: (DragUpdateDetails d) {
-                    strokes.last.add(unit(d.localPosition));
+                  onUpdate: (Offset p) {
+                    strokes.last.add(unit(p));
                     onChanged();
                   },
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: scheme.outline),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: scheme.outlineVariant),
                     ),
                     child: CustomPaint(
                       painter: _StrokePainter(strokes, scheme.onSurface),
@@ -257,16 +389,34 @@ class _DrawingPad extends StatelessWidget {
           spacing: 12,
           runSpacing: 8,
           children: <Widget>[
-            OutlinedButton.icon(
-              onPressed: onClear,
-              icon: const Icon(Icons.restart_alt),
-              label: Text(clearLabel),
+            Tooltip(
+              message: l10n.keyShortcut(undoKeys),
+              child: OutlinedButton.icon(
+                onPressed: strokes.isEmpty ? null : onUndo,
+                icon: const Icon(Icons.undo),
+                label: Text(undoLabel),
+              ),
+            ),
+            Tooltip(
+              message: l10n.keyShortcut(l10n.keyDelete),
+              child: OutlinedButton.icon(
+                onPressed: onClear,
+                icon: const Icon(Icons.restart_alt),
+                label: Text(clearLabel),
+              ),
             ),
             TextButton.icon(
               onPressed: onSample,
               icon: const Icon(Icons.auto_fix_high_outlined),
               label: Text(sampleLabel),
             ),
+            // A phone has no keyboard to use them with.
+            if (MediaQuery.sizeOf(context).width >= 600)
+              IconButton(
+                onPressed: onShortcuts,
+                icon: const Icon(Icons.keyboard_outlined),
+                tooltip: '${l10n.shortcutsTitle} (?)',
+              ),
           ],
         ),
       ],
@@ -442,16 +592,20 @@ class _ProbabilityRow extends StatelessWidget {
           SizedBox(width: 20, child: Text('$digit', style: text.bodyLarge)),
           Expanded(
             child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints c) => Align(
+              builder: (BuildContext context, BoxConstraints c) => Container(
+                height: 10,
                 alignment: AlignmentDirectional.centerStart,
-                child: Container(
-                  height: 10,
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
                   width: c.maxWidth * probability,
                   decoration: BoxDecoration(
                     color: best ? scheme.primary : scheme.outline,
-                    borderRadius: const BorderRadiusDirectional.horizontal(
-                      end: Radius.circular(4),
-                    ),
+                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
               ),

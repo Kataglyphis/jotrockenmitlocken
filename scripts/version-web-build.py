@@ -19,13 +19,17 @@ ENTRY = re.compile(r'("(?:mainWasmPath|jsSupportRuntimePath|mainJsPath)":")([^"?
 REVALIDATE = """
 # Added by scripts/version-web-build.py: no version in the address, so the browser asks again on every visit.
 <IfModule mod_headers.c>
-    <FilesMatch "(\\.(?!(js|mjs|wasm|css)$)[^.]+|^sqlite3\\.wasm)$">
+    <FilesMatch "(\\.(?!(js|mjs|wasm|css)$)[^.]+|^sqlite3\\.wasm|^NOTICES)$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
 </IfModule>
-# Fonts are not compressed by default. Apache never matches the ETag of a compressed file, so the date decides instead.
+# Fonts and the text the app fetches are not compressed by type, and NOTICES (1.4 MB, the licences page) has no
+# extension at all. Apache never matches the ETag of a compressed file, so the date decides instead.
 <IfModule mod_deflate.c>
-    AddOutputFilter DEFLATE ttf otf
+    AddOutputFilter DEFLATE ttf otf mjs json md csv txt
+    <Files "NOTICES">
+        SetOutputFilter DEFLATE
+    </Files>
 </IfModule>
 FileETag None
 """

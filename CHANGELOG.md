@@ -2,6 +2,104 @@
 
 ## [Unreleased]
 
+### A finer look on laptops and phones
+- The site uses ANThology's `editorialTheme`, still seeded by the chosen colour: flat surfaces with hairline
+  outlines, tighter headings, one corner radius, buttons at least 44 px high, slim scrollbars and fading page changes.
+- On a phone the bottom bar shows only the selected page's label, so no label breaks over two lines.
+- The start page's hero glows softly in the theme's colours and fades in; on a tablet its name is smaller and the sky
+  sits centred. The blog's entries keep to the width of the other pages.
+- The language and digit bars run on a faint track; images, the colony and the drawing pad share the rounder corners.
+- Every page fades in and rises a little when it is opened from the navigation, and keeps its state and scroll position;
+  the name on the start page runs from the text colour into the theme's colour. Neither moves when the system asks for
+  less motion.
+- With a mouse, the blog's and the lead project's images grow slightly under the pointer.
+- The blog's entries are cards that lift under a mouse; section headings carry a short bar in the theme's colour. On
+  "Under the hood" the numbers count up and the language bars grow in, once.
+- Faster: the start page's search trail paints on its own layer, so the hero is not repainted for its four seconds;
+  entrances fade a cached picture instead of repainting the page; blog and project images are decoded at the size they
+  are drawn.
+- The theme, the motion widgets, the cards, the headings and the image helper live in ANThology, for every app.
+- New on the projects page: "More repositories" shows every public repository that is not featured, as cards that open
+  it on GitHub, the biggest first, with chips to narrow them down by main language and a live count. One, two or three
+  cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
+- Each repository card carries GitHub's thin language bar: its three largest languages in their colours, the rest grey.
+- A repository card whose project has a docs site links it with its own Documentation button; the card still opens
+  the code.
+- "Under the hood" gives each repository the same thin language bar as the projects page's cards.
+- "Under the hood" draws its language bars in the same GitHub colours. A colour too close to the page, such as
+  PowerShell's navy on the dark theme, moves toward the text colour until it stands out.
+- On a phone a project's logo sits above its text, so the text gets the whole width.
+- On "Under the hood" each repository's name looks like the link it is: in the theme's colour, with an external-link mark,
+  and announced as a link to screen readers.
+- A long page offers a button back to its top once you are more than a screen down (ANThology's `BackToTop`).
+- Every blog post shows how far down you are in a thin bar under the title bar (ANThology's `ReadingProgress`).
+- The blog overview shows each post as a card with its picture, title and date, newest first or A–Z, instead of a table.
+- The ant colony runs at 1×, 2× or 4× speed by a switch; it still draws the field once a frame.
+- On a touch screen the digit pad draws strokes that go down, such as a "1". The page's scrolling used to take any
+  vertical finger movement over the pad, so nothing was drawn; a finger that lands on the pad now draws.
+- The digit pad has an Undo button (or Ctrl+Z, ⌘Z on a Mac) that takes back the last stroke, and the net reads what is left.
+- If the books, films, games or quotes list cannot be read, the page says so in a sentence on an error notice instead of
+  showing only the raw error.
+- The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
+  it on GitHub.
+- The start page's blog entries show a reading time beside their date: the post's prose at 200 words a minute, code
+  blocks and markup left out.
+- On "Über mich" the e-mail address can be selected and copied with one click, for browsers without a mail program
+  behind "Schreib mir" (ANThology a19dca3).
+- The 404 page offers "Seite durchsuchen" beside the way to the start page; it opens the palette (ANThology 3f5f3f9).
+- The palette switches the theme (type "dark", "hell", "clair") and the language (type "English", "Deutsch",
+  "Français"); each other language is listed under its own name.
+- Typing in the palette filters the list again; every keystroke threw in the browser before, as ANThology's palette
+  had no overlay above the app's navigator (ANThology 66f99db).
+- An idle start page no longer draws frames on a laptop: the animated blog thumbnail just below the screen used to keep
+  13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`).
+- Resizing the window or turning a phone no longer replays a theme animation that rebuilt every page on each frame, and pictures stay up while they are decoded at the new size (ANThology #42).
+- The projects page has a search field above the language chips: every word must appear in a repository's name, description or languages, and it works together with the chip.
+- The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
+- The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
+- Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- The skills on the about-me page have a search field: a matching heading keeps its group, otherwise only matching skills stay (ANThology #53).
+- The quotes, books, films and games lists have a search field: every word typed must appear in the row (ANThology #52).
+- With reduced motion set in the system, animated pictures hold their first frame (ANThology #51): the blog overview idles at 0 instead of 21 frames a second in Chrome.
+- Each blog post opens with its date, reading time and a button that copies its address (ANThology #50); the reading-time code moved to ANThology, and the home cards use the same line.
+- In the dark theme, the 404 page's picture is dimmed, so its white ground no longer glares (ANThology #49).
+- A mistyped address offers the page it probably meant on the 404 page, such as "Meintest du /colony?" for `/colonie` (ANThology #48).
+- Each repository card on the projects page copies its clone command, `git clone --recurse-submodules …`, from a button beside its name.
+- The home page's blog pictures load when the reader scrolls near them (`LoadWhenNear`), not with the page: the first visit without scrolling drops from 9846 to 9088 KB.
+- The first visit no longer downloads Roboto's two italic faces (144 KB): Flutter slants Roboto itself (ANThology #47).
+- The digit page has a game: it asks for a digit, and a drawing the net reads as that digit at 60 % or more scores; skip, next and end buttons, the score counted. An example on the pad never scores, nor what is drawn over it. On a phone at large text the bar wraps.
+- The footer's "external links" heading wraps on a narrow phone at large text, and the layout test now scrolls every page to its end (ANThology #46).
+- About me's skill lists say "Andere Frameworks und Bibliotheken" and "Databases" (the profile repository's #9).
+- The command palette (Ctrl K) opens each document directly: both CVs and both theses, with their size as the detail.
+- Code blocks in blog posts have a copy button in their top right corner (ANThology #45).
+- The documents page starts each row with the file type's icon, through ANThology's `FileTile` (#44); phones and the home page's narrow file box stay without.
+- "Mit Mauern beginnen" (L) starts the colony anew with two walls between the nest and the food, each open at one end, so the ants have to find the way round.
+- "Duft verfliegt" sets how fast the colony's scent fades (fast, normal, slowly): fast, trails never form; slowly, old ones lead ants astray. The running colony takes the new rate at once, and a restart keeps it.
+- "Spuren" (T) hides the colony's scent trails, so only ground, walls, food and ants show; the legend drops the trail entries while they are off.
+- The colony has an eraser (E) that rubs out walls where it is dragged or tapped.
+- On the colony and digit pages, ? or the keyboard button (on screens 600 px wide and up) opens a sheet listing the page's shortcuts. The home page's key cap is now a shared `KeyCap` widget.
+- "Bild speichern" saves the colony field as it stands as a PNG, at twice the screen's resolution, through ANThology's new `FileActions.saveBytes` (#43). S does the same.
+- Beside the colony's food count, a sparkline of food brought home per 50 steps shows the colony learning: the rate climbs as trails form. It has a tooltip and a screen-reader label with the latest value.
+- A legend under the colony field names its colours: nest, food, ants with and without food, both trails and walls. The field's screen-reader label mentions walls.
+- The colony field takes walls too: with Wand picked, a drag draws one, and the ants find their way around it. Walls hold no scent, block the ants' sight and leave the nest open; only in wall mode does a drag on the field stop the page from scrolling. `StrokeCapture` moved to `lib/Widgets/` for the digit pad and the colony to share.
+- More keys: on the colony page W switches between food and wall and 1, 2 or 4 pick the speed, each named in its button's tooltip; on the digit page Delete or Backspace clears the pad, and its Undo and Clear buttons name their keys (⌘Z on Apple devices). The same rules as before keep them away from focused buttons and text fields.
+- On the colony page, Space runs or pauses the colony and R starts it again, unless a button or text field has the keys; the two buttons name their key.
+- The ant colony can be 200, 600 or 1500 ants strong; picking a size starts a fresh colony of it.
+- The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on
+  when it comes back: about 48 frames a second less.
+- The build shrinks the Roboto files to the characters the site can show, from 990 KB to 411 KB: Latin with its
+  extensions, Greek, punctuation, arrows and maths, plus every character of the bundled text and lib/.
+  `scripts/subset-web-fonts.py` stops the build if a character in use would go missing. The engine loads all six
+  before the first frame.
+- The engineering numbers are read and parsed once for the whole app instead of once per page, and the projects page
+  and "Under the hood" open with them at once instead of a spinner when they are already read.
+- On a Mac or an iPad the start page's palette hint reads ⌘ K instead of Ctrl K.
+- The site starts in the device's light or dark mode, as the loading screen before it already did, instead of always
+  dark; the switch in the rail or the app bar still changes it.
+- About 0.5 MB less to download on a first visit: Font Awesome's solid and regular fonts (405 KB and 85 KB) shipped
+  whole because the site used no icon from them, and Flutter only cuts down a family it uses. The check status and the
+  repository cards now use one icon of each, which leaves 1.5 KB and 1.8 KB.
+
 ### Hooks by absolute path
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
 

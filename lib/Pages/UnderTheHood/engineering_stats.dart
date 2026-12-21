@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 /// One public repository as `scripts/collect_engineering_stats.py` saw it.
 class RepoStats {
   const RepoStats({
@@ -107,6 +109,17 @@ class EngineeringStats {
   final List<RepoStats> repositories;
   final List<FeaturedProject> featured;
 
+  /// The repositories not featured, the most code first, so the bigger projects lead.
+  List<RepoStats> get more {
+    final Set<String> shown = <String>{
+      for (final FeaturedProject f in featured) f.repo,
+    };
+    int size(RepoStats r) =>
+        r.languages.values.fold(0, (int a, int b) => a + b);
+    return repositories.where((RepoStats r) => !shown.contains(r.name)).toList()
+      ..sort((RepoStats a, RepoStats b) => size(b).compareTo(size(a)));
+  }
+
   /// Each featured project with its repository; one GitHub no longer lists is left out.
   List<(FeaturedProject, RepoStats)> get showcase =>
       <(FeaturedProject, RepoStats)>[
@@ -138,4 +151,18 @@ class EngineeringStats {
     }
     return shares;
   }
+}
+
+/// [bytes] in B, kB, MB or GB (powers of 1000), at most one decimal, in [locale]'s digits: "4,7 MB" in German.
+String formatBytes(int bytes, String locale) {
+  const List<String> units = <String>['B', 'kB', 'MB', 'GB'];
+  double value = bytes.toDouble();
+  int unit = 0;
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1000;
+    unit++;
+  }
+  final NumberFormat number = NumberFormat.decimalPattern(locale)
+    ..maximumFractionDigits = unit == 0 ? 0 : 1;
+  return '${number.format(value)} ${units[unit]}';
 }

@@ -97,6 +97,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get paletteRepository => 'Repository on GitHub';
+
+  @override
+  String get paletteLightMode => 'Switch to light mode';
+
+  @override
+  String get paletteDarkMode => 'Switch to dark mode';
+
+  @override
+  String get paletteLanguage => 'Language';
+
+  @override
   String get underTheHood => 'Under the hood';
 
   @override
@@ -164,6 +176,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get neuronsDrawHere => 'Draw a digit here';
 
   @override
+  String get neuronsUndo => 'Undo';
+
+  @override
   String get neuronsClear => 'Clear';
 
   @override
@@ -190,11 +205,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.';
+    return '$count ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way; the eraser takes them away again.';
   }
 
   @override
-  String get colonyFieldLabel => 'The ant field. Tap to put down food.';
+  String get colonyFieldLabel =>
+      'The ant field. A tap puts down food or, with Wall picked, a wall; a drag draws walls.';
 
   @override
   String get colonyRun => 'Run';
@@ -204,6 +220,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colonyReset => 'Start over';
+
+  @override
+  String get colonyMaze => 'Start with walls';
+
+  @override
+  String get colonySpeed => 'Speed';
+
+  @override
+  String get colonyAnts => 'Ants';
+
+  @override
+  String get colonyTool => 'What the field puts down';
+
+  @override
+  String get colonyToolFood => 'Food';
+
+  @override
+  String get colonyToolWall => 'Wall';
+
+  @override
+  String get colonyToolErase => 'Eraser';
+
+  @override
+  String get colonySave => 'Save picture';
+
+  @override
+  String get colonyTrails => 'Trails';
+
+  @override
+  String get colonyScent => 'Scent fades';
+
+  @override
+  String get colonyScentFast => 'fast';
+
+  @override
+  String get colonyScentNormal => 'normal';
+
+  @override
+  String get colonyScentSlow => 'slowly';
+
+  @override
+  String get colonyLegendNest => 'Nest';
+
+  @override
+  String get colonyLegendFood => 'Food';
+
+  @override
+  String get colonyLegendAnt => 'Ant';
+
+  @override
+  String get colonyLegendCarrying => 'Ant carrying food';
+
+  @override
+  String get colonyLegendHomeTrail => 'Trail home';
+
+  @override
+  String get colonyLegendFoodTrail => 'Trail to food';
+
+  @override
+  String get colonyLegendWall => 'Wall';
+
+  @override
+  String colonyRate(int steps, int count) {
+    return 'Food brought home per $steps steps; latest $count';
+  }
+
+  @override
+  String keyShortcut(String key) {
+    return 'Shortcut: $key';
+  }
+
+  @override
+  String get keyDelete => 'Delete';
+
+  @override
+  String get keySpace => 'Space';
+
+  @override
+  String get shortcutsTitle => 'Keyboard shortcuts';
 
   @override
   String colonyDelivered(int count) {
@@ -235,6 +330,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsDocs => 'Documentation';
 
   @override
+  String get projectsCopyClone => 'Copy the git clone command';
+
+  @override
   String get projectsSource => 'Source code';
 
   @override
@@ -256,7 +354,71 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get projectsMoreHeading => 'More repositories';
+
+  @override
+  String get projectsMoreIntro =>
+      'Everything else I build in the open, the biggest first. Search for a word or pick a language to narrow it down.';
+
+  @override
+  String get projectsFilterAll => 'All';
+
+  @override
+  String get projectsFilterLabel => 'Main language';
+
+  @override
+  String get projectsSearch => 'Search repositories';
+
+  @override
+  String get projectsSearchClear => 'Clear the search';
+
+  @override
+  String projectsMoreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repositories',
+      one: '1 repository',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get neuronsSample => 'Draw an example';
+
+  @override
+  String get neuronsChallenge => 'Play: draw what is asked';
+
+  @override
+  String neuronsChallengeAsk(int digit) {
+    return 'Draw a $digit';
+  }
+
+  @override
+  String neuronsChallengeHit(int digit) {
+    return 'The net reads your $digit!';
+  }
+
+  @override
+  String neuronsChallengeScore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count read',
+      one: '1 read',
+      zero: 'None read yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neuronsChallengeNext => 'Next digit';
+
+  @override
+  String get neuronsChallengeSkip => 'Skip';
+
+  @override
+  String get neuronsChallengeStop => 'End the game';
 
   @override
   String get neuronsNothingYet => 'Nothing drawn yet.';
