@@ -58,6 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- The command palette (Ctrl K) opens each document directly: both CVs and both theses, with their size as the detail.
 - Code blocks in blog posts have a copy button in their top right corner (ANThology #45).
 - The documents page starts each row with the file type's icon, through ANThology's `FileTile` (#44); phones and the home page's narrow file box stay without.
 - "Spuren" (T) hides the colony's scent trails, so only ground, walls, food and ants show; the legend drops the trail entries while they are off.

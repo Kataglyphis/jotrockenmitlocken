@@ -1,11 +1,14 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:anthology/Media/Files/file.dart';
+import 'package:anthology/Media/Files/file_actions.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
@@ -105,6 +108,18 @@ List<PaletteCommand> siteCommands(
       'fourmis',
       'simulation',
     ]),
+    // Each document opens straight from the palette, as its Open button would.
+    for (final File doc in siteDocuments(l10n))
+      PaletteCommand(
+        title: doc.label ?? doc.title,
+        icon: Icons.picture_as_pdf_outlined,
+        detail: doc.additionalInfo.split('\n').last,
+        keywords: <String>[doc.title, 'pdf'],
+        run: () => performFileAction(
+          context,
+          () => FileActionsScope.of(context).open(doc.baseDir + doc.title),
+        ),
+      ),
     page(l10n.data, Icons.folder_open_outlined, '/data'),
     page(l10n.books, Icons.menu_book_outlined, '/books'),
     page(l10n.films, Icons.movie_outlined, '/films'),

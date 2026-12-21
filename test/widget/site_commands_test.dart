@@ -1,5 +1,7 @@
 // Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
+import 'package:anthology/Media/Files/file_actions.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:anthology_test_support/fake_file_actions.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -75,6 +77,57 @@ void main() {
       );
     },
   );
+
+  testWidgets('the palette opens a document as its Open button would', (
+    WidgetTester tester,
+  ) async {
+    late List<PaletteCommand> commands;
+    final FakeFileActions actions = FakeFileActions();
+    final GoRouter router = GoRouter(
+      routes: <RouteBase>[
+        GoRoute(path: '/', builder: (_, _) => const SizedBox()),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+          ...AppLocalizations.localizationsDelegates,
+          AnthologyLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: FileActionsScope(
+          actions: actions,
+          child: Scaffold(
+            body: Builder(
+              builder: (BuildContext context) {
+                commands = siteCommands(
+                  context,
+                  router: router,
+                  blogEntries: const [],
+                  socialLinks: const {},
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(
+      filterCommands(commands, 'cv').map((PaletteCommand c) => c.title),
+      containsAll(<String>['CV, German', 'CV, English']),
+    );
+    final PaletteCommand cv = filterCommands(commands, 'cv german').single;
+    expect(cv.detail, 'PDF, 47 KB');
+    expect(filterCommands(commands, 'master').single.detail, 'PDF, 47 MB');
+    cv.run();
+    await tester.pump();
+    expect(actions.opened, <String>[
+      'assets/documents/cv/CV_Jonas_Heinle_german.pdf',
+    ]);
+  });
 
   test('the stats are read once and shared', () {
     TestWidgetsFlutterBinding.ensureInitialized();
