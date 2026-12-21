@@ -215,7 +215,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get colonyFieldLabel => 'Das Ameisenfeld. Tippen legt Futter ab.';
+  String get colonyFieldLabel =>
+      'Das Ameisenfeld. Tippen legt Futter ab oder, mit Wand gewählt, eine Wand; Ziehen zeichnet Wände.';
 
   @override
   String get colonyRun => 'Starten';
@@ -240,6 +241,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get colonyToolWall => 'Wand';
+
+  @override
+  String get colonyLegendNest => 'Nest';
+
+  @override
+  String get colonyLegendFood => 'Futter';
+
+  @override
+  String get colonyLegendAnt => 'Ameise';
+
+  @override
+  String get colonyLegendCarrying => 'Ameise mit Futter';
+
+  @override
+  String get colonyLegendHomeTrail => 'Spur nach Hause';
+
+  @override
+  String get colonyLegendFoodTrail => 'Spur zum Futter';
+
+  @override
+  String get colonyLegendWall => 'Wand';
 
   @override
   String get colonyKeySpace => 'Tastenkürzel: Leertaste';

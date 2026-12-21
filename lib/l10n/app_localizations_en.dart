@@ -214,7 +214,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get colonyFieldLabel => 'The ant field. Tap to put down food.';
+  String get colonyFieldLabel =>
+      'The ant field. A tap puts down food or, with Wall picked, a wall; a drag draws walls.';
 
   @override
   String get colonyRun => 'Run';
@@ -239,6 +240,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colonyToolWall => 'Wall';
+
+  @override
+  String get colonyLegendNest => 'Nest';
+
+  @override
+  String get colonyLegendFood => 'Food';
+
+  @override
+  String get colonyLegendAnt => 'Ant';
+
+  @override
+  String get colonyLegendCarrying => 'Ant carrying food';
+
+  @override
+  String get colonyLegendHomeTrail => 'Trail home';
+
+  @override
+  String get colonyLegendFoodTrail => 'Trail to food';
+
+  @override
+  String get colonyLegendWall => 'Wall';
 
   @override
   String get colonyKeySpace => 'Shortcut: space bar';

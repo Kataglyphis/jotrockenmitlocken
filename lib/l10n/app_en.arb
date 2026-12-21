@@ -140,7 +140,7 @@
       }
     }
   },
-  "colonyFieldLabel": "The ant field. Tap to put down food.",
+  "colonyFieldLabel": "The ant field. A tap puts down food or, with Wall picked, a wall; a drag draws walls.",
   "colonyRun": "Run",
   "colonyPause": "Pause",
   "colonyReset": "Start over",
@@ -155,6 +155,16 @@
   },
   "colonyToolFood": "Food",
   "colonyToolWall": "Wall",
+  "colonyLegendNest": "Nest",
+  "@colonyLegendNest": {
+    "description": "Legend under the colony field: what each colour means."
+  },
+  "colonyLegendFood": "Food",
+  "colonyLegendAnt": "Ant",
+  "colonyLegendCarrying": "Ant carrying food",
+  "colonyLegendHomeTrail": "Trail home",
+  "colonyLegendFoodTrail": "Trail to food",
+  "colonyLegendWall": "Wall",
   "colonyKeySpace": "Shortcut: space bar",
   "@colonyKeySpace": {
     "description": "Tooltip of the run/pause button on the colony page, naming its keyboard shortcut."

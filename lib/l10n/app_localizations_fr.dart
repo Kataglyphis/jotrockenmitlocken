@@ -216,7 +216,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colonyFieldLabel =>
-      'Le terrain des fourmis. Touchez pour poser de la nourriture.';
+      'Le terrain des fourmis. Un appui pose de la nourriture ou, avec Mur choisi, un mur ; un glissé dessine des murs.';
 
   @override
   String get colonyRun => 'Lancer';
@@ -241,6 +241,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colonyToolWall => 'Mur';
+
+  @override
+  String get colonyLegendNest => 'Nid';
+
+  @override
+  String get colonyLegendFood => 'Nourriture';
+
+  @override
+  String get colonyLegendAnt => 'Fourmi';
+
+  @override
+  String get colonyLegendCarrying => 'Fourmi chargée';
+
+  @override
+  String get colonyLegendHomeTrail => 'Piste vers le nid';
+
+  @override
+  String get colonyLegendFoodTrail => 'Piste vers la nourriture';
+
+  @override
+  String get colonyLegendWall => 'Mur';
 
   @override
   String get colonyKeySpace => 'Raccourci : barre d’espace';

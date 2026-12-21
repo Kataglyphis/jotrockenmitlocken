@@ -452,7 +452,7 @@ abstract class AppLocalizations {
   /// No description provided for @colonyFieldLabel.
   ///
   /// In en, this message translates to:
-  /// **'The ant field. Tap to put down food.'**
+  /// **'The ant field. A tap puts down food or, with Wall picked, a wall; a drag draws walls.'**
   String get colonyFieldLabel;
 
   /// No description provided for @colonyRun.
@@ -502,6 +502,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wall'**
   String get colonyToolWall;
+
+  /// Legend under the colony field: what each colour means.
+  ///
+  /// In en, this message translates to:
+  /// **'Nest'**
+  String get colonyLegendNest;
+
+  /// No description provided for @colonyLegendFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get colonyLegendFood;
+
+  /// No description provided for @colonyLegendAnt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ant'**
+  String get colonyLegendAnt;
+
+  /// No description provided for @colonyLegendCarrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Ant carrying food'**
+  String get colonyLegendCarrying;
+
+  /// No description provided for @colonyLegendHomeTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail home'**
+  String get colonyLegendHomeTrail;
+
+  /// No description provided for @colonyLegendFoodTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail to food'**
+  String get colonyLegendFoodTrail;
+
+  /// No description provided for @colonyLegendWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall'**
+  String get colonyLegendWall;
 
   /// Tooltip of the run/pause button on the colony page, naming its keyboard shortcut.
   ///

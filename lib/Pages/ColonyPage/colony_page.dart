@@ -310,6 +310,8 @@ class _ColonyPageState extends State<ColonyPage>
               ),
             ),
           ),
+          const SizedBox(height: 10),
+          _Legend(colors: _colors!),
           const SizedBox(height: 16),
           Wrap(
             spacing: 16,
@@ -492,4 +494,67 @@ class _ColonyPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ColonyPainter old) =>
       old.sim != sim || old.colors != colors;
+}
+
+/// What the field's colours mean, each swatch drawn as the field draws it.
+class _Legend extends StatelessWidget {
+  const _Legend({required this.colors});
+
+  final ColonyColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final TextStyle? style = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    Widget item(Widget swatch, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        SizedBox(width: 14, height: 14, child: Center(child: swatch)),
+        const SizedBox(width: 6),
+        Text(label, style: style),
+      ],
+    );
+    Widget box(Color color) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(color: colors.wall.withValues(alpha: 0.35)),
+      ),
+      child: const SizedBox(width: 14, height: 10),
+    );
+    Widget dot(Color color, double size) => DecoratedBox(
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      child: SizedBox(width: size, height: size),
+    );
+    return Wrap(
+      spacing: 18,
+      runSpacing: 8,
+      children: <Widget>[
+        item(
+          DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: colors.ant, width: 1.5),
+            ),
+            child: const SizedBox(width: 12, height: 12),
+          ),
+          l10n.colonyLegendNest,
+        ),
+        item(dot(colors.foodScent, 12), l10n.colonyLegendFood),
+        item(dot(colors.ant, 4), l10n.colonyLegendAnt),
+        item(dot(colors.foodScent, 5), l10n.colonyLegendCarrying),
+        item(
+          box(Color.lerp(colors.ground, colors.homeScent, 0.55)!),
+          l10n.colonyLegendHomeTrail,
+        ),
+        item(
+          box(Color.lerp(colors.ground, colors.foodScent, 0.9)!),
+          l10n.colonyLegendFoodTrail,
+        ),
+        item(box(colors.wall), l10n.colonyLegendWall),
+      ],
+    );
+  }
 }
