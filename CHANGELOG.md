@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### The website deploys again
+- The hub split its mutation recipes into one file per target, and the step that counts them for "Under the hood"
+  still read the single file, so the deploy job stopped there. It now asks the hub's own loader.
+- A pull request runs that count at its hub pin, so a pin bump that breaks it fails before the merge.
+
 ### A finer look on laptops and phones
 - The site uses ANThology's `editorialTheme`, still seeded by the chosen colour: flat surfaces with hairline
   outlines, tighter headings, one corner radius, buttons at least 44 px high, slim scrollbars and fading page changes.

@@ -42,7 +42,12 @@ def _get(path: str) -> Any:
 
 def hub_numbers(hub: Path) -> dict[str, int]:
     """What the shared tooling checks: mutations that must be caught, and its test suites."""
-    mutations = json.loads((hub / "docs" / "scripts" / "mutations.json").read_text(encoding="utf-8"))
+    scripts = hub / "docs" / "scripts"
+    sys.path.insert(0, str(scripts))
+    # The hub's own loader: how it stores the recipes is its business, and has changed before.
+    from mutation_manifest import default_manifest, load
+
+    mutations = load(default_manifest(str(scripts)))
     tests = hub / "linux" / "scripts" / "tests"
     suites = sum(1 for p in tests.iterdir() if p.is_file() and p.suffix in {".sh", ".py"})
     return {"mutations": len(mutations), "testSuites": suites}

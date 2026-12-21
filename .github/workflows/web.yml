@@ -48,6 +48,10 @@ jobs:
           extra-args: --platform "linux/amd64"
           script: bash /workspace/scripts/ci-container-steps.sh smoke-test
 
+      # Otherwise only a deploy reads the hub, so a pin bump that breaks the count would pass its pull request.
+      - name: Count the engineering numbers at this hub pin
+        run: python3 scripts/collect_engineering_stats.py --offline
+
   # Gates `build` (live FTP deploys); must match scripts/run-lint-gates.sh; a `uses:` job may not set timeout-minutes.
   lint:
     name: 🧹 lint gates
