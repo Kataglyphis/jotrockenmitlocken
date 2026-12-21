@@ -20,6 +20,14 @@ Future<void> _settle(WidgetTester tester, [int count = 20]) async {
   await tester.pump();
 }
 
+/// Taps [target] after scrolling it to the middle, clear of the app bar and a phone's bottom navigation bar.
+Future<void> _tapCentred(WidgetTester tester, Finder target) async {
+  await Scrollable.ensureVisible(tester.element(target), alignment: 0.5);
+  await _settle(tester);
+  await tester.tap(target);
+  await _settle(tester);
+}
+
 void main() {
   // rootBundle keeps each load's future; one made under an earlier test's fake clock never completes in the next.
   setUp(rootBundle.clear);
@@ -118,24 +126,22 @@ void main() {
           await _settle(tester);
         }
 
-        // Centred, so a phone's bottom navigation bar does not cover it.
-        await Scrollable.ensureVisible(
-          tester.element(find.byIcon(Icons.emoji_events_outlined)),
-          alignment: 0.5,
-        );
-        await _settle(tester);
-        await tester.tap(find.byIcon(Icons.emoji_events_outlined));
-        await _settle(tester);
+        await _tapCentred(tester, find.byIcon(Icons.emoji_events_outlined));
         expect(find.byType(ChallengeBar), findsOneWidget);
         final ChallengeBar bar = tester.widget(find.byType(ChallengeBar));
         final int first = bar.challenge.target;
-        await tester.tap(find.text('Überspringen'));
-        await _settle(tester);
+        // An example on the pad never scores, whichever digit is asked for.
+        for (int i = 0; i < 10; i++) {
+          await _tapCentred(tester, find.byIcon(Icons.auto_fix_high_outlined));
+          expect(find.text('?'), findsNothing, reason: 'example $i drew');
+        }
+        expect(bar.challenge.score, 0);
+
+        await _tapCentred(tester, find.text('Überspringen'));
         expect(bar.challenge.target, isNot(first));
         expect(tester.takeException(), isNull);
 
-        await tester.tap(find.byIcon(Icons.close));
-        await _settle(tester);
+        await _tapCentred(tester, find.byIcon(Icons.close));
         expect(find.byType(ChallengeBar), findsNothing);
 
         await tester.pumpWidget(const SizedBox());

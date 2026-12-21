@@ -104,10 +104,14 @@ class _DigitPageState extends State<DigitPage> {
   /// The game, while it runs.
   DigitChallenge? _challenge;
 
+  /// Whether the pad holds an example, until it is cleared; the game does not score it, nor what is drawn over it.
+  bool _example = false;
+
   /// Clears the pad and asks for the next digit.
   void _nextDigit() => setState(() {
     _strokes.clear();
     _reading = null;
+    _example = false;
     _challenge?.next();
   });
 
@@ -172,18 +176,27 @@ class _DigitPageState extends State<DigitPage> {
   void _clear() => setState(() {
     _strokes.clear();
     _reading = null;
+    _example = false;
   });
 
   void _undo(DigitNet net) {
     _strokes.removeLast();
-    _strokes.isEmpty ? setState(() => _reading = null) : _update(net);
+    if (_strokes.isEmpty) {
+      setState(() {
+        _reading = null;
+        _example = false;
+      });
+    } else {
+      _update(net);
+    }
   }
 
+  /// Reads the pad; in the game a reading scores unless an example is on the pad.
   void _update(DigitNet net) {
     final Float32List? image = strokesToMnist(_strokes);
     setState(() {
       _reading = image == null ? null : net.read(image);
-      _challenge?.check(_reading);
+      if (!_example) _challenge?.check(_reading);
     });
   }
 
@@ -230,6 +243,7 @@ class _DigitPageState extends State<DigitPage> {
                   _strokes
                     ..clear()
                     ..addAll(sample.map((List<Offset> s) => s.toList()));
+                  _example = true;
                   _update(net);
                 },
               );
@@ -253,6 +267,7 @@ class _DigitPageState extends State<DigitPage> {
                       onPressed: () => setState(() {
                         _strokes.clear();
                         _reading = null;
+                        _example = false;
                         _challenge = DigitChallenge();
                       }),
                       icon: const Icon(Icons.emoji_events_outlined),
