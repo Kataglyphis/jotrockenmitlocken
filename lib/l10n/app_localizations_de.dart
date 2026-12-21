@@ -375,6 +375,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get neuronsSample => 'Beispiel zeichnen';
 
   @override
+  String get neuronsChallenge => 'Spiel: Zeichne, was verlangt wird';
+
+  @override
+  String neuronsChallengeAsk(int digit) {
+    return 'Zeichne eine $digit';
+  }
+
+  @override
+  String neuronsChallengeHit(int digit) {
+    return 'Das Netz liest deine $digit!';
+  }
+
+  @override
+  String neuronsChallengeScore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erkannt',
+      one: '1 erkannt',
+      zero: 'Noch keine erkannt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neuronsChallengeNext => 'Nächste Ziffer';
+
+  @override
+  String get neuronsChallengeSkip => 'Überspringen';
+
+  @override
+  String get neuronsChallengeStop => 'Spiel beenden';
+
+  @override
   String get neuronsNothingYet => 'Noch nichts gezeichnet.';
 
   @override

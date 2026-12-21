@@ -707,6 +707,48 @@ abstract class AppLocalizations {
   /// **'Draw an example'**
   String get neuronsSample;
 
+  /// Button that starts the digit game.
+  ///
+  /// In en, this message translates to:
+  /// **'Play: draw what is asked'**
+  String get neuronsChallenge;
+
+  /// The digit the game asks for.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a {digit}'**
+  String neuronsChallengeAsk(int digit);
+
+  /// Said when the net reads the asked digit sure enough.
+  ///
+  /// In en, this message translates to:
+  /// **'The net reads your {digit}!'**
+  String neuronsChallengeHit(int digit);
+
+  /// How many asked digits were read.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None read yet} =1{1 read} other{{count} read}}'**
+  String neuronsChallengeScore(int count);
+
+  /// Button for the next asked digit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next digit'**
+  String get neuronsChallengeNext;
+
+  /// Button that skips the asked digit.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get neuronsChallengeSkip;
+
+  /// Tooltip of the button that ends the game.
+  ///
+  /// In en, this message translates to:
+  /// **'End the game'**
+  String get neuronsChallengeStop;
+
   /// No description provided for @neuronsNothingYet.
   ///
   /// In en, this message translates to:

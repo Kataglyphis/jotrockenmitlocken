@@ -264,6 +264,37 @@
     }
   },
   "neuronsSample": "Draw an example",
+  "neuronsChallenge": "Play: draw what is asked",
+  "@neuronsChallenge": {
+    "description": "Button that starts the digit game."
+  },
+  "neuronsChallengeAsk": "Draw a {digit}",
+  "@neuronsChallengeAsk": {
+    "description": "The digit the game asks for.",
+    "placeholders": {"digit": {"type": "int"}}
+  },
+  "neuronsChallengeHit": "The net reads your {digit}!",
+  "@neuronsChallengeHit": {
+    "description": "Said when the net reads the asked digit sure enough.",
+    "placeholders": {"digit": {"type": "int"}}
+  },
+  "neuronsChallengeScore": "{count, plural, =0{None read yet} =1{1 read} other{{count} read}}",
+  "@neuronsChallengeScore": {
+    "description": "How many asked digits were read.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "neuronsChallengeNext": "Next digit",
+  "@neuronsChallengeNext": {
+    "description": "Button for the next asked digit."
+  },
+  "neuronsChallengeSkip": "Skip",
+  "@neuronsChallengeSkip": {
+    "description": "Button that skips the asked digit."
+  },
+  "neuronsChallengeStop": "End the game",
+  "@neuronsChallengeStop": {
+    "description": "Tooltip of the button that ends the game."
+  },
   "neuronsNothingYet": "Nothing drawn yet.",
   "neuronsReads": "The net reads a {digit} ({share} sure).",
   "@neuronsReads": {

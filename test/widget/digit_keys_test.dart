@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
+import 'package:jotrockenmitlocken/Pages/DigitPage/digit_challenge.dart';
 import 'package:jotrockenmitlocken/main.dart';
 
 /// [count] frames, then real time for the net's asset to load.
@@ -20,6 +21,9 @@ Future<void> _settle(WidgetTester tester, [int count = 20]) async {
 }
 
 void main() {
+  // rootBundle keeps each load's future; one made under an earlier test's fake clock never completes in the next.
+  setUp(rootBundle.clear);
+
   testWidgets(
     'Ctrl+Z takes back a stroke, Delete clears the pad and ? lists the keys',
     (WidgetTester tester) async {
@@ -86,4 +90,57 @@ void main() {
       await _settle(tester, 60);
     },
   );
+
+  for (final (double width, double textScale) in <(double, double)>[
+    (1280, 1),
+    (360, 2),
+  ]) {
+    testWidgets(
+      'the game starts, skips to another digit and ends (${width.toInt()} px, text ×$textScale)',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = Size(width, 1400);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.runAsync(() async {
+          await tester.pumpWidget(const App());
+          await Future<void>.delayed(const Duration(seconds: 1));
+        });
+        await _settle(tester);
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/neurons');
+        await _settle(tester, 60);
+        // The net loads off the fake clock.
+        for (int i = 0; i < 20; i++) {
+          if (find.byIcon(Icons.emoji_events_outlined).evaluate().isNotEmpty) {
+            break;
+          }
+          await _settle(tester);
+        }
+
+        // Centred, so a phone's bottom navigation bar does not cover it.
+        await Scrollable.ensureVisible(
+          tester.element(find.byIcon(Icons.emoji_events_outlined)),
+          alignment: 0.5,
+        );
+        await _settle(tester);
+        await tester.tap(find.byIcon(Icons.emoji_events_outlined));
+        await _settle(tester);
+        expect(find.byType(ChallengeBar), findsOneWidget);
+        final ChallengeBar bar = tester.widget(find.byType(ChallengeBar));
+        final int first = bar.challenge.target;
+        await tester.tap(find.text('Überspringen'));
+        await _settle(tester);
+        expect(bar.challenge.target, isNot(first));
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.byIcon(Icons.close));
+        await _settle(tester);
+        expect(find.byType(ChallengeBar), findsNothing);
+
+        await tester.pumpWidget(const SizedBox());
+        await _settle(tester, 60);
+      },
+    );
+  }
 }

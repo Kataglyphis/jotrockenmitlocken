@@ -9,6 +9,7 @@ import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/Pages/DigitPage/digit_challenge.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
 import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
 import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
@@ -100,6 +101,16 @@ class _DigitPageState extends State<DigitPage> {
   DigitNet? _loaded;
   bool _shown = true;
 
+  /// The game, while it runs.
+  DigitChallenge? _challenge;
+
+  /// Clears the pad and asks for the next digit.
+  void _nextDigit() => setState(() {
+    _strokes.clear();
+    _reading = null;
+    _challenge?.next();
+  });
+
   @override
   void initState() {
     super.initState();
@@ -170,7 +181,10 @@ class _DigitPageState extends State<DigitPage> {
 
   void _update(DigitNet net) {
     final Float32List? image = strokesToMnist(_strokes);
-    setState(() => _reading = image == null ? null : net.read(image));
+    setState(() {
+      _reading = image == null ? null : net.read(image);
+      _challenge?.check(_reading);
+    });
   }
 
   @override
@@ -224,9 +238,27 @@ class _DigitPageState extends State<DigitPage> {
                 hiddenSize: net.hiddenSize,
                 compact: !wide,
               );
+              final DigitChallenge? challenge = _challenge;
               body = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
+                  if (challenge != null)
+                    ChallengeBar(
+                      challenge: challenge,
+                      onNext: _nextDigit,
+                      onStop: () => setState(() => _challenge = null),
+                    )
+                  else
+                    OutlinedButton.icon(
+                      onPressed: () => setState(() {
+                        _strokes.clear();
+                        _reading = null;
+                        _challenge = DigitChallenge();
+                      }),
+                      icon: const Icon(Icons.emoji_events_outlined),
+                      label: Text(l10n.neuronsChallenge),
+                    ),
+                  const SizedBox(height: 20),
                   if (wide)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
