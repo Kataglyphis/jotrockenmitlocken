@@ -44,6 +44,8 @@
   it on GitHub.
 - The start page's blog entries show a reading time beside their date: the post's prose at 200 words a minute, code
   blocks and markup left out.
+- On "Über mich" the e-mail address can be selected and copied with one click, for browsers without a mail program
+  behind "Schreib mir" (ANThology a19dca3).
 - The 404 page offers "Seite durchsuchen" beside the way to the start page; it opens the palette (ANThology 3f5f3f9).
 - The palette switches the theme (type "dark", "hell", "clair") and the language (type "English", "Deutsch",
   "Français"); each other language is listed under its own name.
