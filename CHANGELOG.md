@@ -56,6 +56,7 @@
 - Resizing the window or turning a phone no longer replays a theme animation that rebuilt every page on each frame, and pictures stay up while they are decoded at the new size (ANThology #42).
 - The projects page has a search field above the language chips: every word must appear in a repository's name, description or languages, and it works together with the chip.
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
+- The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
 - The colony field takes walls too: with Wand picked, a drag draws one, and the ants find their way around it. Walls hold no scent, block the ants' sight and leave the nest open; only in wall mode does a drag on the field stop the page from scrolling. `StrokeCapture` moved to `lib/Widgets/` for the digit pad and the colony to share.
 - On the colony page, Space runs or pauses the colony and R starts it again, unless a button or text field has the keys; the two buttons name their key.
