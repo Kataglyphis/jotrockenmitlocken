@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Media/DataTable/csv_data_list.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/QuotesPage/quote.dart';
 import 'package:anthology/Media/DataTable/datacell_content_strategies.dart';
+import 'package:anthology/Media/featured_quote.dart';
 
 class QuotesList extends CsvDataList {
   const QuotesList({
@@ -10,6 +11,7 @@ class QuotesList extends CsvDataList {
     required super.dataFilePath,
     required super.title,
     required super.description,
+    super.assetBundle,
   });
 
   @override
@@ -38,6 +40,14 @@ class _QuotesListState extends CsvDataListState<Quote, QuotesList> {
         .toList();
     return (convertedCsvListData, dataCategories);
   }
+
+  @override
+  Widget buildHeader(BuildContext context, List<Quote> data) => FeaturedQuote(
+    quotes: <({String text, String author})>[
+      for (final Quote quote in data)
+        (text: quote.content, author: quote.author),
+    ],
+  );
 
   @override
   List<double> getSpacing(bool isMobileDevice) {
