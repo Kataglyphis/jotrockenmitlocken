@@ -58,6 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- "Spuren" (T) hides the colony's scent trails, so only ground, walls, food and ants show; the legend drops the trail entries while they are off.
 - The colony has an eraser (E) that rubs out walls where it is dragged or tapped.
 - On the colony and digit pages, ? or the keyboard button (on screens 600 px wide and up) opens a sheet listing the page's shortcuts. The home page's key cap is now a shared `KeyCap` widget.
 - "Bild speichern" saves the colony field as it stands as a PNG, at twice the screen's resolution, through ANThology's new `FileActions.saveBytes` (#43). S does the same.

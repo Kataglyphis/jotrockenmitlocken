@@ -515,6 +515,12 @@ abstract class AppLocalizations {
   /// **'Save picture'**
   String get colonySave;
 
+  /// Switch that shows or hides the scent trails on the colony field.
+  ///
+  /// In en, this message translates to:
+  /// **'Trails'**
+  String get colonyTrails;
+
   /// Legend under the colony field: what each colour means.
   ///
   /// In en, this message translates to:

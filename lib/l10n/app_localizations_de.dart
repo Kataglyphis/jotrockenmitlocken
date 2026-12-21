@@ -249,6 +249,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonySave => 'Bild speichern';
 
   @override
+  String get colonyTrails => 'Spuren';
+
+  @override
   String get colonyLegendNest => 'Nest';
 
   @override

@@ -57,7 +57,12 @@ class ColonyColors {
 enum ColonyTool { food, wall, erase }
 
 /// Writes both scent fields into RGBA pixels over the ground: home scent in secondary, food scent in primary.
-Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
+Uint8List scentPixels(
+  ColonySim sim,
+  ColonyColors colors, [
+  Uint8List? into,
+  bool trails = true,
+]) {
   final Uint8List out = into ?? Uint8List(sim.width * sim.height * 4);
   final Color base = colors.ground;
   final Color home = colors.homeScent;
@@ -72,8 +77,8 @@ Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
       out[i * 4 + 3] = 255;
       continue;
     }
-    final double h = (sim.homeScent[i] * 1.6).clamp(0.0, 0.55);
-    final double f = (sim.foodScent[i] * 2.2).clamp(0.0, 0.9);
+    final double h = trails ? (sim.homeScent[i] * 1.6).clamp(0.0, 0.55) : 0;
+    final double f = trails ? (sim.foodScent[i] * 2.2).clamp(0.0, 0.9) : 0;
     final double b = 1 - h - f * (1 - h);
     out[i * 4] = channel(base.r * b + home.r * h + gold.r * f * (1 - h));
     out[i * 4 + 1] = channel(base.g * b + home.g * h + gold.g * f * (1 - h));
@@ -116,6 +121,14 @@ class _ColonyPageState extends State<ColonyPage>
   int _speed = 1;
 
   ColonyTool _tool = ColonyTool.food;
+
+  /// Whether the field shows the scent trails; off, only ground, walls, food and ants remain.
+  bool _trails = true;
+
+  void _setTrails(bool on) {
+    setState(() => _trails = on);
+    _render();
+  }
 
   /// The field's own layer, which [_savePicture] turns into a PNG.
   final GlobalKey _fieldKey = GlobalKey();
@@ -191,6 +204,7 @@ class _ColonyPageState extends State<ColonyPage>
       action: '${l10n.colonyToolFood} / ${l10n.colonyToolWall}',
     ),
     (keys: <String>['E'], action: l10n.colonyToolErase),
+    (keys: <String>['T'], action: l10n.colonyTrails),
     (keys: <String>['S'], action: l10n.colonySave),
     (keys: <String>['?'], action: l10n.shortcutsTitle),
   ];
@@ -229,6 +243,10 @@ class _ColonyPageState extends State<ColonyPage>
     }
     if (event.logicalKey == LogicalKeyboardKey.keyE) {
       setState(() => _tool = ColonyTool.erase);
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyT) {
+      _setTrails(!_trails);
       return true;
     }
     if (event.logicalKey == LogicalKeyboardKey.keyS) {
@@ -285,7 +303,7 @@ class _ColonyPageState extends State<ColonyPage>
     if (_decoding) return;
     _decoding = true;
     ui.decodeImageFromPixels(
-      scentPixels(_sim, _colors!, _pixels),
+      scentPixels(_sim, _colors!, _pixels, _trails),
       colonyWidth,
       colonyHeight,
       ui.PixelFormat.rgba8888,
@@ -396,7 +414,7 @@ class _ColonyPageState extends State<ColonyPage>
             ),
           ),
           const SizedBox(height: 10),
-          _Legend(colors: _colors!),
+          _Legend(colors: _colors!, trails: _trails),
           const SizedBox(height: 16),
           Wrap(
             spacing: 16,
@@ -465,6 +483,16 @@ class _ColonyPageState extends State<ColonyPage>
                   selected: <ColonyTool>{_tool},
                   onSelectionChanged: (Set<ColonyTool> s) =>
                       setState(() => _tool = s.first),
+                ),
+              ),
+              Tooltip(
+                message: l10n.keyShortcut('T'),
+                child: FilterChip(
+                  avatar: const Icon(Icons.blur_on, size: 18),
+                  label: Text(l10n.colonyTrails),
+                  selected: _trails,
+                  showCheckmark: false,
+                  onSelected: _setTrails,
                 ),
               ),
               Tooltip(
@@ -624,9 +652,12 @@ class _ColonyPainter extends CustomPainter {
 
 /// What the field's colours mean, each swatch drawn as the field draws it.
 class _Legend extends StatelessWidget {
-  const _Legend({required this.colors});
+  const _Legend({required this.colors, required this.trails});
 
   final ColonyColors colors;
+
+  /// Whether the trails are shown, and so named here.
+  final bool trails;
 
   @override
   Widget build(BuildContext context) {
@@ -671,14 +702,16 @@ class _Legend extends StatelessWidget {
         item(dot(colors.foodScent, 12), l10n.colonyLegendFood),
         item(dot(colors.ant, 4), l10n.colonyLegendAnt),
         item(dot(colors.foodScent, 5), l10n.colonyLegendCarrying),
-        item(
-          box(Color.lerp(colors.ground, colors.homeScent, 0.55)!),
-          l10n.colonyLegendHomeTrail,
-        ),
-        item(
-          box(Color.lerp(colors.ground, colors.foodScent, 0.9)!),
-          l10n.colonyLegendFoodTrail,
-        ),
+        if (trails) ...<Widget>[
+          item(
+            box(Color.lerp(colors.ground, colors.homeScent, 0.55)!),
+            l10n.colonyLegendHomeTrail,
+          ),
+          item(
+            box(Color.lerp(colors.ground, colors.foodScent, 0.9)!),
+            l10n.colonyLegendFoodTrail,
+          ),
+        ],
         item(box(colors.wall), l10n.colonyLegendWall),
       ],
     );

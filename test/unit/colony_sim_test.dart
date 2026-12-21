@@ -58,6 +58,26 @@ void main() {
     expect(pixels[3], 255);
   });
 
+  test('without trails every open cell is plain ground', () {
+    final ColonySim sim = newColony();
+    for (int i = 0; i < 300; i++) {
+      sim.step();
+    }
+    final ColonyColors colors = ColonyColors.of(
+      ColorScheme.fromSeed(seedColor: Colors.green),
+    );
+    final trailed = scentPixels(sim, colors);
+    final without = scentPixels(sim, colors, null, false);
+    final int ground = (colors.ground.r * 255).round();
+    bool differs = false;
+    for (int i = 0; i < sim.walls.length; i++) {
+      if (sim.walls[i] == 1) continue;
+      expect(without[i * 4], ground);
+      differs |= trailed[i * 4] != ground;
+    }
+    expect(differs, isTrue, reason: 'after 300 steps some trail shows');
+  });
+
   test('no ant gets stuck along the walls', () {
     final ColonySim sim = newColony();
     for (int i = 0; i < 1500; i++) {

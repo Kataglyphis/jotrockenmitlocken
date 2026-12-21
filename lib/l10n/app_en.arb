@@ -163,6 +163,10 @@
   "@colonySave": {
     "description": "Button that saves the colony field as a PNG picture."
   },
+  "colonyTrails": "Trails",
+  "@colonyTrails": {
+    "description": "Switch that shows or hides the scent trails on the colony field."
+  },
   "colonyLegendNest": "Nest",
   "@colonyLegendNest": {
     "description": "Legend under the colony field: what each colour means."

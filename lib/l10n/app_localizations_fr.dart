@@ -249,6 +249,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonySave => 'Enregistrer l’image';
 
   @override
+  String get colonyTrails => 'Pistes';
+
+  @override
   String get colonyLegendNest => 'Nid';
 
   @override
