@@ -31,12 +31,33 @@ class RepositoryGrid extends StatefulWidget {
     });
   }
 
+  /// Whether every word of [query] appears, in any case, in [repo]'s name, description or languages.
+  static bool matches(RepoStats repo, String query) {
+    final String haystack = <String>[
+      repo.name,
+      repo.description,
+      ...repo.languages.keys,
+    ].join(' ').toLowerCase();
+    return query
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((String word) => word.isNotEmpty)
+        .every(haystack.contains);
+  }
+
   @override
   State<RepositoryGrid> createState() => _RepositoryGridState();
 }
 
 class _RepositoryGridState extends State<RepositoryGrid> {
   String? _language;
+  final TextEditingController _query = TextEditingController();
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +69,37 @@ class _RepositoryGridState extends State<RepositoryGrid> {
     );
     final List<RepoStats> shown = <RepoStats>[
       for (final RepoStats r in widget.repositories)
-        if (_language == null || RepositoryGrid.mainLanguage(r) == _language) r,
+        if ((_language == null ||
+                RepositoryGrid.mainLanguage(r) == _language) &&
+            RepositoryGrid.matches(r, _query.text))
+          r,
     ];
     final bool still = MediaQuery.disableAnimationsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: TextField(
+            controller: _query,
+            onChanged: (_) => setState(() {}),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: l10n.projectsSearch,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _query.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: l10n.projectsSearchClear,
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(_query.clear),
+                    ),
+              border: const OutlineInputBorder(),
+              isDense: true,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         Semantics(
           container: true,
           label: l10n.projectsFilterLabel,

@@ -80,6 +80,8 @@
   "projectsMoreIntro": "Alles andere, was ich offen baue, das größte zuerst. Wähle eine Sprache, um die Liste einzugrenzen.",
   "projectsFilterAll": "Alle",
   "projectsFilterLabel": "Hauptsprache",
+  "projectsSearch": "Repositorys durchsuchen",
+  "projectsSearchClear": "Suche leeren",
   "projectsMoreCount": "{count, plural, =1{1 Repository} other{{count} Repositorys}}",
   "neuronsSample": "Beispiel zeichnen",
   "neuronsNothingYet": "Noch nichts gezeichnet.",

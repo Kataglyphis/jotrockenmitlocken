@@ -200,6 +200,14 @@
   "projectsMoreIntro": "Everything else I build in the open, the biggest first. Pick a language to narrow it down.",
   "projectsFilterAll": "All",
   "projectsFilterLabel": "Main language",
+  "projectsSearch": "Search repositories",
+  "@projectsSearch": {
+    "description": "Hint of the search field above the projects page's repository cards."
+  },
+  "projectsSearchClear": "Clear the search",
+  "@projectsSearchClear": {
+    "description": "Tooltip of the button that empties that search field."
+  },
   "projectsMoreCount": "{count, plural, =1{1 repository} other{{count} repositories}}",
   "@projectsMoreCount": {
     "placeholders": {

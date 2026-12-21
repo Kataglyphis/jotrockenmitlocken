@@ -587,6 +587,18 @@ abstract class AppLocalizations {
   /// **'Main language'**
   String get projectsFilterLabel;
 
+  /// Hint of the search field above the projects page's repository cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Search repositories'**
+  String get projectsSearch;
+
+  /// Tooltip of the button that empties that search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get projectsSearchClear;
+
   /// No description provided for @projectsMoreCount.
   ///
   /// In en, this message translates to:

@@ -54,6 +54,7 @@
 - An idle start page no longer draws frames on a laptop: the animated blog thumbnail just below the screen used to keep
   13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`).
 - Resizing the window or turning a phone no longer replays a theme animation that rebuilt every page on each frame, and pictures stay up while they are decoded at the new size (ANThology #42).
+- The projects page has a search field above the language chips: every word must appear in a repository's name, description or languages, and it works together with the chip.
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - On the colony page, Space runs or pauses the colony and R starts it again, unless a button or text field has the keys; the two buttons name their key.
 - The ant colony can be 200, 600 or 1500 ants strong; picking a size starts a fresh colony of it.

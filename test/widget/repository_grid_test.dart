@@ -73,6 +73,42 @@ void main() {
     expect(find.text('Delta'), findsOneWidget);
   });
 
+  test('a search matches every word in name, description or languages', () {
+    final RepoStats alpha = _repos.first;
+    expect(RepositoryGrid.matches(alpha, ''), isTrue);
+    expect(RepositoryGrid.matches(alpha, 'ALPHA'), isTrue);
+    expect(RepositoryGrid.matches(alpha, 'about shell'), isTrue);
+    expect(RepositoryGrid.matches(alpha, 'alpha beta'), isFalse);
+  });
+
+  testWidgets(
+    'the search narrows the cards with the language chip, and its button clears it',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1200, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_host());
+      await tester.enterText(find.byType(TextField), 'a');
+      await tester.pumpAndSettle();
+      expect(find.text('4 repositories'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'gam');
+      await tester.pumpAndSettle();
+      expect(find.text('1 repository'), findsOneWidget);
+      expect(find.text('Gamma'), findsOneWidget);
+      expect(find.text('Alpha'), findsNothing);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'C++'));
+      await tester.pumpAndSettle();
+      expect(find.text('0 repositories'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Clear the search'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 repository'), findsOneWidget);
+      expect(find.text('Beta'), findsOneWidget);
+    },
+  );
+
   testWidgets('three cards share a row on a laptop and stack on a phone', (
     WidgetTester tester,
   ) async {

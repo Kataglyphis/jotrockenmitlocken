@@ -304,6 +304,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFilterLabel => 'Langage principal';
 
   @override
+  String get projectsSearch => 'Chercher un dépôt';
+
+  @override
+  String get projectsSearchClear => 'Effacer la recherche';
+
+  @override
   String projectsMoreCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
