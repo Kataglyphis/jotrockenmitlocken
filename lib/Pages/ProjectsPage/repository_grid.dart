@@ -10,12 +10,15 @@ import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 /// GitHub's colours for the languages these repositories are mostly written in; a dot beside the name, never alone.
 const Map<String, Color> _languageColors = <String, Color>{
   'C++': Color(0xFFF34B7D),
+  'CSS': Color(0xFF663399),
   'Dart': Color(0xFF00B4AB),
   'HTML': Color(0xFFE34C26),
+  'PowerShell': Color(0xFF012456),
   'Python': Color(0xFF3572A5),
   'Rust': Color(0xFFDEA584),
   'Shell': Color(0xFF89E051),
   'TeX': Color(0xFF3D6117),
+  'WGSL': Color(0xFF1A5E9A),
 };
 
 /// Every other repository as a card that opens it, narrowed down by its main language.
@@ -207,6 +210,10 @@ class _RepoCard extends StatelessWidget {
             ],
             const Spacer(),
             const SizedBox(height: 16),
+            if (repo.languages.isNotEmpty) ...<Widget>[
+              _LanguageBar(repo.languages),
+              const SizedBox(height: 12),
+            ],
             Wrap(
               spacing: 16,
               runSpacing: 6,
@@ -225,6 +232,58 @@ class _RepoCard extends StatelessWidget {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// GitHub's strip of the code's languages by size: the largest three in their colours, the rest grey. Decoration only;
+/// the main language is written under it.
+class _LanguageBar extends StatelessWidget {
+  const _LanguageBar(this.languages);
+
+  final Map<String, int> languages;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final List<MapEntry<String, int>> sorted = languages.entries.toList()
+      ..sort(
+        (MapEntry<String, int> a, MapEntry<String, int> b) =>
+            b.value.compareTo(a.value),
+      );
+    final int total = sorted.fold(
+      0,
+      (int a, MapEntry<String, int> e) => a + e.value,
+    );
+    final int rest = sorted
+        .skip(3)
+        .fold(0, (int a, MapEntry<String, int> e) => a + e.value);
+    // Flex needs whole numbers; a thousandth keeps a tiny share visible.
+    int flex(int bytes) => (bytes * 1000 / total).ceil();
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: SizedBox(
+          height: 6,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (final MapEntry<String, int> e in sorted.take(3))
+                Expanded(
+                  flex: flex(e.value),
+                  child: ColoredBox(
+                    color: _languageColors[e.key] ?? scheme.primary,
+                  ),
+                ),
+              if (rest > 0)
+                Expanded(
+                  flex: flex(rest),
+                  child: ColoredBox(color: scheme.outlineVariant),
+                ),
+            ],
+          ),
         ),
       ),
     );
