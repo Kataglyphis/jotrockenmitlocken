@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -302,13 +303,36 @@ class _RepoRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          InkWell(
-            onTap: () => BrowserHelper.launchInBrowser(
-              ExternalLinkConfig(host: uri.host, path: uri.path),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(repo.name, style: text.headlineSmall),
+          // Coloured and marked as a link: it opens the repository on GitHub.
+          Semantics(
+            link: true,
+            child: InkWell(
+              onTap: () => BrowserHelper.launchInBrowser(
+                ExternalLinkConfig(host: uri.host, path: uri.path),
+              ),
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Flexible(
+                      child: Text(
+                        repo.name,
+                        style: text.headlineSmall?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    FaIcon(
+                      FontAwesomeIcons.arrowUpRightFromSquare,
+                      size: 14,
+                      color: scheme.primary,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           if (repo.description.isNotEmpty)

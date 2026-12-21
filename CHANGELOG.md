@@ -23,6 +23,8 @@
   it on GitHub, the biggest first, with chips to narrow them down by main language and a live count. One, two or three
   cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
 - On a phone a project's logo sits above its text, so the text gets the whole width.
+- On "Under the hood" each repository's name looks like the link it is: in the theme's colour, with an external-link mark,
+  and announced as a link to screen readers.
 - A long page offers a button back to its top once you are more than a screen down (ANThology's `BackToTop`).
 - Every blog post shows how far down you are in a thin bar under the title bar (ANThology's `ReadingProgress`).
 - If the books, films, games or quotes list cannot be read, the page says so in a sentence on an error notice instead of
