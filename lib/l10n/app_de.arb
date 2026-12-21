@@ -22,6 +22,7 @@
   "homeSunNote": "Die Sonne steht, wo sie jetzt steht; den Ort schätzt die Seite grob aus deiner Zeitzone.",
   "homeSunSlider": "Uhrzeit für den Sonnenstand",
   "homePalette": "Seite durchsuchen",
+  "homeReadingTime": "{minutes} Min. Lesezeit",
   "paletteHint": "Zu einer Seite springen oder ein Profil öffnen",
   "paletteNoMatch": "Nichts passt zu „{query}“.",
   "paletteOpenProfile": "{name} öffnen",

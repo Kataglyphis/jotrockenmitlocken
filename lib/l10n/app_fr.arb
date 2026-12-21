@@ -22,6 +22,7 @@
   "homeSunNote": "Le soleil est là où il est maintenant ; le lieu est estimé à partir de votre fuseau horaire.",
   "homeSunSlider": "Heure pour la position du soleil",
   "homePalette": "Chercher sur le site",
+  "homeReadingTime": "{minutes} min de lecture",
   "paletteHint": "Aller à une page ou ouvrir un profil",
   "paletteNoMatch": "Rien ne correspond à « {query} ».",
   "paletteOpenProfile": "Ouvrir {name}",

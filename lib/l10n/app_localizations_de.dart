@@ -85,6 +85,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homePalette => 'Seite durchsuchen';
 
   @override
+  String homeReadingTime(int minutes) {
+    return '$minutes Min. Lesezeit';
+  }
+
+  @override
   String get paletteHint => 'Zu einer Seite springen oder ein Profil öffnen';
 
   @override

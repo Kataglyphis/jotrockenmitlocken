@@ -22,6 +22,15 @@
   "homeSunNote": "The sun stands where it stands now; the place is a rough guess from your time zone.",
   "homeSunSlider": "Time of day for the sun",
   "homePalette": "Search the site",
+  "homeReadingTime": "{minutes} min read",
+  "@homeReadingTime": {
+    "description": "Estimated reading time of a blog post, beside its date on the start page.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "paletteHint": "Go to a page or open a profile",
   "paletteNoMatch": "Nothing matches “{query}”.",
   "@paletteNoMatch": {

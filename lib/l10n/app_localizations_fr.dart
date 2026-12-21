@@ -84,6 +84,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homePalette => 'Chercher sur le site';
 
   @override
+  String homeReadingTime(int minutes) {
+    return '$minutes min de lecture';
+  }
+
+  @override
   String get paletteHint => 'Aller à une page ou ouvrir un profil';
 
   @override
