@@ -53,6 +53,7 @@
   had no overlay above the app's navigator (ANThology 66f99db).
 - An idle start page no longer draws frames on a laptop: the animated blog thumbnail just below the screen used to keep
   13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`).
+- Resizing the window or turning a phone no longer replays a theme animation that rebuilt every page on each frame, and pictures stay up while they are decoded at the new size (ANThology #42).
 - The ant colony can be 200, 600 or 1500 ants strong; picking a size starts a fresh colony of it.
 - The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on
   when it comes back: about 48 frames a second less.
