@@ -14,6 +14,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_sim.dart';
 import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
 
 const int colonyWidth = 240;
 const int colonyHeight = 150;
@@ -166,10 +167,6 @@ class _ColonyPageState extends State<ColonyPage>
     HardwareKeyboard.instance.addHandler(_onKey);
   }
 
-  /// Space runs or pauses the colony and R starts it again, only while nothing focusable has the keys.
-  ///
-  /// A focused button or text field keeps its own use of the key, and R with a modifier (a browser's reload) is left
-  /// alone.
   static final Map<LogicalKeyboardKey, int> _speedKeys =
       <LogicalKeyboardKey, int>{
         LogicalKeyboardKey.digit1: 1,
@@ -177,6 +174,26 @@ class _ColonyPageState extends State<ColonyPage>
         LogicalKeyboardKey.digit4: 4,
       };
 
+  /// The keys [_onKey] answers, for the shortcut sheet.
+  List<Shortcut> _shortcuts(AppLocalizations l10n) => <Shortcut>[
+    (
+      keys: <String>[l10n.keySpace],
+      action: '${l10n.colonyRun} / ${l10n.colonyPause}',
+    ),
+    (keys: <String>['R'], action: l10n.colonyReset),
+    (keys: <String>['1', '2', '4'], action: l10n.colonySpeed),
+    (
+      keys: <String>['W'],
+      action: '${l10n.colonyToolFood} / ${l10n.colonyToolWall}',
+    ),
+    (keys: <String>['S'], action: l10n.colonySave),
+    (keys: <String>['?'], action: l10n.shortcutsTitle),
+  ];
+
+  /// Space, R, 1, 2, 4, W, S and ? (see [_shortcuts]), only while the page is shown and nothing focusable has the keys.
+  ///
+  /// A focused button or text field keeps its own use of the key, and a key with Ctrl, ⌘ or Alt (a browser's reload)
+  /// is left alone.
   bool _onKey(KeyEvent event) {
     if (event is! KeyDownEvent || !_shown) return false;
     final HardwareKeyboard keys = HardwareKeyboard.instance;
@@ -199,6 +216,10 @@ class _ColonyPageState extends State<ColonyPage>
             ? ColonyTool.food
             : ColonyTool.wall,
       );
+      return true;
+    }
+    if (event.character == '?') {
+      showShortcuts(context, _shortcuts(AppLocalizations.of(context)!));
       return true;
     }
     if (event.logicalKey == LogicalKeyboardKey.keyS) {
@@ -374,7 +395,7 @@ class _ColonyPageState extends State<ColonyPage>
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               Tooltip(
-                message: l10n.colonyKeySpace,
+                message: l10n.keyShortcut(l10n.keySpace),
                 child: FilledButton.icon(
                   onPressed: () => _setRunning(!_running),
                   icon: Icon(_running ? Icons.pause : Icons.play_arrow),
@@ -382,7 +403,7 @@ class _ColonyPageState extends State<ColonyPage>
                 ),
               ),
               Tooltip(
-                message: l10n.colonyKeyR,
+                message: l10n.keyShortcut('R'),
                 child: OutlinedButton.icon(
                   onPressed: _reset,
                   icon: const Icon(Icons.restart_alt),
@@ -439,6 +460,13 @@ class _ColonyPageState extends State<ColonyPage>
                   label: Text(l10n.colonySave),
                 ),
               ),
+              // A phone has no keyboard to use them with.
+              if (MediaQuery.sizeOf(context).width >= 600)
+                IconButton(
+                  onPressed: () => showShortcuts(context, _shortcuts(l10n)),
+                  icon: const Icon(Icons.keyboard_outlined),
+                  tooltip: '${l10n.shortcutsTitle} (?)',
+                ),
               Semantics(
                 container: true,
                 label: l10n.colonyAnts,

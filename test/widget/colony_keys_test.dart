@@ -94,6 +94,32 @@ void main() {
       expect(find.text(l10n.colonyDelivered(0)), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
 
+      // ? (Shift and the key that types it) and the keyboard button both open the sheet of shortcuts.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '?');
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await _frames(tester, 30);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.text(l10n.colonySave), findsNWidgets(2));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextButton),
+        ),
+      );
+      await _frames(tester, 30);
+      expect(find.byType(AlertDialog), findsNothing);
+      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      await _frames(tester, 30);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextButton),
+        ),
+      );
+      await _frames(tester, 30);
+
       await tester.pumpWidget(const SizedBox());
       await _frames(tester, 60);
     },

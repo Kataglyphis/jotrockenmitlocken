@@ -177,14 +177,6 @@
       "count": {"type": "int"}
     }
   },
-  "colonyKeySpace": "Shortcut: space bar",
-  "@colonyKeySpace": {
-    "description": "Tooltip of the run/pause button on the colony page, naming its keyboard shortcut."
-  },
-  "colonyKeyR": "Shortcut: R",
-  "@colonyKeyR": {
-    "description": "Tooltip of the start-again button on the colony page, naming its keyboard shortcut."
-  },
   "keyShortcut": "Shortcut: {key}",
   "@keyShortcut": {
     "description": "Tooltip naming a control's keyboard shortcut.",
@@ -195,6 +187,14 @@
   "keyDelete": "Delete",
   "@keyDelete": {
     "description": "The Delete key's name as printed on this language's keyboards."
+  },
+  "keySpace": "Space",
+  "@keySpace": {
+    "description": "The space bar's name."
+  },
+  "shortcutsTitle": "Keyboard shortcuts",
+  "@shortcutsTitle": {
+    "description": "Title of the dialog listing a page's keyboard shortcuts."
   },
   "colonyDelivered": "{count, plural, =0{No food home yet} =1{1 piece of food home} other{{count} pieces of food home}}",
   "@colonyDelivered": {

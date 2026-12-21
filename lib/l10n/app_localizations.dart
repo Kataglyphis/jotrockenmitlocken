@@ -557,18 +557,6 @@ abstract class AppLocalizations {
   /// **'Food brought home per {steps} steps; latest {count}'**
   String colonyRate(int steps, int count);
 
-  /// Tooltip of the run/pause button on the colony page, naming its keyboard shortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Shortcut: space bar'**
-  String get colonyKeySpace;
-
-  /// Tooltip of the start-again button on the colony page, naming its keyboard shortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Shortcut: R'**
-  String get colonyKeyR;
-
   /// Tooltip naming a control's keyboard shortcut.
   ///
   /// In en, this message translates to:
@@ -580,6 +568,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get keyDelete;
+
+  /// The space bar's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get keySpace;
+
+  /// Title of the dialog listing a page's keyboard shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
 
   /// No description provided for @colonyDelivered.
   ///

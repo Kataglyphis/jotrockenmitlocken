@@ -272,18 +272,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get colonyKeySpace => 'Raccourci : barre d’espace';
-
-  @override
-  String get colonyKeyR => 'Raccourci : R';
-
-  @override
   String keyShortcut(String key) {
     return 'Raccourci : $key';
   }
 
   @override
   String get keyDelete => 'Suppr';
+
+  @override
+  String get keySpace => 'Espace';
+
+  @override
+  String get shortcutsTitle => 'Raccourcis clavier';
 
   @override
   String colonyDelivered(int count) {

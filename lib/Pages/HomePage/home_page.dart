@@ -22,6 +22,7 @@ import 'package:anthology/Widgets/Motion/hover_zoom.dart';
 import 'package:anthology/Decoration/section_heading.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/reading_time.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
+import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
 class HomePage extends StatelessWidget {
@@ -270,7 +271,7 @@ class _HeroText extends StatelessWidget {
                   if (width >= 600) ...<Widget>[
                     const SizedBox(width: 10),
                     // The palette answers both; a Mac's keyboard says ⌘.
-                    _KeyCap(switch (Theme.of(context).platform) {
+                    KeyCap(switch (Theme.of(context).platform) {
                       TargetPlatform.macOS || TargetPlatform.iOS => '⌘ K',
                       _ => 'Ctrl K',
                     }),
@@ -450,26 +451,3 @@ class _EntryRow extends StatelessWidget {
 }
 
 /// A keyboard shortcut drawn as a key.
-class _KeyCap extends StatelessWidget {
-  const _KeyCap(this.keys);
-
-  final String keys;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        keys,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-}
