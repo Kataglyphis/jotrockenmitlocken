@@ -242,6 +242,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyToolWall => 'Wall';
 
   @override
+  String get colonySave => 'Save picture';
+
+  @override
   String get colonyLegendNest => 'Nest';
 
   @override

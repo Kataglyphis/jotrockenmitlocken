@@ -1,10 +1,12 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:anthology/Media/Files/file_actions.dart';
 import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
@@ -113,6 +115,32 @@ class _ColonyPageState extends State<ColonyPage>
   int _speed = 1;
 
   ColonyTool _tool = ColonyTool.food;
+
+  /// The field's own layer, which [_savePicture] turns into a PNG.
+  final GlobalKey _fieldKey = GlobalKey();
+
+  /// Saves the field as it stands, at twice the screen's resolution, as a PNG.
+  Future<void> _savePicture(BuildContext context) async {
+    final FileActions actions = FileActionsScope.of(context);
+    final RenderRepaintBoundary? boundary =
+        _fieldKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) return;
+    await performFileAction(context, () async {
+      final ui.Image image = await boundary.toImage(
+        pixelRatio: 2 * MediaQuery.devicePixelRatioOf(context),
+      );
+      final ByteData? png = await image.toByteData(
+        format: ui.ImageByteFormat.png,
+      );
+      image.dispose();
+      if (png == null) throw StateError('The field gave no PNG');
+      await actions.saveBytes(
+        png.buffer.asUint8List(png.offsetInBytes, png.lengthInBytes),
+        'colony.png',
+        'image/png',
+      );
+    });
+  }
 
   /// Where the last wall stroke reached, in field cells; null between strokes.
   Offset? _wallEnd;
@@ -300,13 +328,16 @@ class _ColonyPageState extends State<ColonyPage>
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: CustomPaint(
-                          size: Size.infinite,
-                          painter: _ColonyPainter(
-                            sim: _sim,
-                            scent: () => _scent,
-                            colors: _colors!,
-                            repaint: _frame,
+                        child: RepaintBoundary(
+                          key: _fieldKey,
+                          child: CustomPaint(
+                            size: Size.infinite,
+                            painter: _ColonyPainter(
+                              sim: _sim,
+                              scent: () => _scent,
+                              colors: _colors!,
+                              repaint: _frame,
+                            ),
                           ),
                         ),
                       ),
@@ -395,6 +426,11 @@ class _ColonyPageState extends State<ColonyPage>
                   onSelectionChanged: (Set<ColonyTool> s) =>
                       setState(() => _tool = s.first),
                 ),
+              ),
+              TextButton.icon(
+                onPressed: () => _savePicture(context),
+                icon: const Icon(Icons.image_outlined),
+                label: Text(l10n.colonySave),
               ),
               Semantics(
                 container: true,

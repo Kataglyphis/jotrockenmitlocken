@@ -155,6 +155,10 @@
   },
   "colonyToolFood": "Food",
   "colonyToolWall": "Wall",
+  "colonySave": "Save picture",
+  "@colonySave": {
+    "description": "Button that saves the colony field as a PNG picture."
+  },
   "colonyLegendNest": "Nest",
   "@colonyLegendNest": {
     "description": "Legend under the colony field: what each colour means."

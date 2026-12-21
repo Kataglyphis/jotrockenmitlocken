@@ -503,6 +503,12 @@ abstract class AppLocalizations {
   /// **'Wall'**
   String get colonyToolWall;
 
+  /// Button that saves the colony field as a PNG picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Save picture'**
+  String get colonySave;
+
   /// Legend under the colony field: what each colour means.
   ///
   /// In en, this message translates to:

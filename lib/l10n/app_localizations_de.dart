@@ -243,6 +243,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonyToolWall => 'Wand';
 
   @override
+  String get colonySave => 'Bild speichern';
+
+  @override
   String get colonyLegendNest => 'Nest';
 
   @override
