@@ -77,6 +77,8 @@ class App extends StatelessWidget {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
       themeBuilder: editorialTheme,
+      // The device's light or dark, like the loading screen before it (web/css), so the page does not flip.
+      initialThemeMode: ThemeMode.system,
       overlayBuilder: (BuildContext context, Widget child, GoRouter router) {
         // Read early, so the palette lists the repositories the first time it opens.
         loadEngineeringStats().ignore();

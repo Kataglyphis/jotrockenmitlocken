@@ -40,6 +40,8 @@
 - The engineering numbers are read and parsed once for the whole app instead of once per page, and the projects page
   and "Under the hood" open with them at once instead of a spinner when they are already read.
 - On a Mac or an iPad the start page's palette hint reads ⌘ K instead of Ctrl K.
+- The site starts in the device's light or dark mode, as the loading screen before it already did, instead of always
+  dark; the switch in the rail or the app bar still changes it.
 - About 0.5 MB less to download on a first visit: Font Awesome's solid and regular fonts (405 KB and 85 KB) shipped
   whole because the site used no icon from them, and Flutter only cuts down a family it uses. The check status and the
   repository cards now use one icon of each, which leaves 1.5 KB and 1.8 KB.
