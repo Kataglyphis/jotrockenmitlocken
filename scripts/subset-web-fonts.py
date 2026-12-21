@@ -12,16 +12,18 @@ Font files left byte for byte alike then share one URL in FontManifest.json, the
 Roboto only so that the engine does not fetch one from Google, and that is the same Regular file as ANThology's.
 
 The engine's emoji font comes in slices under fallback-fonts/ and loads one when a page shows an emoji from it, up to
-740 KB on a page with a few. A slice holding emoji the site's text uses keeps only those, with the joiner and the
-emoji variation selector for sequences; a slice the text never touches stays whole. An emoji a visitor types that the
-text never uses may then show as an empty box. Writing WOFF2 needs brotli; a Python without it leaves the slices whole
-and says so.
+740 KB on a page with a few. A slice holding emoji the site uses keeps only those, with the joiner and the emoji
+variation selector for sequences; a slice the site never touches stays whole. The site's emoji are those in its text,
+also written as \\u escapes, and in the compiled app's strings, which include every package's. An emoji a visitor types
+that the site never uses may then show as an empty box. Writing WOFF2 needs brotli; a Python without it, or a build
+without main.dart.js, leaves the slices whole and says so.
 
 usage: subset-web-fonts.py BUILD_WEB_DIR REPO_ROOT
 """
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -45,13 +47,31 @@ RANGES = (
 TEXT_SUFFIXES = {".md", ".json", ".csv", ".txt", ".arb", ".dart"}
 
 
+# A character as Dart, JSON and compiled JavaScript spell it: \u{1F63A}, a surrogate pair or \u2615.
+ESCAPE = re.compile(
+    r"\\u\{([0-9a-fA-F]{1,6})\}|\\u([dD][89abAB][0-9a-fA-F]{2})\\u([dD][c-fC-F][0-9a-fA-F]{2})|\\u([0-9a-fA-F]{4})"
+)
+
+
+def characters(path: Path) -> set[int]:
+    """Every character a text file holds, written out or as an escape."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    found = set(map(ord, text))
+    for braced, high, low, plain in ESCAPE.findall(text):
+        if high:
+            found.add(0x10000 + ((int(high, 16) - 0xD800) << 10) + int(low, 16) - 0xDC00)
+        elif (code := int(braced or plain, 16)) <= 0x10FFFF:
+            found.add(code)
+    return found
+
+
 def used_text(build: Path, repo: Path) -> set[int]:
     """Every character of the built assets' text and of the app's Dart and .arb sources."""
     files = [p for p in (build / "assets").rglob("*") if p.suffix in TEXT_SUFFIXES]
     files += [p for p in (repo / "lib").rglob("*") if p.suffix in TEXT_SUFFIXES]
     chars: set[int] = set()
     for path in files:
-        chars.update(map(ord, path.read_text(encoding="utf-8", errors="ignore")))
+        chars.update(characters(path))
     return chars
 
 
@@ -87,10 +107,14 @@ EMOJI_GLUE = {0x200D, 0xFE0F}
 
 
 def shrink_emoji(build: Path, used: set[int]) -> str:
-    """Cuts each emoji slice the text uses down to its used characters; returns the line to print."""
+    """Cuts each emoji slice the site uses down to its used characters; returns the line to print."""
     slices = sorted((build / "fallback-fonts").glob("notocoloremoji/**/*.woff2"))
     if not slices:
         return "Emoji: no slices under fallback-fonts/"
+    compiled = sorted(build.glob("main.dart.js*"))
+    if not compiled:
+        return f"Emoji: {len(slices)} slices left whole, no main.dart.js to read the app's strings from"
+    used = used.union(*map(characters, compiled))
     try:
         import brotli  # noqa: F401
     except ImportError:
