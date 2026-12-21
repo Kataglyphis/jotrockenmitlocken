@@ -211,7 +211,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture.';
+    return '$count fourmis cherchent de la nourriture. Aucune ne connaît la carte. Chacune sent trois points devant elle et dépose une odeur en marchant : une à l\'aller, une autre au retour. L\'odeur s\'efface, donc seuls les chemins souvent parcourus restent. Touchez le terrain pour y poser de la nourriture, ou dessinez des murs sur le chemin des fourmis.';
   }
 
   @override
@@ -232,6 +232,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colonyAnts => 'Fourmis';
+
+  @override
+  String get colonyTool => 'Ce que le terrain reçoit';
+
+  @override
+  String get colonyToolFood => 'Nourriture';
+
+  @override
+  String get colonyToolWall => 'Mur';
 
   @override
   String get colonyKeySpace => 'Raccourci : barre d’espace';

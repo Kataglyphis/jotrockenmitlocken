@@ -211,7 +211,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen.';
+    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen, oder zeichne den Ameisen Wände in den Weg.';
   }
 
   @override
@@ -231,6 +231,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get colonyAnts => 'Ameisen';
+
+  @override
+  String get colonyTool => 'Was das Feld ablegt';
+
+  @override
+  String get colonyToolFood => 'Futter';
+
+  @override
+  String get colonyToolWall => 'Wand';
 
   @override
   String get colonyKeySpace => 'Tastenkürzel: Leertaste';

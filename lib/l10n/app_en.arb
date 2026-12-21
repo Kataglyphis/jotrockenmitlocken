@@ -132,7 +132,7 @@
   },
   "colonyTitle": "An ant colony",
   "colonyTry": "Watch a colony forage",
-  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.",
+  "colonyIntro": "{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants' way.",
   "@colonyIntro": {
     "placeholders": {
       "count": {
@@ -149,6 +149,12 @@
   "@colonyAnts": {
     "description": "Label of the choice of colony size on the colony page."
   },
+  "colonyTool": "What the field puts down",
+  "@colonyTool": {
+    "description": "Label of the choice between putting down food and drawing walls on the colony field."
+  },
+  "colonyToolFood": "Food",
+  "colonyToolWall": "Wall",
   "colonyKeySpace": "Shortcut: space bar",
   "@colonyKeySpace": {
     "description": "Tooltip of the run/pause button on the colony page, naming its keyboard shortcut."

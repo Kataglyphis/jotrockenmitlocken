@@ -56,6 +56,7 @@
 - Resizing the window or turning a phone no longer replays a theme animation that rebuilt every page on each frame, and pictures stay up while they are decoded at the new size (ANThology #42).
 - The projects page has a search field above the language chips: every word must appear in a repository's name, description or languages, and it works together with the chip.
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
+- The colony field takes walls too: with Wand picked, a drag draws one, and the ants find their way around it. Walls hold no scent, block the ants' sight and leave the nest open; only in wall mode does a drag on the field stop the page from scrolling. `StrokeCapture` moved to `lib/Widgets/` for the digit pad and the colony to share.
 - On the colony page, Space runs or pauses the colony and R starts it again, unless a button or text field has the keys; the two buttons name their key.
 - The ant colony can be 200, 600 or 1500 ants strong; picking a size starts a fresh colony of it.
 - The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on

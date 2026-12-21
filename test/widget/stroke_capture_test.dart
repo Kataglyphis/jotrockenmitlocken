@@ -1,6 +1,6 @@
 // Keep the `_test.dart` suffix: package:test discovers nothing else, so a rename silently drops the suite.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
+import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -29,7 +29,7 @@ void main() {
       ),
     );
     // A "1": straight down, the way the page itself would scroll.
-    await tester.drag(find.byKey(const Key('pad')), const Offset(0, 150));
+    await tester.drag(find.byType(StrokeCapture), const Offset(0, 150));
     await tester.pumpAndSettle();
     expect(points, isNotEmpty);
     expect(points.last.dy - points.first.dy, greaterThan(100));

@@ -83,4 +83,32 @@ void main() {
       expect(sim.x.every((double v) => v == sim.nestX), isTrue);
     }
   });
+
+  test('a wall keeps the nest open and holds neither ants nor scent', () {
+    final ColonySim sim = newColony();
+    sim.addWall(sim.nestX, sim.nestY, radius: 4);
+    expect(sim.blocked(sim.nestX, sim.nestY), isFalse);
+    for (double wy = 5; wy < 100; wy += 0.5) {
+      sim.addWall(80, wy);
+    }
+    expect(sim.blocked(80, 50), isTrue);
+    expect(sim.blocked(-1, 50), isTrue);
+    for (int i = 0; i < 1500; i++) {
+      sim.step();
+      for (int a = 0; a < sim.antCount; a++) {
+        expect(
+          sim.blocked(sim.x[a], sim.y[a]),
+          isFalse,
+          reason: 'ant $a, step $i',
+        );
+      }
+    }
+    for (int c = 0; c < sim.walls.length; c++) {
+      if (sim.walls[c] == 1) {
+        expect(sim.homeScent[c] + sim.foodScent[c], 0);
+      }
+    }
+    // The pile behind the wall is reached around its open end.
+    expect(sim.delivered, greaterThan(0));
+  });
 }

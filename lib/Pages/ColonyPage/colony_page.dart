@@ -10,6 +10,7 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_sim.dart';
+import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 const int colonyWidth = 240;
@@ -31,6 +32,7 @@ class ColonyColors {
     required this.homeScent,
     required this.foodScent,
     required this.ant,
+    required this.wall,
   });
 
   factory ColonyColors.of(ColorScheme s) => ColonyColors(
@@ -38,13 +40,18 @@ class ColonyColors {
     homeScent: s.secondary,
     foodScent: s.primary,
     ant: s.onSurface,
+    wall: s.onSurfaceVariant,
   );
 
   final Color ground;
   final Color homeScent;
   final Color foodScent;
   final Color ant;
+  final Color wall;
 }
+
+/// What a tap or a drag on the field puts down.
+enum ColonyTool { food, wall }
 
 /// Writes both scent fields into RGBA pixels over the ground: home scent in secondary, food scent in primary.
 Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
@@ -53,7 +60,15 @@ Uint8List scentPixels(ColonySim sim, ColonyColors colors, [Uint8List? into]) {
   final Color home = colors.homeScent;
   final Color gold = colors.foodScent;
   int channel(double c) => (c * 255).round().clamp(0, 255);
+  final Color wall = colors.wall;
   for (int i = 0; i < sim.width * sim.height; i++) {
+    if (sim.walls[i] == 1) {
+      out[i * 4] = channel(wall.r);
+      out[i * 4 + 1] = channel(wall.g);
+      out[i * 4 + 2] = channel(wall.b);
+      out[i * 4 + 3] = 255;
+      continue;
+    }
     final double h = (sim.homeScent[i] * 1.6).clamp(0.0, 0.55);
     final double f = (sim.foodScent[i] * 2.2).clamp(0.0, 0.9);
     final double b = 1 - h - f * (1 - h);
@@ -96,6 +111,23 @@ class _ColonyPageState extends State<ColonyPage>
 
   /// Steps of the simulation per frame; the field is still drawn once a frame.
   int _speed = 1;
+
+  ColonyTool _tool = ColonyTool.food;
+
+  /// Where the last wall stroke reached, in field cells; null between strokes.
+  Offset? _wallEnd;
+
+  /// Walls along the line from the stroke's last point to [to], every half cell, so a fast drag leaves no gaps.
+  void _wallTo(Offset to) {
+    final Offset from = _wallEnd ?? to;
+    final int n = ((to - from).distance * 2).ceil().clamp(1, 1000);
+    for (int k = 1; k <= n; k++) {
+      final Offset p = Offset.lerp(from, to, k / n)!;
+      _sim.addWall(p.dx, p.dy);
+    }
+    _wallEnd = to;
+    _render();
+  }
 
   /// Whether this page is the shown one; a hidden shell branch keeps its state with its tickers off.
   bool _shown = true;
@@ -231,29 +263,47 @@ class _ColonyPageState extends State<ColonyPage>
                 aspectRatio: colonyWidth / colonyHeight,
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints c) {
-                    return Semantics(
-                      label: l10n.colonyFieldLabel,
-                      child: GestureDetector(
-                        onTapUp: (TapUpDetails d) {
-                          _sim.addFood(
-                            d.localPosition.dx / c.maxWidth * colonyWidth,
-                            d.localPosition.dy / c.maxHeight * colonyHeight,
-                          );
+                    Offset cell(Offset local) => Offset(
+                      local.dx / c.maxWidth * colonyWidth,
+                      local.dy / c.maxHeight * colonyHeight,
+                    );
+                    final Widget field = GestureDetector(
+                      onTapUp: (TapUpDetails d) {
+                        final Offset at = cell(d.localPosition);
+                        if (_tool == ColonyTool.food) {
+                          _sim.addFood(at.dx, at.dy);
                           _render();
-                        },
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
-                          child: CustomPaint(
-                            size: Size.infinite,
-                            painter: _ColonyPainter(
-                              sim: _sim,
-                              scent: () => _scent,
-                              colors: _colors!,
-                              repaint: _frame,
-                            ),
+                        } else {
+                          _wallEnd = null;
+                          _wallTo(at);
+                        }
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: CustomPaint(
+                          size: Size.infinite,
+                          painter: _ColonyPainter(
+                            sim: _sim,
+                            scent: () => _scent,
+                            colors: _colors!,
+                            repaint: _frame,
                           ),
                         ),
                       ),
+                    );
+                    return Semantics(
+                      label: l10n.colonyFieldLabel,
+                      // Only while walls are drawn does a drag on the field belong to it, not to the page's scroll.
+                      child: _tool == ColonyTool.wall
+                          ? StrokeCapture(
+                              onStart: (Offset p) {
+                                _wallEnd = null;
+                                _wallTo(cell(p));
+                              },
+                              onUpdate: (Offset p) => _wallTo(cell(p)),
+                              child: field,
+                            )
+                          : field,
                     );
                   },
                 ),
@@ -298,6 +348,28 @@ class _ColonyPageState extends State<ColonyPage>
                   selected: <int>{_speed},
                   onSelectionChanged: (Set<int> s) =>
                       setState(() => _speed = s.first),
+                ),
+              ),
+              Semantics(
+                container: true,
+                label: l10n.colonyTool,
+                child: SegmentedButton<ColonyTool>(
+                  showSelectedIcon: false,
+                  segments: <ButtonSegment<ColonyTool>>[
+                    ButtonSegment<ColonyTool>(
+                      value: ColonyTool.food,
+                      icon: const Icon(Icons.grain, size: 18),
+                      label: Text(l10n.colonyToolFood),
+                    ),
+                    ButtonSegment<ColonyTool>(
+                      value: ColonyTool.wall,
+                      icon: const Icon(Icons.draw_outlined, size: 18),
+                      label: Text(l10n.colonyToolWall),
+                    ),
+                  ],
+                  selected: <ColonyTool>{_tool},
+                  onSelectionChanged: (Set<ColonyTool> s) =>
+                      setState(() => _tool = s.first),
                 ),
               ),
               Semantics(

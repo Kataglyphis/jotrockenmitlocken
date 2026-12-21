@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +10,7 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
+import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 const String digitModelPath = 'assets/models/digit_mlp.bin';
@@ -581,42 +581,4 @@ class _GridPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GridPainter old) =>
       old.values != values || old.low != low || old.high != high;
-}
-
-/// Hands a finger's or a mouse's strokes over [child] to [onStart] and [onUpdate], in local coordinates.
-class StrokeCapture extends StatelessWidget {
-  const StrokeCapture({
-    super.key,
-    required this.onStart,
-    required this.onUpdate,
-    required this.child,
-  });
-
-  final ValueChanged<Offset> onStart;
-  final ValueChanged<Offset> onUpdate;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => RawGestureDetector(
-    behavior: HitTestBehavior.opaque,
-    gestures: <Type, GestureRecognizerFactory>{
-      _EagerPan: GestureRecognizerFactoryWithHandlers<_EagerPan>(
-        _EagerPan.new,
-        (_EagerPan pan) => pan
-          ..onStart = ((DragStartDetails d) => onStart(d.localPosition))
-          ..onUpdate = ((DragUpdateDetails d) => onUpdate(d.localPosition)),
-      ),
-    },
-    child: child,
-  );
-}
-
-/// A pan that claims the pointer as it lands: the page's vertical scroll would otherwise win every stroke drawn
-/// downwards, as a "1" is, on a touch screen.
-class _EagerPan extends PanGestureRecognizer {
-  @override
-  void addAllowedPointer(PointerDownEvent event) {
-    super.addAllowedPointer(event);
-    resolve(GestureDisposition.accepted);
-  }
 }
