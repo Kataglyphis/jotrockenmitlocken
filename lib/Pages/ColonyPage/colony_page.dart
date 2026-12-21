@@ -39,6 +39,16 @@ ColonySim newColony({int ants = 600}) =>
       ..addFood(40, 30)
       ..addFood(200, 120);
 
+/// Two walls between the nest and the piles, each open at one end: the ants have to find the way round.
+void addMaze(ColonySim sim) {
+  for (double y = 0; y <= 105; y += 2) {
+    sim.addWall(80, y);
+  }
+  for (double y = 45; y <= colonyHeight; y += 2) {
+    sim.addWall(160, y);
+  }
+}
+
 /// What a tap or a drag on the field puts down.
 enum ColonyTool { food, wall, erase }
 
@@ -184,6 +194,7 @@ class _ColonyPageState extends State<ColonyPage>
       action: '${l10n.colonyRun} / ${l10n.colonyPause}',
     ),
     (keys: <String>['R'], action: l10n.colonyReset),
+    (keys: <String>['L'], action: l10n.colonyMaze),
     (keys: <String>['1', '2', '4'], action: l10n.colonySpeed),
     (
       keys: <String>['W'],
@@ -195,7 +206,7 @@ class _ColonyPageState extends State<ColonyPage>
     (keys: <String>['?'], action: l10n.shortcutsTitle),
   ];
 
-  /// Space, R, 1, 2, 4, W, E, S and ? (see [_shortcuts]), only while the page is shown and nothing focusable has the keys.
+  /// Space, R, L, 1, 2, 4, W, E, T, S and ? (see [_shortcuts]), only while the page is shown and nothing focusable has the keys.
   ///
   /// A focused button or text field keeps its own use of the key, and a key with Ctrl, ⌘ or Alt (a browser's reload)
   /// is left alone.
@@ -213,6 +224,10 @@ class _ColonyPageState extends State<ColonyPage>
     }
     if (event.logicalKey == LogicalKeyboardKey.keyR) {
       _reset();
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyL) {
+      _reset(maze: true);
       return true;
     }
     if (event.logicalKey == LogicalKeyboardKey.keyW) {
@@ -306,11 +321,11 @@ class _ColonyPageState extends State<ColonyPage>
     );
   }
 
-  void _reset() {
-    setState(
-      () =>
-          _sim = newColony(ants: _sim.antCount)..evaporation = _sim.evaporation,
-    );
+  void _reset({bool maze = false}) {
+    final ColonySim sim = newColony(ants: _sim.antCount)
+      ..evaporation = _sim.evaporation;
+    if (maze) addMaze(sim);
+    setState(() => _sim = sim);
     _render();
   }
 
@@ -426,6 +441,14 @@ class _ColonyPageState extends State<ColonyPage>
                   onPressed: _reset,
                   icon: const Icon(Icons.restart_alt),
                   label: Text(l10n.colonyReset),
+                ),
+              ),
+              Tooltip(
+                message: l10n.keyShortcut('L'),
+                child: OutlinedButton.icon(
+                  onPressed: () => _reset(maze: true),
+                  icon: const Icon(Icons.alt_route),
+                  label: Text(l10n.colonyMaze),
                 ),
               ),
               Semantics(

@@ -467,6 +467,12 @@ abstract class AppLocalizations {
   /// **'Start over'**
   String get colonyReset;
 
+  /// Button that starts the colony anew with two walls between the nest and the food.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with walls'**
+  String get colonyMaze;
+
   /// No description provided for @colonySpeed.
   ///
   /// In en, this message translates to:

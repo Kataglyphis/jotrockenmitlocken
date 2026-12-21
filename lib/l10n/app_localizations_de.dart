@@ -223,6 +223,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonyReset => 'Neu beginnen';
 
   @override
+  String get colonyMaze => 'Mit Mauern beginnen';
+
+  @override
   String get colonySpeed => 'Tempo';
 
   @override

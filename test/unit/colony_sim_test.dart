@@ -144,6 +144,23 @@ void main() {
     expect(sim.blocked(80, 80), isTrue);
   });
 
+  test(
+    'the maze walls the nest off on both sides, and the ants still bring food',
+    () {
+      final ColonySim sim = newColony();
+      addMaze(sim);
+      int wall(int x, int y) => sim.walls[y * colonyWidth + x];
+      expect(wall(80, 50), 1);
+      expect(wall(80, 130), 0, reason: 'the first wall is open at the bottom');
+      expect(wall(160, 100), 1);
+      expect(wall(160, 20), 0, reason: 'the second wall is open at the top');
+      for (int i = 0; i < 4000; i++) {
+        sim.step();
+      }
+      expect(sim.delivered, greaterThan(0));
+    },
+  );
+
   test('scent fades at the rate set for the colony', () {
     double after(double rate) {
       final ColonySim sim = newColony()..evaporation = rate;

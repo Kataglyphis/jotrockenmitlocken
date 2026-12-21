@@ -223,6 +223,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonyReset => 'Recommencer';
 
   @override
+  String get colonyMaze => 'Commencer avec des murs';
+
+  @override
   String get colonySpeed => 'Vitesse';
 
   @override

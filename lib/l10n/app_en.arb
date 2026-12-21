@@ -135,6 +135,10 @@
   "colonyRun": "Run",
   "colonyPause": "Pause",
   "colonyReset": "Start over",
+  "colonyMaze": "Start with walls",
+  "@colonyMaze": {
+    "description": "Button that starts the colony anew with two walls between the nest and the food."
+  },
   "colonySpeed": "Speed",
   "colonyAnts": "Ants",
   "@colonyAnts": {

@@ -60,6 +60,7 @@
   "colonyRun": "Lancer",
   "colonyPause": "Pause",
   "colonyReset": "Recommencer",
+  "colonyMaze": "Commencer avec des murs",
   "colonySpeed": "Vitesse",
   "colonyAnts": "Fourmis",
   "colonyTool": "Ce que le terrain reçoit",
