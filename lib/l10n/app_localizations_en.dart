@@ -251,6 +251,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyTrails => 'Trails';
 
   @override
+  String get colonyScent => 'Scent fades';
+
+  @override
+  String get colonyScentFast => 'fast';
+
+  @override
+  String get colonyScentNormal => 'normal';
+
+  @override
+  String get colonyScentSlow => 'slowly';
+
+  @override
   String get colonyLegendNest => 'Nest';
 
   @override

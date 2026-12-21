@@ -26,6 +26,13 @@ const int colonyHeight = 150;
 /// The colony sizes a visitor can pick; the middle one is where the page starts.
 const List<int> colonySizes = <int>[200, 600, 1500];
 
+/// How fast the scent fades, the visitor's choice: fast, as the page starts, slow.
+const List<double> scentFades = <double>[
+  0.98,
+  ColonySim.defaultEvaporation,
+  0.9995,
+];
+
 /// A fresh colony of [ants] with two food piles, the same on every visit.
 ColonySim newColony({int ants = 600}) =>
     ColonySim(width: colonyWidth, height: colonyHeight, ants: ants)
@@ -300,12 +307,17 @@ class _ColonyPageState extends State<ColonyPage>
   }
 
   void _reset() {
-    setState(() => _sim = newColony(ants: _sim.antCount));
+    setState(
+      () =>
+          _sim = newColony(ants: _sim.antCount)..evaporation = _sim.evaporation,
+    );
     _render();
   }
 
   void _resize(int ants) {
-    setState(() => _sim = newColony(ants: ants));
+    setState(
+      () => _sim = newColony(ants: ants)..evaporation = _sim.evaporation,
+    );
     _render();
   }
 
@@ -507,6 +519,42 @@ class _ColonyPageState extends State<ColonyPage>
                   // A new size starts a new colony; the old trails belong to the old one.
                   onSelectionChanged: (Set<int> s) => _resize(s.first),
                 ),
+              ),
+              // The running colony takes the new rate: its trails start to fade faster or slower at once.
+              Wrap(
+                spacing: 10,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  Text(
+                    l10n.colonyScent,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  Semantics(
+                    container: true,
+                    label: l10n.colonyScent,
+                    child: SegmentedButton<double>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<double>>[
+                        ButtonSegment<double>(
+                          value: scentFades[0],
+                          label: Text(l10n.colonyScentFast),
+                        ),
+                        ButtonSegment<double>(
+                          value: scentFades[1],
+                          label: Text(l10n.colonyScentNormal),
+                        ),
+                        ButtonSegment<double>(
+                          value: scentFades[2],
+                          label: Text(l10n.colonyScentSlow),
+                        ),
+                      ],
+                      selected: <double>{_sim.evaporation},
+                      onSelectionChanged: (Set<double> s) =>
+                          setState(() => _sim.evaporation = s.first),
+                    ),
+                  ),
+                ],
               ),
               ValueListenableBuilder<int>(
                 valueListenable: _frame,

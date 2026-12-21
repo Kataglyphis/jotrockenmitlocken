@@ -79,7 +79,10 @@ class ColonySim {
   static const double sensorDistance = 4;
   static const double turn = 0.35;
   static const double wander = 0.25;
-  static const double evaporation = 0.997;
+  static const double defaultEvaporation = 0.997;
+
+  /// What each step leaves of every cell's scent; lower, trails fade before they form, higher, old ones mislead.
+  double evaporation = defaultEvaporation;
   static const double sight = 10;
   static const double explore = 0.02;
 

@@ -521,6 +521,30 @@ abstract class AppLocalizations {
   /// **'Trails'**
   String get colonyTrails;
 
+  /// Label of the choice how fast the colony's scent trails fade.
+  ///
+  /// In en, this message translates to:
+  /// **'Scent fades'**
+  String get colonyScent;
+
+  /// Scent fades fast.
+  ///
+  /// In en, this message translates to:
+  /// **'fast'**
+  String get colonyScentFast;
+
+  /// Scent fades at the usual rate.
+  ///
+  /// In en, this message translates to:
+  /// **'normal'**
+  String get colonyScentNormal;
+
+  /// Scent fades slowly.
+  ///
+  /// In en, this message translates to:
+  /// **'slowly'**
+  String get colonyScentSlow;
+
   /// Legend under the colony field: what each colour means.
   ///
   /// In en, this message translates to:

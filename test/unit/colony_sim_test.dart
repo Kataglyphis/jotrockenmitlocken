@@ -144,6 +144,19 @@ void main() {
     expect(sim.blocked(80, 80), isTrue);
   });
 
+  test('scent fades at the rate set for the colony', () {
+    double after(double rate) {
+      final ColonySim sim = newColony()..evaporation = rate;
+      for (int i = 0; i < 200; i++) {
+        sim.step();
+      }
+      return sim.homeScent.fold(0.0, (double a, double b) => a + b);
+    }
+
+    expect(after(scentFades[0]), lessThan(after(scentFades[1])));
+    expect(after(scentFades[1]), lessThan(after(scentFades[2])));
+  });
+
   test('the log keeps the food count every 50 steps, at most 120 of them', () {
     final ColonySim sim = newColony();
     for (int i = 0; i < 1000; i++) {

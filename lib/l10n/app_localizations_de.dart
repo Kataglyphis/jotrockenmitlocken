@@ -252,6 +252,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get colonyTrails => 'Spuren';
 
   @override
+  String get colonyScent => 'Duft verfliegt';
+
+  @override
+  String get colonyScentFast => 'schnell';
+
+  @override
+  String get colonyScentNormal => 'normal';
+
+  @override
+  String get colonyScentSlow => 'langsam';
+
+  @override
   String get colonyLegendNest => 'Nest';
 
   @override

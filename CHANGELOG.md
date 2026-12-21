@@ -65,6 +65,7 @@
 - The command palette (Ctrl K) opens each document directly: both CVs and both theses, with their size as the detail.
 - Code blocks in blog posts have a copy button in their top right corner (ANThology #45).
 - The documents page starts each row with the file type's icon, through ANThology's `FileTile` (#44); phones and the home page's narrow file box stay without.
+- "Duft verfliegt" sets how fast the colony's scent fades (fast, normal, slowly): fast, trails never form; slowly, old ones lead ants astray. The running colony takes the new rate at once, and a restart keeps it.
 - "Spuren" (T) hides the colony's scent trails, so only ground, walls, food and ants show; the legend drops the trail entries while they are off.
 - The colony has an eraser (E) that rubs out walls where it is dragged or tapped.
 - On the colony and digit pages, ? or the keyboard button (on screens 600 px wide and up) opens a sheet listing the page's shortcuts. The home page's key cap is now a shared `KeyCap` widget.

@@ -167,6 +167,22 @@
   "@colonyTrails": {
     "description": "Switch that shows or hides the scent trails on the colony field."
   },
+  "colonyScent": "Scent fades",
+  "@colonyScent": {
+    "description": "Label of the choice how fast the colony's scent trails fade."
+  },
+  "colonyScentFast": "fast",
+  "@colonyScentFast": {
+    "description": "Scent fades fast."
+  },
+  "colonyScentNormal": "normal",
+  "@colonyScentNormal": {
+    "description": "Scent fades at the usual rate."
+  },
+  "colonyScentSlow": "slowly",
+  "@colonyScentSlow": {
+    "description": "Scent fades slowly."
+  },
   "colonyLegendNest": "Nest",
   "@colonyLegendNest": {
     "description": "Legend under the colony field: what each colour means."
