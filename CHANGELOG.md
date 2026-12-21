@@ -39,6 +39,10 @@
   showing only the raw error.
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
   it on GitHub.
+- The build shrinks the Roboto files to the characters the site can show, from 990 KB to 411 KB: Latin with its
+  extensions, Greek, punctuation, arrows and maths, plus every character of the bundled text and lib/.
+  `scripts/subset-web-fonts.py` stops the build if a character in use would go missing. The engine loads all six
+  before the first frame.
 - The engineering numbers are read and parsed once for the whole app instead of once per page, and the projects page
   and "Under the hood" open with them at once instead of a spinner when they are already read.
 - On a Mac or an iPad the start page's palette hint reads ⌘ K instead of Ctrl K.
