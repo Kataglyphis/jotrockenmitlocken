@@ -58,7 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
-- On the colony page, ? or the keyboard button (on screens 600 px wide and up) opens a sheet listing its shortcuts. The home page's key cap is now a shared `KeyCap` widget.
+- On the colony and digit pages, ? or the keyboard button (on screens 600 px wide and up) opens a sheet listing the page's shortcuts. The home page's key cap is now a shared `KeyCap` widget.
 - "Bild speichern" saves the colony field as it stands as a PNG, at twice the screen's resolution, through ANThology's new `FileActions.saveBytes` (#43). S does the same.
 - Beside the colony's food count, a sparkline of food brought home per 50 steps shows the colony learning: the rate climbs as trails form. It has a tooltip and a screen-reader label with the latest value.
 - A legend under the colony field names its colours: nest, food, ants with and without food, both trails and walls. The field's screen-reader label mentions walls.

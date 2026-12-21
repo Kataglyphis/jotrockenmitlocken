@@ -10,6 +10,7 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_net.dart';
+import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
 import 'package:jotrockenmitlocken/Widgets/stroke_capture.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
@@ -111,12 +112,10 @@ class _DigitPageState extends State<DigitPage> {
     super.dispose();
   }
 
-  // Ctrl+Z or ⌘Z takes back a stroke and Delete or Backspace clears the pad, only while this page is shown and no text field (the palette's) has the keys.
+  // Ctrl+Z or ⌘Z takes back a stroke, Delete or Backspace clears the pad and ? lists the keys, only while this page is shown and no text field (the palette's) has the keys.
   bool _onKey(KeyEvent event) {
     final DigitNet? net = _loaded;
-    if (event is! KeyDownEvent || !_shown || net == null || _strokes.isEmpty) {
-      return false;
-    }
+    if (event is! KeyDownEvent || !_shown || net == null) return false;
     final BuildContext? focused = FocusManager.instance.primaryFocus?.context;
     if (focused != null &&
         focused.findAncestorWidgetOfExactType<EditableText>() != null) {
@@ -124,6 +123,11 @@ class _DigitPageState extends State<DigitPage> {
     }
     final HardwareKeyboard keys = HardwareKeyboard.instance;
     final bool command = keys.isControlPressed || keys.isMetaPressed;
+    if (!command && event.character == '?') {
+      _showShortcuts();
+      return true;
+    }
+    if (_strokes.isEmpty) return false;
     final LogicalKeyboardKey key = event.logicalKey;
     if (command && key == LogicalKeyboardKey.keyZ) {
       _undo(net);
@@ -137,6 +141,21 @@ class _DigitPageState extends State<DigitPage> {
       return true;
     }
     return false;
+  }
+
+  /// Ctrl+Z, or ⌘Z on Apple devices, as the Undo button's tooltip and the shortcut sheet name it.
+  String _undoKeys() => switch (Theme.of(context).platform) {
+    TargetPlatform.macOS || TargetPlatform.iOS => '⌘Z',
+    _ => 'Ctrl+Z',
+  };
+
+  void _showShortcuts() {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    showShortcuts(context, <Shortcut>[
+      (keys: <String>[_undoKeys()], action: l10n.neuronsUndo),
+      (keys: <String>[l10n.keyDelete, '⌫'], action: l10n.neuronsClear),
+      (keys: <String>['?'], action: l10n.shortcutsTitle),
+    ]);
   }
 
   void _clear() => setState(() {
@@ -185,7 +204,9 @@ class _DigitPageState extends State<DigitPage> {
                 hint: l10n.neuronsDrawHere,
                 onChanged: () => _update(net),
                 undoLabel: l10n.neuronsUndo,
+                undoKeys: _undoKeys(),
                 onUndo: () => _undo(net),
+                onShortcuts: _showShortcuts,
                 clearLabel: l10n.neuronsClear,
                 onClear: _clear,
                 sampleLabel: l10n.neuronsSample,
@@ -244,7 +265,9 @@ class _DrawingPad extends StatelessWidget {
     required this.hint,
     required this.onChanged,
     required this.undoLabel,
+    required this.undoKeys,
     required this.onUndo,
+    required this.onShortcuts,
     required this.clearLabel,
     required this.onClear,
     required this.sampleLabel,
@@ -259,6 +282,8 @@ class _DrawingPad extends StatelessWidget {
   final String clearLabel;
   final VoidCallback onClear;
   final String sampleLabel;
+  final String undoKeys;
+  final VoidCallback onShortcuts;
   final VoidCallback onSample;
 
   @override
@@ -318,10 +343,7 @@ class _DrawingPad extends StatelessWidget {
           runSpacing: 8,
           children: <Widget>[
             Tooltip(
-              message: l10n.keyShortcut(switch (Theme.of(context).platform) {
-                TargetPlatform.macOS || TargetPlatform.iOS => '⌘Z',
-                _ => 'Ctrl+Z',
-              }),
+              message: l10n.keyShortcut(undoKeys),
               child: OutlinedButton.icon(
                 onPressed: strokes.isEmpty ? null : onUndo,
                 icon: const Icon(Icons.undo),
@@ -341,6 +363,13 @@ class _DrawingPad extends StatelessWidget {
               icon: const Icon(Icons.auto_fix_high_outlined),
               label: Text(sampleLabel),
             ),
+            // A phone has no keyboard to use them with.
+            if (MediaQuery.sizeOf(context).width >= 600)
+              IconButton(
+                onPressed: onShortcuts,
+                icon: const Icon(Icons.keyboard_outlined),
+                tooltip: '${l10n.shortcutsTitle} (?)',
+              ),
           ],
         ),
       ],

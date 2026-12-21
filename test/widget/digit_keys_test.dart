@@ -20,47 +20,70 @@ Future<void> _settle(WidgetTester tester, [int count = 20]) async {
 }
 
 void main() {
-  testWidgets('Ctrl+Z takes back a stroke and Delete clears the pad', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(1280, 1400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.runAsync(() async {
-      await tester.pumpWidget(const App());
-      await Future<void>.delayed(const Duration(seconds: 1));
-    });
-    await _settle(tester);
-    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/neurons');
-    await _settle(tester, 60);
-    expect(find.text('?'), findsOneWidget);
-
-    Future<void> stroke() async {
-      await tester.drag(find.byType(StrokeCapture), const Offset(0, 120));
+  testWidgets(
+    'Ctrl+Z takes back a stroke, Delete clears the pad and ? lists the keys',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(const App());
+        await Future<void>.delayed(const Duration(seconds: 1));
+      });
       await _settle(tester);
-    }
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/neurons');
+      await _settle(tester, 60);
+      expect(find.text('?'), findsOneWidget);
 
-    await stroke();
-    expect(find.text('?'), findsNothing);
+      Future<void> stroke() async {
+        await tester.drag(find.byType(StrokeCapture), const Offset(0, 120));
+        await _settle(tester);
+      }
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
-    await _settle(tester);
-    expect(find.text('?'), findsOneWidget);
+      await stroke();
+      expect(find.text('?'), findsNothing);
 
-    await stroke();
-    await stroke();
-    await tester.sendKeyEvent(LogicalKeyboardKey.delete);
-    await _settle(tester);
-    expect(find.text('?'), findsOneWidget);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await _settle(tester);
+      expect(find.text('?'), findsOneWidget);
 
-    await stroke();
-    await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
-    await _settle(tester);
-    expect(find.text('?'), findsOneWidget);
+      await stroke();
+      await stroke();
+      await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+      await _settle(tester);
+      expect(find.text('?'), findsOneWidget);
 
-    await tester.pumpWidget(const SizedBox());
-    await _settle(tester, 60);
-  });
+      await stroke();
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await _settle(tester);
+      expect(find.text('?'), findsOneWidget);
+
+      // ? and the keyboard button open the sheet of shortcuts.
+      Future<void> close() async {
+        expect(find.byType(AlertDialog), findsOneWidget);
+        await tester.tap(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(TextButton),
+          ),
+        );
+        await _settle(tester);
+        expect(find.byType(AlertDialog), findsNothing);
+      }
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '?');
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await _settle(tester);
+      await close();
+      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      await _settle(tester);
+      await close();
+
+      await tester.pumpWidget(const SizedBox());
+      await _settle(tester, 60);
+    },
+  );
 }
