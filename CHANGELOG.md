@@ -39,12 +39,13 @@
   showing only the raw error.
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
   it on GitHub.
+- The 404 page offers "Seite durchsuchen" beside the way to the start page; it opens the palette (ANThology 3f5f3f9).
 - The palette switches the theme (type "dark", "hell", "clair") and the language (type "English", "Deutsch",
   "Français"); each other language is listed under its own name.
 - Typing in the palette filters the list again; every keystroke threw in the browser before, as ANThology's palette
   had no overlay above the app's navigator (ANThology 66f99db).
 - An idle start page no longer draws frames on a laptop: the animated blog thumbnail just below the screen used to keep
-  13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`, 774bc4c).
+  13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`).
 - The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on
   when it comes back: about 48 frames a second less.
 - The build shrinks the Roboto files to the characters the site can show, from 990 KB to 411 KB: Latin with its
