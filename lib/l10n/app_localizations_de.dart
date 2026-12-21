@@ -293,7 +293,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsMoreIntro =>
-      'Alles andere, was ich offen baue, das größte zuerst. Wähle eine Sprache, um die Liste einzugrenzen.';
+      'Alles andere, was ich offen baue, das größte zuerst. Suche nach einem Wort oder wähle eine Sprache, um die Liste einzugrenzen.';
 
   @override
   String get projectsFilterAll => 'Alle';

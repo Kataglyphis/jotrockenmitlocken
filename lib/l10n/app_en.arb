@@ -197,7 +197,7 @@
     }
   },
   "projectsMoreHeading": "More repositories",
-  "projectsMoreIntro": "Everything else I build in the open, the biggest first. Pick a language to narrow it down.",
+  "projectsMoreIntro": "Everything else I build in the open, the biggest first. Search for a word or pick a language to narrow it down.",
   "projectsFilterAll": "All",
   "projectsFilterLabel": "Main language",
   "projectsSearch": "Search repositories",

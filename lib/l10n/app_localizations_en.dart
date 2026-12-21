@@ -292,7 +292,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsMoreIntro =>
-      'Everything else I build in the open, the biggest first. Pick a language to narrow it down.';
+      'Everything else I build in the open, the biggest first. Search for a word or pick a language to narrow it down.';
 
   @override
   String get projectsFilterAll => 'All';

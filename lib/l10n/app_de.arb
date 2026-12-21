@@ -77,7 +77,7 @@
   "projectsLogo": "Logo von {name}",
   "projectsLoadError": "Die Projekte ließen sich nicht laden: {error}",
   "projectsMoreHeading": "Weitere Repositorys",
-  "projectsMoreIntro": "Alles andere, was ich offen baue, das größte zuerst. Wähle eine Sprache, um die Liste einzugrenzen.",
+  "projectsMoreIntro": "Alles andere, was ich offen baue, das größte zuerst. Suche nach einem Wort oder wähle eine Sprache, um die Liste einzugrenzen.",
   "projectsFilterAll": "Alle",
   "projectsFilterLabel": "Hauptsprache",
   "projectsSearch": "Repositorys durchsuchen",

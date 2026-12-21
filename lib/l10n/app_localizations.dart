@@ -572,7 +572,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectsMoreIntro.
   ///
   /// In en, this message translates to:
-  /// **'Everything else I build in the open, the biggest first. Pick a language to narrow it down.'**
+  /// **'Everything else I build in the open, the biggest first. Search for a word or pick a language to narrow it down.'**
   String get projectsMoreIntro;
 
   /// No description provided for @projectsFilterAll.

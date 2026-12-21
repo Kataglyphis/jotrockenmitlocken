@@ -295,7 +295,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsMoreIntro =>
-      'Tout ce que je construis d\'autre en open source, le plus grand d\'abord. Choisis un langage pour affiner la liste.';
+      'Tout ce que je construis d\'autre en open source, le plus grand d\'abord. Cherche un mot ou choisis un langage pour affiner la liste.';
 
   @override
   String get projectsFilterAll => 'Tous';
