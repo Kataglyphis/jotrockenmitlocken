@@ -9,6 +9,22 @@ import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
+/// The shell's theme and language switches, so the palette works them too; [languages] are language codes in the
+/// shell's order, the index [setLanguage] takes.
+typedef PaletteSwitches = ({
+  bool useLightMode,
+  void Function(bool useLightMode) setLightMode,
+  List<String> languages,
+  void Function(int index) setLanguage,
+});
+
+/// Each language under its own name, as a reader looking for it would write it.
+const Map<String, String> _languageNames = <String, String>{
+  'de': 'Deutsch',
+  'en': 'English',
+  'fr': 'Français',
+};
+
 /// Every page of the site and the external profiles, as palette commands in the current language.
 List<PaletteCommand> siteCommands(
   BuildContext context, {
@@ -16,6 +32,7 @@ List<PaletteCommand> siteCommands(
   required List<BlogPageConfig> blogEntries,
   required Map<String, ExternalLinkConfig> socialLinks,
   List<RepoStats> repositories = const <RepoStats>[],
+  PaletteSwitches? switches,
 }) {
   final AppLocalizations l10n = AppLocalizations.of(context)!;
   final AnthologyLocalizations shared = AnthologyLocalizations.of(context)!;
@@ -104,6 +121,36 @@ List<PaletteCommand> siteCommands(
       '/openSourceLicenses',
       <String>['licenses', 'lizenzen'],
     ),
+    if (switches != null) ...<PaletteCommand>[
+      PaletteCommand(
+        title: switches.useLightMode
+            ? l10n.paletteDarkMode
+            : l10n.paletteLightMode,
+        icon: switches.useLightMode
+            ? Icons.dark_mode_outlined
+            : Icons.light_mode_outlined,
+        keywords: const <String>[
+          'theme',
+          'design',
+          'dark',
+          'light',
+          'dunkel',
+          'hell',
+          'sombre',
+          'clair',
+        ],
+        run: () => switches.setLightMode(!switches.useLightMode),
+      ),
+      for (final (int index, String code) in switches.languages.indexed)
+        if (code != Localizations.localeOf(context).languageCode)
+          PaletteCommand(
+            title: _languageNames[code] ?? code.toUpperCase(),
+            icon: Icons.translate,
+            detail: l10n.paletteLanguage,
+            keywords: <String>[code, 'language', 'sprache', 'langue'],
+            run: () => switches.setLanguage(index),
+          ),
+    ],
     for (final RepoStats repo in repositories)
       PaletteCommand(
         title: repo.name,

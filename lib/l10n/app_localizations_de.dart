@@ -101,6 +101,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paletteRepository => 'Repository auf GitHub';
 
   @override
+  String get paletteLightMode => 'Zum hellen Design wechseln';
+
+  @override
+  String get paletteDarkMode => 'Zum dunklen Design wechseln';
+
+  @override
+  String get paletteLanguage => 'Sprache';
+
+  @override
   String get underTheHood => 'Unter der Haube';
 
   @override

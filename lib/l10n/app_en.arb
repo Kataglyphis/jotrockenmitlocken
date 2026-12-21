@@ -40,6 +40,18 @@
     }
   },
   "paletteRepository": "Repository on GitHub",
+  "paletteLightMode": "Switch to light mode",
+  "@paletteLightMode": {
+    "description": "Palette command that turns the light theme on."
+  },
+  "paletteDarkMode": "Switch to dark mode",
+  "@paletteDarkMode": {
+    "description": "Palette command that turns the dark theme on."
+  },
+  "paletteLanguage": "Language",
+  "@paletteLanguage": {
+    "description": "Second line under a palette command that switches to the named language."
+  },
   "underTheHood": "Under the hood",
   "hoodIntro": "These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.",
   "hoodAsOf": "As of {date}",

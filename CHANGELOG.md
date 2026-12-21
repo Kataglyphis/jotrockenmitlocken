@@ -39,6 +39,10 @@
   showing only the raw error.
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
   it on GitHub.
+- The palette switches the theme (type "dark", "hell", "clair") and the language (type "English", "Deutsch",
+  "Français"); each other language is listed under its own name.
+- Typing in the palette filters the list again; every keystroke threw in the browser before, as ANThology's palette
+  had no overlay above the app's navigator (ANThology 66f99db).
 - The build shrinks the Roboto files to the characters the site can show, from 990 KB to 411 KB: Latin with its
   extensions, Greek, punctuation, arrows and maths, plus every character of the bundled text and lib/.
   `scripts/subset-web-fonts.py` stops the build if a character in use would go missing. The engine loads all six

@@ -100,6 +100,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paletteRepository => 'Dépôt sur GitHub';
 
   @override
+  String get paletteLightMode => 'Passer au thème clair';
+
+  @override
+  String get paletteDarkMode => 'Passer au thème sombre';
+
+  @override
+  String get paletteLanguage => 'Langue';
+
+  @override
   String get underTheHood => 'Sous le capot';
 
   @override

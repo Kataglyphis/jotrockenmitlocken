@@ -263,6 +263,24 @@ abstract class AppLocalizations {
   /// **'Repository on GitHub'**
   String get paletteRepository;
 
+  /// Palette command that turns the light theme on.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to light mode'**
+  String get paletteLightMode;
+
+  /// Palette command that turns the dark theme on.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to dark mode'**
+  String get paletteDarkMode;
+
+  /// Second line under a palette command that switches to the named language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get paletteLanguage;
+
   /// No description provided for @underTheHood.
   ///
   /// In en, this message translates to:

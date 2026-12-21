@@ -100,6 +100,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paletteRepository => 'Repository on GitHub';
 
   @override
+  String get paletteLightMode => 'Switch to light mode';
+
+  @override
+  String get paletteDarkMode => 'Switch to dark mode';
+
+  @override
+  String get paletteLanguage => 'Language';
+
+  @override
   String get underTheHood => 'Under the hood';
 
   @override

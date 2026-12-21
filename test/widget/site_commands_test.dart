@@ -82,4 +82,56 @@ void main() {
     expect(loadEngineeringStats(), same(first));
     first.ignore();
   });
+
+  testWidgets('the palette switches the theme and offers the other languages', (
+    WidgetTester tester,
+  ) async {
+    late List<PaletteCommand> commands;
+    final List<Object> calls = <Object>[];
+    final GoRouter router = GoRouter(
+      routes: <RouteBase>[
+        GoRoute(path: '/', builder: (_, _) => const SizedBox()),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+          ...AppLocalizations.localizationsDelegates,
+          AnthologyLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (BuildContext context) {
+            commands = siteCommands(
+              context,
+              router: router,
+              blogEntries: const [],
+              socialLinks: const {},
+              switches: (
+                useLightMode: false,
+                setLightMode: calls.add,
+                languages: const <String>['de', 'en', 'fr'],
+                setLanguage: calls.add,
+              ),
+            );
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+
+    final PaletteCommand theme = filterCommands(commands, 'light').single;
+    expect(theme.title, 'Switch to light mode');
+    theme.run();
+    expect(calls, <Object>[true]);
+
+    expect(filterCommands(commands, 'language').map((c) => c.title), <String>[
+      'Deutsch',
+      'Français',
+    ]);
+    filterCommands(commands, 'français').single.run();
+    expect(calls, <Object>[true, 2]);
+  });
 }

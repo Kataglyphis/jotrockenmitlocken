@@ -8,6 +8,7 @@ import 'package:anthology/Pages/Home/default_home_config.dart';
 import 'package:anthology/Pages/blog_dependent_screen_configurations.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_settings.dart';
+import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
@@ -97,6 +98,7 @@ class App extends StatelessWidget {
                   const <String, ExternalLinkConfig>{},
               repositories:
                   loadedEngineeringStats?.repositories ?? const <RepoStats>[],
+              switches: _switches(attributes),
             );
           },
           texts: (BuildContext context) {
@@ -142,4 +144,19 @@ class App extends StatelessWidget {
           },
     );
   }
+}
+
+/// The shell's theme and language switches for the palette, once the shell has handed them over.
+PaletteSwitches? _switches(AppAttributes? attributes) {
+  final void Function(bool)? brightness = attributes?.handleBrightnessChange;
+  final void Function(int)? language = attributes?.handleLanguageSelect;
+  if (attributes == null || brightness == null || language == null) {
+    return null;
+  }
+  return (
+    useLightMode: attributes.useLightMode,
+    setLightMode: brightness,
+    languages: attributes.appSettings.supportedLocales ?? const <String>[],
+    setLanguage: language,
+  );
 }
