@@ -95,6 +95,46 @@ class _DigitPageState extends State<DigitPage> {
   final List<List<Offset>> _strokes = <List<Offset>>[];
   DigitReading? _reading;
   int _nextSample = 0;
+  DigitNet? _loaded;
+  bool _shown = true;
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    super.dispose();
+  }
+
+  // Ctrl+Z or ⌘Z takes back a stroke, only while this page is shown and no text field (the palette's) has the keys.
+  bool _onKey(KeyEvent event) {
+    final DigitNet? net = _loaded;
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.keyZ ||
+        !(HardwareKeyboard.instance.isControlPressed ||
+            HardwareKeyboard.instance.isMetaPressed) ||
+        !_shown ||
+        net == null ||
+        _strokes.isEmpty) {
+      return false;
+    }
+    final BuildContext? focused = FocusManager.instance.primaryFocus?.context;
+    if (focused != null &&
+        focused.findAncestorWidgetOfExactType<EditableText>() != null) {
+      return false;
+    }
+    _undo(net);
+    return true;
+  }
+
+  void _undo(DigitNet net) {
+    _strokes.removeLast();
+    _strokes.isEmpty ? setState(() => _reading = null) : _update(net);
+  }
 
   void _update(DigitNet net) {
     final Float32List? image = strokesToMnist(_strokes);
@@ -105,6 +145,8 @@ class _DigitPageState extends State<DigitPage> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final String locale = Localizations.localeOf(context).toString();
+    // A hidden shell branch keeps its state with its tickers off.
+    _shown = TickerMode.valuesOf(context).enabled;
     return FutureBuilder<(DigitNet, double)>(
       future: _net,
       builder: (BuildContext context, AsyncSnapshot<(DigitNet, double)> snap) {
@@ -124,17 +166,13 @@ class _DigitPageState extends State<DigitPage> {
             final Widget body;
             if (snap.hasData) {
               final DigitNet net = snap.requireData.$1;
+              _loaded = net;
               final Widget drawing = _DrawingPad(
                 strokes: _strokes,
                 hint: l10n.neuronsDrawHere,
                 onChanged: () => _update(net),
                 undoLabel: l10n.neuronsUndo,
-                onUndo: () {
-                  _strokes.removeLast();
-                  _strokes.isEmpty
-                      ? setState(() => _reading = null)
-                      : _update(net);
-                },
+                onUndo: () => _undo(net),
                 clearLabel: l10n.neuronsClear,
                 onClear: () => setState(() {
                   _strokes.clear();
