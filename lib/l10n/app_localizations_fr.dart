@@ -211,6 +211,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get colonyReset => 'Recommencer';
 
   @override
+  String get colonySpeed => 'Vitesse';
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

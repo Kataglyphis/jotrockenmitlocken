@@ -209,6 +209,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colonyReset => 'Start over';
 
   @override
+  String get colonySpeed => 'Speed';
+
+  @override
   String colonyDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

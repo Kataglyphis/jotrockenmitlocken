@@ -443,6 +443,12 @@ abstract class AppLocalizations {
   /// **'Start over'**
   String get colonyReset;
 
+  /// No description provided for @colonySpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get colonySpeed;
+
   /// No description provided for @colonyDelivered.
   ///
   /// In en, this message translates to:

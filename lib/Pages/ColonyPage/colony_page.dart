@@ -84,6 +84,9 @@ class _ColonyPageState extends State<ColonyPage>
   bool _decoding = false;
   bool _running = false;
   bool _started = false;
+
+  /// Steps of the simulation per frame; the field is still drawn once a frame.
+  int _speed = 1;
   ColonyColors? _colors;
 
   @override
@@ -107,7 +110,9 @@ class _ColonyPageState extends State<ColonyPage>
   }
 
   void _tick(Duration _) {
-    _sim.step();
+    for (int i = 0; i < _speed; i++) {
+      _sim.step();
+    }
     _render();
   }
 
@@ -206,6 +211,24 @@ class _ColonyPageState extends State<ColonyPage>
                 onPressed: _reset,
                 icon: const Icon(Icons.restart_alt),
                 label: Text(l10n.colonyReset),
+              ),
+              Semantics(
+                container: true,
+                label: l10n.colonySpeed,
+                child: SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  segments: <ButtonSegment<int>>[
+                    for (final int speed in const <int>[1, 2, 4])
+                      ButtonSegment<int>(
+                        value: speed,
+                        label: Text('$speed×'),
+                        tooltip: l10n.colonySpeed,
+                      ),
+                  ],
+                  selected: <int>{_speed},
+                  onSelectionChanged: (Set<int> s) =>
+                      setState(() => _speed = s.first),
+                ),
               ),
               ValueListenableBuilder<int>(
                 valueListenable: _frame,

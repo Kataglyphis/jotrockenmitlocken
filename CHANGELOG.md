@@ -28,6 +28,7 @@
 - A long page offers a button back to its top once you are more than a screen down (ANThology's `BackToTop`).
 - Every blog post shows how far down you are in a thin bar under the title bar (ANThology's `ReadingProgress`).
 - The blog overview shows each post as a card with its picture, title and date, newest first or A–Z, instead of a table.
+- The ant colony runs at 1×, 2× or 4× speed by a switch; it still draws the field once a frame.
 - If the books, films, games or quotes list cannot be read, the page says so in a sentence on an error notice instead of
   showing only the raw error.
 - The command palette (Ctrl K) finds every repository by name, main languages or words of its description, and opens
