@@ -58,6 +58,7 @@
 - The web build's app-declared Roboto now shares ANThology's identical file, so a first visit fetches Regular once: 68 KB less. The subset fonts keep their original timestamp, which makes the two files equal.
 - The built .htaccess compresses NOTICES (1.4 MB on the licences page, about 100 KB gzipped), main.dart.mjs and the app's .json, .md, .csv and .txt assets, and has browsers ask again for NOTICES on every visit.
 - Under the hood's language tooltips give sizes in the page's language: "4,7 MB", not "4.66M B".
+- The quotes page features a quote of the day above its table, the same for every visitor that day, with buttons for another one and to copy it (ANThology's `FeaturedQuote`).
 - The web build cuts the engine's emoji font slices down to the emoji the site uses, where the Python has brotli to write WOFF2; until the CI image ships it (ANTfrastructure CON359), the slices stay whole and the build says so.
 - The skills on the about-me page have a search field: a matching heading keeps its group, otherwise only matching skills stay (ANThology #53).
 - The quotes, books, films and games lists have a search field: every word typed must appear in the row (ANThology #52).
