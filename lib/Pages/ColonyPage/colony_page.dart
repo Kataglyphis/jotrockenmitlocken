@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
@@ -85,6 +86,9 @@ class _ColonyPageState extends State<ColonyPage>
   bool _running = false;
   bool _started = false;
 
+  /// Whether some of the field shows; scrolled away, the simulation waits.
+  bool _onScreen = true;
+
   /// Steps of the simulation per frame; the field is still drawn once a frame.
   int _speed = 1;
   ColonyColors? _colors;
@@ -106,7 +110,16 @@ class _ColonyPageState extends State<ColonyPage>
   void _setRunning(bool run) {
     if (run == _running) return;
     setState(() => _running = run);
-    run ? _ticker.start() : _ticker.stop();
+    _syncTicker();
+  }
+
+  void _syncTicker() {
+    final bool want = _running && _onScreen;
+    if (want && !_ticker.isActive) {
+      _ticker.start();
+    } else if (!want && _ticker.isActive) {
+      _ticker.stop();
+    }
   }
 
   void _tick(Duration _) {
@@ -164,35 +177,41 @@ class _ColonyPageState extends State<ColonyPage>
         children: <Widget>[
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 960),
-            child: AspectRatio(
-              aspectRatio: colonyWidth / colonyHeight,
-              child: LayoutBuilder(
-                builder: (BuildContext context, BoxConstraints c) {
-                  return Semantics(
-                    label: l10n.colonyFieldLabel,
-                    child: GestureDetector(
-                      onTapUp: (TapUpDetails d) {
-                        _sim.addFood(
-                          d.localPosition.dx / c.maxWidth * colonyWidth,
-                          d.localPosition.dy / c.maxHeight * colonyHeight,
-                        );
-                        _render();
-                      },
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: CustomPaint(
-                          size: Size.infinite,
-                          painter: _ColonyPainter(
-                            sim: _sim,
-                            scent: () => _scent,
-                            colors: _colors!,
-                            repaint: _frame,
+            child: OnScreenTickers(
+              onChanged: (bool onScreen) {
+                _onScreen = onScreen;
+                _syncTicker();
+              },
+              child: AspectRatio(
+                aspectRatio: colonyWidth / colonyHeight,
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints c) {
+                    return Semantics(
+                      label: l10n.colonyFieldLabel,
+                      child: GestureDetector(
+                        onTapUp: (TapUpDetails d) {
+                          _sim.addFood(
+                            d.localPosition.dx / c.maxWidth * colonyWidth,
+                            d.localPosition.dy / c.maxHeight * colonyHeight,
+                          );
+                          _render();
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: CustomPaint(
+                            size: Size.infinite,
+                            painter: _ColonyPainter(
+                              sim: _sim,
+                              scent: () => _scent,
+                              colors: _colors!,
+                              repaint: _frame,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ),

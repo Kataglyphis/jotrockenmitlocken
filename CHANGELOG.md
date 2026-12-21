@@ -44,7 +44,9 @@
 - Typing in the palette filters the list again; every keystroke threw in the browser before, as ANThology's palette
   had no overlay above the app's navigator (ANThology 66f99db).
 - An idle start page no longer draws frames on a laptop: the animated blog thumbnail just below the screen used to keep
-  13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`, 0fda8f1).
+  13 frames a second going unseen; it now plays only while in view (ANThology's `OnScreenTickers`, 774bc4c).
+- The ant colony waits while its field is scrolled out of view, as on a phone reading the text below it, and goes on
+  when it comes back: about 48 frames a second less.
 - The build shrinks the Roboto files to the characters the site can show, from 990 KB to 411 KB: Latin with its
   extensions, Greek, punctuation, arrows and maths, plus every character of the bundled text and lib/.
   `scripts/subset-web-fonts.py` stops the build if a character in use would go missing. The engine loads all six
