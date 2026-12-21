@@ -10,6 +10,7 @@ import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/language_colors.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:anthology/Widgets/Motion/grow_in.dart';
@@ -133,6 +134,7 @@ class _StatsBody extends StatelessWidget {
         const SizedBox(height: 20),
         _LanguageBars(
           shares: stats.languageShares(other: l10n.hoodOther),
+          other: l10n.hoodOther,
           format: NumberFormat.decimalPercentPattern(
             locale: locale,
             decimalDigits: 1,
@@ -218,9 +220,16 @@ class _Ledger extends StatelessWidget {
 
 /// One series, ranked: a single-hue bar per language with its share written beside it.
 class _LanguageBars extends StatelessWidget {
-  const _LanguageBars({required this.shares, required this.format});
+  const _LanguageBars({
+    required this.shares,
+    required this.format,
+    required this.other,
+  });
 
   final List<LanguageShare> shares;
+
+  /// The label of the bar that sums the smaller languages; it stays grey.
+  final String other;
   final NumberFormat format;
 
   @override
@@ -259,7 +268,9 @@ class _LanguageBars extends StatelessWidget {
                                   Container(
                                     width: c.maxWidth * s.share / maxShare * t,
                                     decoration: BoxDecoration(
-                                      color: scheme.primary,
+                                      color: s.language == other
+                                          ? scheme.outline
+                                          : languageColor(s.language, scheme),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                   ),

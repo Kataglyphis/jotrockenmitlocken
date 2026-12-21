@@ -2,24 +2,11 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Decoration/hover_card.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/language_colors.dart';
 import 'package:jotrockenmitlocken/Pages/ProjectsPage/projects_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
-
-/// GitHub's colours for the languages these repositories are mostly written in; a dot beside the name, never alone.
-const Map<String, Color> _languageColors = <String, Color>{
-  'C++': Color(0xFFF34B7D),
-  'CSS': Color(0xFF663399),
-  'Dart': Color(0xFF00B4AB),
-  'HTML': Color(0xFFE34C26),
-  'PowerShell': Color(0xFF012456),
-  'Python': Color(0xFF3572A5),
-  'Rust': Color(0xFFDEA584),
-  'Shell': Color(0xFF89E051),
-  'TeX': Color(0xFF3D6117),
-  'WGSL': Color(0xFF1A5E9A),
-};
 
 /// Every other repository as a card that opens it, narrowed down by its main language.
 class RepositoryGrid extends StatefulWidget {
@@ -273,9 +260,7 @@ class _LanguageBar extends StatelessWidget {
               for (final MapEntry<String, int> e in sorted.take(3))
                 Expanded(
                   flex: flex(e.value),
-                  child: ColoredBox(
-                    color: _languageColors[e.key] ?? scheme.primary,
-                  ),
+                  child: ColoredBox(color: languageColor(e.key, scheme)),
                 ),
               if (rest > 0)
                 Expanded(
@@ -301,8 +286,7 @@ class _Dot extends StatelessWidget {
       width: 10,
       height: 10,
       decoration: BoxDecoration(
-        color:
-            _languageColors[language] ?? Theme.of(context).colorScheme.primary,
+        color: languageColor(language, Theme.of(context).colorScheme),
         shape: BoxShape.circle,
       ),
     ),

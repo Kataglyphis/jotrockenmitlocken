@@ -23,6 +23,8 @@
   it on GitHub, the biggest first, with chips to narrow them down by main language and a live count. One, two or three
   cards to a row by the width; each works with a mouse, a keyboard and a screen reader.
 - Each repository card carries GitHub's thin language bar: its three largest languages in their colours, the rest grey.
+- "Under the hood" draws its language bars in the same GitHub colours. A colour too close to the page, such as
+  PowerShell's navy on the dark theme, moves toward the text colour until it stands out.
 - On a phone a project's logo sits above its text, so the text gets the whole width.
 - On "Under the hood" each repository's name looks like the link it is: in the theme's colour, with an external-link mark,
   and announced as a link to screen readers.
