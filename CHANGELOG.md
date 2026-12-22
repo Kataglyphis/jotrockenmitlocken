@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Two complete benchmarks in the K3 post
+- The K3 post shows computer vision and a language model as an agent, both measured on my board. Speed, energy and right
+  answers are compared, and real screenshots show the agent at work.
+- The data of both benchmarks is there as five CSV files, below the slides. A test checks that their rows have equal
+  columns.
+
 ### The generated localizations follow Flutter 3.50.2
 - `lib/l10n/app_localizations.dart` is the file Flutter 3.50.2 writes, and ANThology's pin moves to the commit with
   its own. Before, `flutter pub get` on the next CI image changed both tracked files, and the image's acceptance
