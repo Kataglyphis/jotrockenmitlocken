@@ -51,7 +51,7 @@ subset_web_fonts() {
 
 # Browsers keep .js and .wasm for a year (web/.htaccess), so each build needs new addresses.
 version_web_build() {
-  python3 "${KATAGLYPHIS_REPO_ROOT}/scripts/version-web-build.py" "${KATAGLYPHIS_REPO_ROOT}/build/web"
+  python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/version-web-build.py)" "${KATAGLYPHIS_REPO_ROOT}/build/web"
 }
 
 phase_build_web_wasm() {

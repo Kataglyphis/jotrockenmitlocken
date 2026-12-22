@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### The hub versions the web build
+- `build/web` gets its file hashes from ANTfrastructure's `version-web-build.py`; the copy in `scripts/` is gone. The
+  hub's tool carries the same `.htaccess` rules, `NOTICES` included, and the pin moves to the commit that has them.
+
 ### The pin suite's Pester follows the hub
 
 - `submodule-pins.yml` no longer passes `pester-version: '6.2.0'`. The hub's reusable workflow now reads
