@@ -148,9 +148,40 @@ void main() {
     expect(s.showcase.last.$2.homepage, isEmpty);
   });
 
-  test('an older file without featured projects still parses', () {
+  test('an older file without featured projects or skills still parses', () {
     expect(stats.featured, isEmpty);
     expect(stats.showcase, isEmpty);
+    expect(stats.behind('C++'), isEmpty);
+  });
+
+  test('a skill knows its projects, archived ones included', () {
+    final EngineeringStats s = EngineeringStats.fromJson(<String, dynamic>{
+      'generatedAt': '2026-12-14T20:00:00Z',
+      'hub': <String, int>{'mutations': 1, 'testSuites': 1},
+      'languages': <String, int>{},
+      'repositories': <Map<String, dynamic>>[_repo('A', <String, int>{}, 1, 0)],
+      'featured': <Map<String, String>>[
+        <String, String>{'repo': 'A', 'image': 'assets/projects/A.png'},
+      ],
+      'archived': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'Old',
+          'description': 'From school',
+          'url': 'https://github.com/Kataglyphis/Old',
+        },
+      ],
+      'skills': <String, List<String>>{
+        'Linux': <String>['A', 'Gone', 'Old'],
+      },
+    });
+    final List<SkillReference> linux = s.behind('Linux (mainly Debian)');
+    expect(linux.map((SkillReference r) => r.name), <String>['A', 'Old']);
+    expect(linux.first.image, 'assets/projects/A.png');
+    expect(linux.last.image, isNull);
+    expect(linux.last.description, 'From school');
+    expect(linux.last.url, 'https://github.com/Kataglyphis/Old');
+    expect(s.repositories, hasLength(1), reason: 'archived counts nowhere');
+    expect(s.behind('Haskell'), isEmpty);
   });
 
   test('the bundled showcase has images that exist', () async {

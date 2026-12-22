@@ -1,167 +1,70 @@
 {
- "generatedAt": "2026-12-14T23:46:22Z",
+ "generatedAt": "2026-12-22T15:41:48Z",
  "hub": {
-  "mutations": 8947,
-  "testSuites": 935
+  "mutations": 10974,
+  "testSuites": 1107
  },
  "languages": {
-  "Shell": 10126674,
-  "Python": 9232097,
-  "PowerShell": 7871361,
-  "Rust": 5491574,
-  "C++": 4663434,
-  "Dart": 2212513,
-  "WGSL": 554377,
-  "CMake": 406834,
-  "TeX": 394312,
-  "JavaScript": 354467,
-  "Slang": 310332,
-  "CSS": 55031,
-  "C": 51922,
-  "HTML": 34332,
-  "Lua": 23717,
-  "Dockerfile": 13516,
+  "Shell": 10916201,
+  "Python": 9555726,
+  "PowerShell": 8490167,
+  "Rust": 5573147,
+  "C++": 4718416,
+  "Dart": 2645826,
+  "WGSL": 592252,
+  "TeX": 401833,
+  "CMake": 400019,
+  "JavaScript": 357601,
+  "Slang": 326441,
+  "CSS": 61647,
+  "C": 52591,
+  "HTML": 37514,
+  "Lua": 27837,
+  "Dockerfile": 13739,
   "Kotlin": 13324,
-  "Makefile": 10075,
-  "Batchfile": 6321,
+  "Makefile": 10499,
+  "Batchfile": 6492,
   "NSIS": 6088,
+  "Slim": 4437,
   "Java": 4149,
-  "Slim": 4007,
   "Ruby": 3821,
-  "GLSL": 2849,
-  "Swift": 2181,
-  "Objective-C": 2102,
+  "GLSL": 2864,
+  "Swift": 2407,
+  "Objective-C": 2338,
   "HIP": 154,
   "Cuda": 152
  },
  "repositories": [
   {
-   "name": "BeschleunigerBallett",
-   "description": "🚀 C++23 based acceleration playground. Contains renderer with Vulkan support. Serves as playground for me to test new CMake/C++/Vulkan... features🚀 ",
-   "url": "https://github.com/Kataglyphis/BeschleunigerBallett",
-   "homepage": "https://beschleunigerballette.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T23:44:42Z",
-   "languages": {
-    "C++": 3695960,
-    "PowerShell": 187746,
-    "Shell": 102949,
-    "Slang": 73139,
-    "CMake": 49433,
-    "C": 2220
-   },
-   "checks": {
-    "passed": 0,
-    "failed": 0
-   }
-  },
-  {
    "name": "jotrockenmitlocken",
    "description": "Responsive website supporting WASM, blog posts based on .md files, and many more 🤘🤘🤘",
    "url": "https://github.com/Kataglyphis/jotrockenmitlocken",
-   "homepage": "https://holdmydocs.jonasheinle.de",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T23:44:32Z",
+   "topics": [
+    "blog",
+    "dart",
+    "flutter",
+    "frontend"
+   ],
    "languages": {
-    "Dart": 151866,
-    "Shell": 25624,
-    "C++": 24285,
-    "CMake": 18365,
-    "HTML": 4137,
-    "Python": 3432,
+    "Dart": 391962,
+    "Shell": 24887,
+    "Python": 24781,
+    "C++": 24728,
+    "CMake": 18411,
+    "HTML": 4304,
     "CSS": 3222,
     "JavaScript": 3053,
-    "GLSL": 2849,
-    "Swift": 1704,
+    "GLSL": 2864,
+    "Swift": 1820,
     "C": 1425,
     "Kotlin": 131,
     "Objective-C": 38
    },
-   "checks": {
-    "passed": 6,
-    "failed": 0
-   }
-  },
-  {
-   "name": "ANTfrastructure",
-   "description": "Ease your developer life with common reciepes for making infrastructure usage easy 🐜",
-   "url": "https://github.com/Kataglyphis/ANTfrastructure",
-   "homepage": "https://containerization.jonasheinle.de",
+   "homepage": "https://holdmydocs.jonasheinle.de",
    "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T23:43:17Z",
-   "languages": {
-    "Shell": 8775478,
-    "PowerShell": 6921740,
-    "Python": 4763835,
-    "CMake": 155076,
-    "JavaScript": 141759,
-    "C++": 112474,
-    "Rust": 51322,
-    "C": 31960,
-    "Dockerfile": 11113,
-    "Lua": 10840,
-    "NSIS": 6088,
-    "Slim": 4007,
-    "Batchfile": 3592,
-    "Dart": 3314,
-    "CSS": 3222,
-    "Makefile": 2517,
-    "HTML": 869,
-    "HIP": 154,
-    "Cuda": 152
-   },
+   "pushedAt": "2026-12-22T15:40:15Z",
    "checks": {
-    "passed": 8,
-    "failed": 0
-   }
-  },
-  {
-   "name": "Kataglyphis",
-   "description": "Simply me.",
-   "url": "https://github.com/Kataglyphis/Kataglyphis",
-   "homepage": "",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T23:30:37Z",
-   "languages": {
-    "HTML": 16172,
-    "Shell": 11368
-   },
-   "checks": {
-    "passed": 3,
-    "failed": 0
-   }
-  },
-  {
-   "name": "ANThology",
-   "description": " 🥦 🥦 Build beautiful cross platform UIs fast. This repo enables me to build beautiful UIs in browser, native Linux/Windows/MacOS, Android, Native 🥦 🥦 ",
-   "url": "https://github.com/Kataglyphis/ANThology",
-   "homepage": "https://omnifronteer.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T22:45:50Z",
-   "languages": {
-    "Dart": 411646,
-    "Shell": 24698,
-    "CSS": 33
-   },
-   "checks": {
-    "passed": 8,
-    "failed": 0
-   }
-  },
-  {
-   "name": "WebDavClient",
-   "description": "🐈 WebDav client for easily download files and folders from your data storage (f.e. cloud, NAS) automatically. Helpful in scenarios like CI to get data from remote. 🐈",
-   "url": "https://github.com/Kataglyphis/WebDavClient",
-   "homepage": "https://webdavclient.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T21:12:57Z",
-   "languages": {
-    "Python": 57237,
-    "Shell": 14160,
-    "PowerShell": 6098
-   },
-   "checks": {
-    "passed": 20,
+    "passed": 19,
     "failed": 0
    }
   },
@@ -169,107 +72,38 @@
    "name": "OmniAccelerANT",
    "description": "Deploy your AI easily on Linux/Windows/iOS/Android/Web with ⚡blazingly⚡ fast inference times and native UI. 🔥",
    "url": "https://github.com/Kataglyphis/OmniAccelerANT",
-   "homepage": "https://kataglyphisinferenceengine.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T17:44:23Z",
+   "topics": [
+    "ai",
+    "android",
+    "dart",
+    "flutter",
+    "inference",
+    "rust"
+   ],
    "languages": {
-    "Dart": 1645687,
-    "Shell": 541951,
-    "PowerShell": 369269,
-    "Python": 281449,
-    "C++": 145020,
-    "JavaScript": 139651,
-    "CMake": 88282,
+    "Dart": 1698568,
+    "Shell": 543870,
+    "PowerShell": 379028,
+    "Python": 274677,
+    "C++": 149313,
+    "JavaScript": 141847,
+    "CMake": 90444,
     "Rust": 19715,
     "Kotlin": 13193,
-    "C": 4430,
+    "C": 5099,
     "Java": 4149,
     "HTML": 4088,
     "Ruby": 3821,
     "CSS": 3222,
     "Batchfile": 2441,
-    "Objective-C": 2064,
-    "Swift": 477
+    "Objective-C": 2300,
+    "Swift": 587
    },
-   "checks": {
-    "passed": 27,
-    "failed": 4
-   }
-  },
-  {
-   "name": "OxidANT",
-   "description": "🦀 My collecrion of various best practices and how to's for Rust 🦀",
-   "url": "https://github.com/Kataglyphis/OxidANT",
-   "homepage": "https://rust.jonasheinle.de",
+   "homepage": "https://kataglyphisinferenceengine.jonasheinle.de/",
    "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T16:12:01Z",
-   "languages": {
-    "Rust": 5406887,
-    "WGSL": 554377,
-    "Python": 344305,
-    "Shell": 242346,
-    "Slang": 237193,
-    "PowerShell": 134426,
-    "JavaScript": 69756,
-    "HTML": 9066,
-    "CSS": 1697,
-    "C": 656,
-    "CMake": 425,
-    "Batchfile": 288
-   },
+   "pushedAt": "2026-12-22T15:36:18Z",
    "checks": {
-    "passed": 23,
-    "failed": 1
-   }
-  },
-  {
-   "name": "AssetANT",
-   "description": "3D scenes and textures for the Kataglyphis projects, one reproducible archive per release, pinned by SHA-256",
-   "url": "https://github.com/Kataglyphis/AssetANT",
-   "homepage": "",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T14:09:55Z",
-   "languages": {
-    "Python": 84374,
-    "Shell": 28823
-   },
-   "checks": {
-    "passed": 9,
-    "failed": 0
-   }
-  },
-  {
-   "name": "OrchestrANT",
-   "description": "🥨 Python AI prototyping template and package, the family's LLM benchmark lab and its flet frontend 🥨",
-   "url": "https://github.com/Kataglyphis/OrchestrANT",
-   "homepage": "https://orchestr-ant-ion.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T12:38:08Z",
-   "languages": {
-    "Python": 3073468,
-    "PowerShell": 78148,
-    "Shell": 53363,
-    "Rust": 13424,
-    "C": 862
-   },
-   "checks": {
-    "passed": 30,
-    "failed": 2
-   }
-  },
-  {
-   "name": "ModelANT",
-   "description": "ML models for the Kataglyphis projects, built from pinned upstream sources and published as releases",
-   "url": "https://github.com/Kataglyphis/ModelANT",
-   "homepage": "",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T11:51:56Z",
-   "languages": {
-    "Python": 109711,
-    "Shell": 22279
-   },
-   "checks": {
-    "passed": 11,
+    "passed": 0,
     "failed": 0
    }
   },
@@ -277,20 +111,181 @@
    "name": "AccelerANTgine",
    "description": "☕️ Inference on caffeine boost ☕️",
    "url": "https://github.com/Kataglyphis/AccelerANTgine",
-   "homepage": "https://hardwareacceleratedai.jonasheinle.de/",
-   "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T08:00:14Z",
+   "topics": [],
    "languages": {
-    "C++": 685695,
-    "Shell": 268486,
-    "Python": 197223,
-    "PowerShell": 173934,
-    "CMake": 95253,
+    "C++": 679610,
+    "Shell": 270395,
+    "Python": 195266,
+    "PowerShell": 149659,
+    "CMake": 90562,
     "C": 10369,
     "Rust": 226
    },
+   "homepage": "https://hardwareacceleratedai.jonasheinle.de/",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T15:35:31Z",
    "checks": {
-    "passed": 25,
+    "passed": 5,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ANTfrastructure",
+   "description": "Ease your developer life with common reciepes for making infrastructure usage easy 🐜",
+   "url": "https://github.com/Kataglyphis/ANTfrastructure",
+   "topics": [
+    "docker",
+    "kubernetes",
+    "linux",
+    "nerdctl"
+   ],
+   "languages": {
+    "Shell": 9545129,
+    "PowerShell": 7570650,
+    "Python": 4975818,
+    "CMake": 155286,
+    "JavaScript": 141873,
+    "C++": 112474,
+    "Rust": 51509,
+    "C": 31960,
+    "Dockerfile": 11336,
+    "Lua": 10840,
+    "NSIS": 6088,
+    "Slim": 4437,
+    "Batchfile": 3763,
+    "Dart": 3314,
+    "CSS": 3222,
+    "Makefile": 2926,
+    "HTML": 869,
+    "HIP": 154,
+    "Cuda": 152
+   },
+   "homepage": "https://containerization.jonasheinle.de",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T15:35:06Z",
+   "checks": {
+    "passed": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "OxidANT",
+   "description": "🦀 My collecrion of various best practices and how to's for Rust 🦀",
+   "url": "https://github.com/Kataglyphis/OxidANT",
+   "topics": [
+    "rust"
+   ],
+   "languages": {
+    "Rust": 5488246,
+    "WGSL": 592252,
+    "Python": 355672,
+    "Shell": 249465,
+    "Slang": 249173,
+    "PowerShell": 139824,
+    "JavaScript": 69756,
+    "HTML": 9066,
+    "CSS": 1697,
+    "C": 656,
+    "CMake": 425,
+    "Batchfile": 288
+   },
+   "homepage": "https://rust.jonasheinle.de",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T15:33:25Z",
+   "checks": {
+    "passed": 21,
+    "failed": 1
+   }
+  },
+  {
+   "name": "OrchestrANT",
+   "description": "🥨 Python AI prototyping template and package, the family's LLM benchmark lab and its flet frontend 🥨",
+   "url": "https://github.com/Kataglyphis/OrchestrANT",
+   "topics": [
+    "ai",
+    "machine-learning"
+   ],
+   "languages": {
+    "Python": 3076399,
+    "PowerShell": 75187,
+    "Shell": 55871,
+    "Rust": 13451,
+    "C": 862
+   },
+   "homepage": "https://orchestr-ant-ion.jonasheinle.de/",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T15:31:43Z",
+   "checks": {
+    "passed": 15,
+    "failed": 0
+   }
+  },
+  {
+   "name": "BeschleunigerBallett",
+   "description": "🚀 C++23 based acceleration playground. Contains renderer with Vulkan support. Serves as playground for me to test new CMake/C++/Vulkan... features🚀 ",
+   "url": "https://github.com/Kataglyphis/BeschleunigerBallett",
+   "topics": [
+    "cmake",
+    "cpp",
+    "path-tracing",
+    "physically-based-rendering",
+    "rendering",
+    "rust",
+    "vulkan"
+   ],
+   "languages": {
+    "C++": 3752291,
+    "PowerShell": 169848,
+    "Shell": 107249,
+    "Slang": 77268,
+    "CMake": 44891,
+    "C": 2220
+   },
+   "homepage": "https://beschleunigerballette.jonasheinle.de/",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T13:34:33Z",
+   "checks": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ModelANT",
+   "description": "ML models for the Kataglyphis projects, built from pinned upstream sources and published as releases",
+   "url": "https://github.com/Kataglyphis/ModelANT",
+   "topics": [],
+   "languages": {
+    "Python": 113393,
+    "Shell": 22411
+   },
+   "homepage": "",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T13:02:11Z",
+   "checks": {
+    "passed": 7,
+    "failed": 0
+   }
+  },
+  {
+   "name": "WebDavClient",
+   "description": "🐈 WebDav client for easily download files and folders from your data storage (f.e. cloud, NAS) automatically. Helpful in scenarios like CI to get data from remote. 🐈",
+   "url": "https://github.com/Kataglyphis/WebDavClient",
+   "topics": [
+    "cicd",
+    "cloud",
+    "python",
+    "webdav-client"
+   ],
+   "languages": {
+    "Python": 56962,
+    "Shell": 15434,
+    "PowerShell": 5971
+   },
+   "homepage": "https://webdavclient.jonasheinle.de/",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T12:25:09Z",
+   "checks": {
+    "passed": 13,
     "failed": 0
    }
   },
@@ -298,21 +293,83 @@
    "name": "DocumANTation",
    "description": "Everything regarding makeing documentation easy. 📖",
    "url": "https://github.com/Kataglyphis/DocumANTation",
+   "topics": [
+    "latex",
+    "markdown",
+    "pandoc"
+   ],
+   "languages": {
+    "TeX": 401833,
+    "Python": 398384,
+    "CSS": 50251,
+    "Shell": 18404,
+    "Lua": 16997,
+    "Makefile": 7573,
+    "HTML": 3015,
+    "Dockerfile": 2403,
+    "JavaScript": 1072
+   },
    "homepage": "https://kataglyphis.github.io/DocumANTation/",
    "defaultBranch": "develop",
-   "pushedAt": "2026-12-14T03:18:30Z",
-   "languages": {
-    "TeX": 394312,
-    "Python": 317063,
-    "CSS": 43635,
-    "Shell": 15149,
-    "Lua": 12877,
-    "Makefile": 7558,
-    "Dockerfile": 2403,
-    "JavaScript": 248
-   },
+   "pushedAt": "2026-12-22T12:06:52Z",
    "checks": {
-    "passed": 16,
+    "passed": 11,
+    "failed": 0
+   }
+  },
+  {
+   "name": "AssetANT",
+   "description": "3D scenes and textures for the Kataglyphis projects, one reproducible archive per release, pinned by SHA-256",
+   "url": "https://github.com/Kataglyphis/AssetANT",
+   "topics": [],
+   "languages": {
+    "Python": 84374,
+    "Shell": 28823
+   },
+   "homepage": "",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T12:01:37Z",
+   "checks": {
+    "passed": 7,
+    "failed": 0
+   }
+  },
+  {
+   "name": "ANThology",
+   "description": " 🥦 🥦 Build beautiful cross platform UIs fast. This repo enables me to build beautiful UIs in browser, native Linux/Windows/MacOS, Android, Native 🥦 🥦 ",
+   "url": "https://github.com/Kataglyphis/ANThology",
+   "topics": [
+    "dart",
+    "flutter",
+    "frontend"
+   ],
+   "languages": {
+    "Dart": 551982,
+    "Shell": 22895,
+    "CSS": 33
+   },
+   "homepage": "https://omnifronteer.jonasheinle.de/",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-22T12:01:32Z",
+   "checks": {
+    "passed": 7,
+    "failed": 0
+   }
+  },
+  {
+   "name": "Kataglyphis",
+   "description": "Simply me.",
+   "url": "https://github.com/Kataglyphis/Kataglyphis",
+   "topics": [],
+   "languages": {
+    "HTML": 16172,
+    "Shell": 11368
+   },
+   "homepage": "",
+   "defaultBranch": "develop",
+   "pushedAt": "2026-12-21T19:09:55Z",
+   "checks": {
+    "passed": 3,
     "failed": 0
    }
   }
@@ -336,5 +393,336 @@
    "repo": "WebDavClient",
    "image": "assets/projects/WebDavClient.png"
   }
- ]
+ ],
+ "archived": [
+  {
+   "name": "Kataglyphis-NativeInferencePlugin",
+   "description": "🧴🧴Glue between front- and backend for blazzingly fast AI Inference 🧴🧴",
+   "url": "https://github.com/Kataglyphis/Kataglyphis-NativeInferencePlugin",
+   "topics": [],
+   "languages": {
+    "C++": 104451,
+    "CMake": 55479,
+    "Dart": 13782,
+    "Kotlin": 10686,
+    "C": 4349,
+    "Java": 4149
+   }
+  },
+  {
+   "name": "Kataglyphis-CMakeTemplate",
+   "description": " 🛠️ This template serves as starting point for my CMake C++ projects. 🛠️ ",
+   "url": "https://github.com/Kataglyphis/Kataglyphis-CMakeTemplate",
+   "topics": [
+    "cmake",
+    "cpp",
+    "cpp23",
+    "rust"
+   ],
+   "languages": {
+    "CMake": 68675,
+    "PowerShell": 50852,
+    "Shell": 40095,
+    "C++": 21663,
+    "Rust": 2981,
+    "Batchfile": 767
+   }
+  },
+  {
+   "name": "Kataglyphis-PythonProjectTemplate",
+   "description": "🐍 My get to go template for python best practices 🐍",
+   "url": "https://github.com/Kataglyphis/Kataglyphis-PythonProjectTemplate",
+   "topics": [
+    "ai",
+    "machine-learning",
+    "python"
+   ],
+   "languages": {
+    "Python": 42971,
+    "Shell": 6224,
+    "PowerShell": 689
+   }
+  },
+  {
+   "name": "template",
+   "description": "Template repository",
+   "url": "https://github.com/Kataglyphis/template",
+   "topics": [],
+   "languages": {}
+  },
+  {
+   "name": "GraphicEngine",
+   "description": "Serves as starting point for my rendering research/projects in modern OpenGL.",
+   "url": "https://github.com/Kataglyphis/GraphicEngine",
+   "topics": [
+    "cascaded-shadow-mapping",
+    "glsl",
+    "opengl",
+    "physically-based-rendering",
+    "rendering",
+    "worley-noise"
+   ],
+   "languages": {
+    "C++": 195024,
+    "CMake": 83640,
+    "GLSL": 52407,
+    "Shell": 113,
+    "Batchfile": 96
+   }
+  },
+  {
+   "name": "MachineLearningAlgorithms",
+   "description": "Basic Machine Learning Algorithms ",
+   "url": "https://github.com/Kataglyphis/MachineLearningAlgorithms",
+   "topics": [
+    "cuda",
+    "machine-learning",
+    "python",
+    "tensorflow"
+   ],
+   "languages": {
+    "Python": 171443
+   }
+  },
+  {
+   "name": "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking",
+   "description": "",
+   "url": "https://github.com/Kataglyphis/Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking",
+   "topics": [],
+   "languages": {
+    "C#": 628281,
+    "ShaderLab": 175036,
+    "Python": 81988,
+    "HLSL": 14880,
+    "Batchfile": 1729
+   }
+  },
+  {
+   "name": "SchoolProjectSudoku",
+   "description": "",
+   "url": "https://github.com/Kataglyphis/SchoolProjectSudoku",
+   "topics": [],
+   "languages": {
+    "Pascal": 8739290
+   }
+  },
+  {
+   "name": "BachelorThesis",
+   "description": "Its on.",
+   "url": "https://github.com/Kataglyphis/BachelorThesis",
+   "topics": [],
+   "languages": {
+    "C": 7257665,
+    "C++": 6458041,
+    "TeX": 443257,
+    "Shell": 418231,
+    "Roff": 269456,
+    "Makefile": 164350,
+    "HLSL": 154200,
+    "Python": 137361,
+    "Objective-C++": 63322,
+    "CMake": 46625,
+    "Awk": 43185,
+    "Batchfile": 23895,
+    "M4": 19339,
+    "Objective-C": 17268,
+    "DIGITAL Command Language": 10718,
+    "Assembly": 8352,
+    "PowerShell": 2917,
+    "HTML": 2156,
+    "Module Management System": 2073,
+    "Dockerfile": 988,
+    "GLSL": 703
+   }
+  },
+  {
+   "name": "SoftwareDevelopmentPractics",
+   "description": "",
+   "url": "https://github.com/Kataglyphis/SoftwareDevelopmentPractics",
+   "topics": [],
+   "languages": {
+    "Java": 847387,
+    "TeX": 379689,
+    "GLSL": 28290
+   }
+  },
+  {
+   "name": "GPUCollisionDetectionWithAS",
+   "description": "Comparing traditional collision detection with an implementation using acceleration structures.",
+   "url": "https://github.com/Kataglyphis/GPUCollisionDetectionWithAS",
+   "topics": [
+    "collision-detection",
+    "vulkan"
+   ],
+   "languages": {
+    "C++": 463321,
+    "GLSL": 43008,
+    "Python": 9416,
+    "CMake": 9409,
+    "C": 3939,
+    "Batchfile": 2966
+   }
+  },
+  {
+   "name": "VulkanComputeAdventure",
+   "description": "Some fun on computing tasks with the Vulkan API ",
+   "url": "https://github.com/Kataglyphis/VulkanComputeAdventure",
+   "topics": [],
+   "languages": {
+    "C++": 142954,
+    "Python": 8859,
+    "CMake": 86
+   }
+  },
+  {
+   "name": "esense",
+   "description": "my epic esene project",
+   "url": "https://github.com/Kataglyphis/esense",
+   "topics": [],
+   "languages": {
+    "Dart": 58293,
+    "Kotlin": 433,
+    "Swift": 404,
+    "Objective-C": 37
+   }
+  }
+ ],
+ "skills": {
+  "C++": [
+   "BeschleunigerBallett",
+   "AccelerANTgine",
+   "OmniAccelerANT"
+  ],
+  "Python": [
+   "OrchestrANT",
+   "ANTfrastructure",
+   "DocumANTation"
+  ],
+  "Java": [
+   "SoftwareDevelopmentPractics"
+  ],
+  "GLSL": [
+   "GraphicEngine",
+   "GPUCollisionDetectionWithAS",
+   "jotrockenmitlocken"
+  ],
+  "C": [
+   "ANTfrastructure",
+   "AccelerANTgine"
+  ],
+  "Dart": [
+   "OmniAccelerANT",
+   "ANThology",
+   "jotrockenmitlocken"
+  ],
+  "Rust": [
+   "OxidANT",
+   "OmniAccelerANT",
+   "BeschleunigerBallett"
+  ],
+  "C#": [
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "JavaScript": [
+   "OmniAccelerANT",
+   "ANTfrastructure"
+  ],
+  "Pascal": [
+   "SchoolProjectSudoku"
+  ],
+  "Bash/Shell": [
+   "ANTfrastructure",
+   "OmniAccelerANT",
+   "AccelerANTgine"
+  ],
+  "PowerShell": [
+   "ANTfrastructure",
+   "OmniAccelerANT",
+   "AccelerANTgine"
+  ],
+  "LaTeX": [
+   "DocumANTation",
+   "SoftwareDevelopmentPractics",
+   "BachelorThesis"
+  ],
+  "HTML": [
+   "DocumANTation",
+   "jotrockenmitlocken"
+  ],
+  "CSS": [
+   "DocumANTation",
+   "jotrockenmitlocken"
+  ],
+  "Markdown": [
+   "DocumANTation"
+  ],
+  "SQLite": [
+   "ANThology",
+   "OmniAccelerANT",
+   "OrchestrANT"
+  ],
+  "Windows": [
+   "ANTfrastructure",
+   "OmniAccelerANT"
+  ],
+  "Linux": [
+   "ANTfrastructure"
+  ],
+  ".NET": [
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "NumPy": [
+   "OrchestrANT",
+   "ModelANT",
+   "MachineLearningAlgorithms"
+  ],
+  "Pandas": [
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "TensorFlow": [
+   "MachineLearningAlgorithms"
+  ],
+  "Flutter": [
+   "OmniAccelerANT",
+   "ANThology",
+   "jotrockenmitlocken"
+  ],
+  "Scikit-learn": [
+   "MachineLearningAlgorithms",
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "Torch/PyTorch": [
+   "OrchestrANT",
+   "ModelANT",
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "Keras": [
+   "MachineLearningAlgorithms"
+  ],
+  "Matplotlib": [
+   "MachineLearningAlgorithms",
+   "OrchestrANT",
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "Vulkan": [
+   "BeschleunigerBallett",
+   "GPUCollisionDetectionWithAS",
+   "VulkanComputeAdventure"
+  ],
+  "OpenGL": [
+   "GraphicEngine"
+  ],
+  "Unity 3D": [
+   "Designing-User-adaptive-Content-for-Mixed-Reality-Using-Eye-and-Hand-Tracking"
+  ],
+  "Docker": [
+   "ANTfrastructure"
+  ],
+  "Raspberry Pi": [
+   "OmniAccelerANT"
+  ],
+  "Jupyter": [
+   "MachineLearningAlgorithms"
+  ]
+ }
 }

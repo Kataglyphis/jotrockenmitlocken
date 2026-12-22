@@ -57,6 +57,11 @@ The page "Projects" (`/projects`) shows the featured projects. The Kataglyphis p
 in `third_party/Kataglyphis/profile/projects.json`. The collector fetches each image into `assets/projects/`. Names,
 descriptions, docs links and checks come from GitHub. OmniAccelerANT links to its live web app.
 
+The skills on the page "About me" lead to projects. The collector writes up to three repositories per
+skill into the same file. A repository matches by a GitHub topic, or by at least 10 % or 100 KB of code
+in the language. Archived repositories come last. `skills` in the profile's `projects.json` overrides
+this for a skill. ANThology's `SkillTable` draws the card.
+
 ## The web shell
 
 - `web/css/` and `web/javascript/` are copies of the hub's `shared/web/`, declared in

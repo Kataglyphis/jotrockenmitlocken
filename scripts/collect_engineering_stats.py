@@ -3,9 +3,10 @@
 
 Online it reads the owner's public, non-forked repositories, their languages and the check runs on each default
 branch's head (GITHUB_TOKEN raises the rate limit). The featured projects come from the Kataglyphis repository's
-profile/projects.json; their images are fetched from each repository into assets/projects/. --offline keeps the
-repository part and the images of the existing file and recounts only what the vendored hub holds. Standard library
-only, so CI needs no install.
+profile/projects.json; their images are fetched from each repository into assets/projects/. The skills there link
+to the repositories behind them, archived ones included. --offline keeps the repository part and the images of the
+existing file, recounts what the vendored hub holds and links the skills again. Standard library only, so CI needs no
+install.
 """
 
 from __future__ import annotations
@@ -25,11 +26,18 @@ ROOT = Path(__file__).resolve().parent.parent
 HUB = ROOT / "third_party" / "ANTfrastructure"
 DEFAULT_OUT = ROOT / "assets" / "settings" / "engineering_stats.json"
 PROJECTS = ROOT / "third_party" / "Kataglyphis" / "profile" / "projects.json"
+SKILLS = PROJECTS.parent / "skills" / "en.json"
 IMAGES = ROOT / "assets" / "projects"
 RAW = "https://raw.githubusercontent.com"
 API = "https://api.github.com"
 # Imported copies of upstream projects, not the owner's code; counting their bytes would overstate the work.
 UPSTREAM_COPIES = {"onnxruntime", "onnxruntime-extensions", "onnxruntime-genai"}
+# What GitHub calls a skill, as a language or a topic, where the name itself does not match.
+GITHUB_NAMES = {"C++": {"cpp"}, "C#": {"csharp"}, "LaTeX": {"tex"}}
+# Less than both is glue, such as the few lines of Java in a Flutter app.
+LEAST_SHARE = 0.1
+LEAST_BYTES = 100_000
+LINKS_PER_SKILL = 3
 
 
 def _get(path: str) -> Any:
@@ -60,29 +68,81 @@ def checks_summary(runs: list[dict[str, Any]]) -> dict[str, int]:
     return {"passed": passed, "failed": failed}
 
 
-def repositories() -> list[dict[str, Any]]:
-    repos = _get(f"/users/{OWNER}/repos?per_page=100&type=owner&sort=pushed")
-    out: list[dict[str, Any]] = []
-    for repo in repos:
-        if repo["fork"] or repo["archived"] or repo["private"] or repo["name"] in UPSTREAM_COPIES:
+def repositories() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The owner's current repositories, and the archived ones, which count in no number but stay a skill's reference."""
+    current: list[dict[str, Any]] = []
+    archived: list[dict[str, Any]] = []
+    for repo in _get(f"/users/{OWNER}/repos?per_page=100&type=owner&sort=pushed"):
+        if repo["fork"] or repo["private"] or repo["name"] in UPSTREAM_COPIES:
             continue
         name = repo["name"]
         branch = repo["default_branch"]
-        languages = _get(f"/repos/{OWNER}/{name}/languages")
+        entry = {
+            "name": name,
+            "description": repo.get("description") or "",
+            "url": repo["html_url"],
+            "topics": repo.get("topics", []),
+            "languages": _get(f"/repos/{OWNER}/{name}/languages"),
+        }
+        if repo["archived"]:
+            archived.append(entry)
+            continue
         runs = _get(f"/repos/{OWNER}/{name}/commits/{branch}/check-runs?per_page=100").get("check_runs", [])
-        out.append(
-            {
-                "name": name,
-                "description": repo.get("description") or "",
-                "url": repo["html_url"],
-                "homepage": repo.get("homepage") or "",
-                "defaultBranch": branch,
-                "pushedAt": repo["pushed_at"],
-                "languages": languages,
-                "checks": checks_summary(runs),
-            }
-        )
-    return out
+        entry |= {
+            "homepage": repo.get("homepage") or "",
+            "defaultBranch": branch,
+            "pushedAt": repo["pushed_at"],
+            "checks": checks_summary(runs),
+        }
+        current.append(entry)
+    return current, archived
+
+
+def _names(skill: str) -> set[str]:
+    """The names a skill goes by on GitHub, in lower case: "Bash/Shell" is bash and shell, "Unity 3D" is unity-3d too."""
+    parts = {skill.casefold(), *skill.casefold().split("/")}
+    return parts | {part.replace(" ", "-") for part in parts} | GITHUB_NAMES.get(skill, set())
+
+
+def _weight(skill: str, repo: dict[str, Any]) -> float | None:
+    """How well a repository shows a skill, or None: much code in the language, and mostly that, weighs the most."""
+    names = _names(skill)
+    code = {language.casefold(): int(size) for language, size in repo["languages"].items()}
+    total = sum(code.values()) or 1
+    size = sum(code.get(name, 0) for name in names)
+    share = size / total
+    if share >= LEAST_SHARE or size >= LEAST_BYTES or names & set(repo.get("topics", [])):
+        return size * share
+    return None
+
+
+def skill_links(
+    skills: list[str], listed: dict[str, list[str]], current: list[dict[str, Any]], archived: list[dict[str, Any]]
+) -> dict[str, list[str]]:
+    """The repositories behind each skill: the profile's list where it has one, else the best matches on GitHub."""
+    links: dict[str, list[str]] = {}
+    known = {repo["name"] for repo in current + archived}
+    for skill in skills:
+        if skill in listed:
+            names = [name for name in listed[skill] if name in known]
+        else:
+            ranked: list[tuple[bool, float, int, str]] = []
+            for is_archived, repos in ((False, current), (True, archived)):
+                for repo in repos:
+                    weight = _weight(skill, repo)
+                    if weight is not None:
+                        size = sum(int(v) for v in repo["languages"].values())
+                        ranked.append((is_archived, -weight, -size, repo["name"]))
+            names = [name for *_, name in sorted(ranked)]
+        if names:
+            links[skill] = names[:LINKS_PER_SKILL]
+    return links
+
+
+def profile_skills() -> list[str]:
+    """Every skill of the profile without its remark: "Linux (mainly Debian)" is Linux."""
+    groups = json.loads(SKILLS.read_text(encoding="utf-8")).values()
+    return [skill.split(" (")[0] for group in groups for skill in group]
 
 
 def featured(repos: list[dict[str, Any]], *, fetch: bool) -> list[dict[str, str]]:
@@ -125,15 +185,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.offline and args.out.exists():
-        repos = json.loads(args.out.read_text(encoding="utf-8"))["repositories"]
+        kept = json.loads(args.out.read_text(encoding="utf-8"))
+        repos, archived = kept["repositories"], kept.get("archived", [])
     else:
-        repos = repositories()
+        repos, archived = repositories()
+    listed = json.loads(PROJECTS.read_text(encoding="utf-8")).get("skills", {})
     stats = {
         "generatedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "hub": hub_numbers(HUB),
         "languages": language_totals(repos),
         "repositories": repos,
         "featured": featured(repos, fetch=not args.offline),
+        "archived": archived,
+        "skills": skill_links(profile_skills(), listed, repos, archived),
     }
     args.out.write_text(json.dumps(stats, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.out}: {len(repos)} repositories, {stats['hub']['mutations']} mutations")
