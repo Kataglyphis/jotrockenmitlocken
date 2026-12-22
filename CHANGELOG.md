@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Skills lead to their projects
+- A skill on the about-me page opens a card with up to three of my projects that use it. The card shows each project's
+  picture, name and description, and a click opens it on GitHub. It opens under a resting mouse, on a tap and from the
+  keyboard. An arrow marks the skills that have projects.
+- `collect_engineering_stats.py` finds the projects on every deploy, by their code and their GitHub topics. The
+  Kataglyphis profile lists what GitHub cannot tell, such as NumPy. Archived projects count as references too.
+
 ### Power in the K3 post
 - The K3 post shows what the board draws at the wall. On the AI cores one detection takes less than half the energy. A
   screenshot shows the smart plug, without its name.
