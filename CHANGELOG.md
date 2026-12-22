@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Power in the K3 post
+- The post quotes 7-Zip with all cores too, not only with one thread, and it names the board.
+
 ## [1.6.0] - 2026-12-22
 
 ### A post about the SpacemiT K3

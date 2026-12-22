@@ -25,7 +25,7 @@ For software, the most important word in the datasheet is RVA23. It is a RISC-V 
 
 - **The clock.** SpacemiT's X100 page says 2.5 GHz and its K3 page says 2.4 GHz. The datasheet of 8 December 2026 says 2.2 GHz.
 - **60 TOPS.** This counts INT4 calculations with sparse weights, on the A100 cores only.
-- **"Like a Cortex-A76".** The Raspberry Pi 5 has that core. In a 7-Zip test on one thread, CNX Software measured 2736 MIPS on a K3 at 2.4 GHz. The Pi 5 reached 3136, so the K3 was 13 % slower.
+- **"Like a Cortex-A76".** The Raspberry Pi 5 has that core. In a 7-Zip test on one thread, CNX Software measured 2736 MIPS on a K3 at 2.4 GHz. The Pi 5 reached 3136, so the K3 was 13 % slower. With all cores, a K3 was [almost twice as fast](https://www.cnx-software.com/2026/06/21/spacemit-k3-pico-itx-risc-v-chassis-kit-review-part-2-what-works-what-doesnt-in-bianbu-os-4-0/), because it has eight X100 cores and the Pi 5 has four.
 
 ## One image for every board
 
@@ -51,7 +51,7 @@ A forgotten switch does not break the build. The program just runs without vecto
 
 One Rust service does all the work. GStreamer reads the webcam, a Logitech C270. ONNX Runtime runs the model DEIM-D-FINE-N on the X100 cores, and WebRTC sends the stream to the browser. The page also lists the visits of the last 30 days. The last five arrivals keep a picture and a 10-second video.
 
-The board needed little setup: access rights for the webcam, and open ports in the firewall for the page and the stream. The `.deb` package is built on the board itself in about 8 minutes.
+My board is a K3 CoM260 with 16 GB of memory, and it runs Ubuntu 26.04. It needed little setup: access rights for the webcam, and open ports in the firewall for the page and the stream. The `.deb` package is built on the board itself in about 8 minutes.
 
 ## How fast it is
 
@@ -110,7 +110,7 @@ The timings of my boards come from the OmniAccelerANT documentation. The Raspber
 
 - [X100 core](https://www.spacemit.com/products/ai-compute-core/x100) and [K3 chip](https://www.spacemit.com/products/keystone/k3), SpacemiT
 - [K3 datasheet V1.12](https://github.com/spacemit-com/docs-chip/blob/main/en/key_stone/k3/k3_docs/k3_ds.md), SpacemiT
-- [K3 benchmarks](https://www.cnx-software.com/2026/01/23/spacemit-k3-16-core-risc-v-soc-system-information-and-early-benchmarks/), CNX Software
+- [K3 benchmarks](https://www.cnx-software.com/2026/01/23/spacemit-k3-16-core-risc-v-soc-system-information-and-early-benchmarks/) and [K3 review](https://www.cnx-software.com/2026/06/21/spacemit-k3-pico-itx-risc-v-chassis-kit-review-part-2-what-works-what-doesnt-in-bianbu-os-4-0/), CNX Software
 - [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT) and [ANTfrastructure](https://github.com/Kataglyphis/ANTfrastructure), my projects
 
 The slides are in the appendix below.
