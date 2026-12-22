@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### The pin suite's Pester follows the hub
+
+- `submodule-pins.yml` no longer passes `pester-version: '6.2.0'`. The hub's reusable workflow now reads
+  `PESTER_VERSION` from the pinned ANTfrastructure's `versions.env` (6.3.0 at this pin), so the pin suite runs under
+  the same Pester as the hub's own lanes.
+
 ### The nightly build
 - The nightly and release builds read the hub's mutation count through the hub's own loader again. They had failed at that step since the hub split its mutation manifest into one file per target, and a test now runs the script on every pull request.
 
