@@ -14,6 +14,15 @@
   screenshot shows the smart plug, without its name.
 - The post quotes 7-Zip with all cores too, not only with one thread, and it names the board.
 
+### The start screen is the family's
+- While the site loads, a small sky compass turns: the polarised sky a desert ant steers by, as on the home page. It and
+  the cookie notice follow the browser's light or dark scheme. The notice is a card in the corner, no longer a bar.
+- Both come from ANTfrastructure's shared web parts, their colours from DocumANTation's brand sheet, so the page's own
+  style block and its two greens are gone.
+- The posts on the home page are ANThology's `BlogEntries` and the page "About me" its `AboutMeLayout`, which the
+  Kataglyphis Inference Engine shows too. The setting `landingPageAlignment` is gone, for it placed nothing any more.
+- The start screen stays until the first page is drawn, so no white page flashes in between.
+
 ## [1.6.0] - 2026-12-22
 
 ### A post about the SpacemiT K3

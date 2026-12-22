@@ -1,14 +1,8 @@
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
-import 'package:anthology/Media/Files/file.dart';
-import 'package:anthology/Media/Files/file_tile.dart';
-import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
-import 'package:anthology/Url/browser_helper.dart';
-import 'package:anthology/Url/external_link_config.dart';
+import 'package:anthology/Pages/LandingPage/blog_entries.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
@@ -17,13 +11,9 @@ import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/Widgets/Motion/reveal.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/sky_compass.dart';
-import 'package:anthology/Decoration/hover_card.dart';
-import 'package:anthology/Widgets/Motion/hover_zoom.dart';
 import 'package:anthology/Decoration/section_heading.dart';
-import 'package:anthology/Pages/post_meta.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:jotrockenmitlocken/Widgets/key_cap.dart';
-import 'package:jotrockenmitlocken/Widgets/load_when_near.dart';
 
 /// The start page: who this is, the sky a desert ant navigates by, then the blog's entries.
 class HomePage extends StatelessWidget {
@@ -295,15 +285,12 @@ class _Entries extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final ExternalLinkConfig? gitHub =
-        appAttributes.userSettings.socialMediaLinksConfig?['GitHub'];
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= 840;
         final double pad = wide ? 56 : 24;
         return Padding(
-          padding: EdgeInsets.fromLTRB(pad, 56, pad, 40),
+          padding: EdgeInsets.fromLTRB(pad, 56, pad, 60),
           // As wide as ContentPage lets the other pages grow, so the rows do not stretch across a large screen.
           child: Align(
             alignment: AlignmentDirectional.topStart,
@@ -312,21 +299,17 @@ class _Entries extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  SectionHeading(l10n.homeEntriesHeading),
+                  SectionHeading(
+                    AnthologyLocalizations.of(context)!.blogEntriesHeading,
+                  ),
                   const SizedBox(height: 28),
-                  for (final BlogPageConfig entry in entries) ...<Widget>[
-                    _EntryRow(
-                      entry: entry,
-                      wide: wide,
-                      repo: gitHub == null
-                          ? null
-                          : ExternalLinkConfig(
-                              host: gitHub.host,
-                              path: gitHub.path + entry.githubRepo,
-                            ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+                  BlogEntries(
+                    entries: entries,
+                    wide: wide,
+                    gitHub: appAttributes
+                        .userSettings
+                        .socialMediaLinksConfig?['GitHub'],
+                  ),
                 ],
               ),
             ),
@@ -336,113 +319,3 @@ class _Entries extends StatelessWidget {
     );
   }
 }
-
-class _EntryRow extends StatelessWidget {
-  const _EntryRow({required this.entry, required this.wide, this.repo});
-
-  final BlogPageConfig entry;
-  final bool wide;
-  final ExternalLinkConfig? repo;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final AnthologyLocalizations shared = AnthologyLocalizations.of(context)!;
-    final TextTheme text = Theme.of(context).textTheme;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    final String label = Localizations.localeOf(context).languageCode == 'de'
-        ? entry.shortDescriptionDE
-        : entry.shortDescriptionEN;
-    final Widget image = ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: AspectRatio(
-        aspectRatio: 16 / 10,
-        // An animated entry just below a laptop's screen kept the page drawing 13 frames a second.
-        child: OnScreenTickers(
-          // Most of the first visit's pictures by weight; fetched when the reader nears them.
-          child: LoadWhenNear(
-            child: HoverZoom(
-              child: SizedAssetImage(
-                entry.landingPageEntryImagePath,
-                fit: BoxFit.cover,
-                semanticLabel: entry.landingPageEntryImageCaptioning,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    final Widget details = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        InkWell(
-          onTap: () => context.go(entry.getRoutingName()),
-          borderRadius: BorderRadius.circular(8),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text(label, style: text.headlineMedium),
-          ),
-        ),
-        const SizedBox(height: 4),
-        PostMeta(lastModified: entry.lastModified, filePath: entry.filePath),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            FilledButton.tonalIcon(
-              onPressed: () => context.go(entry.getRoutingName()),
-              icon: const Icon(Icons.arrow_forward, size: 18),
-              iconAlignment: IconAlignment.end,
-              label: Text(shared.visitBlogEntry),
-            ),
-            if (repo != null)
-              TextButton.icon(
-                onPressed: () => BrowserHelper.launchInBrowser(repo!),
-                icon: const FaIcon(FontAwesomeIcons.github, size: 18),
-                label: Text(l10n.homeSourceCode),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        // Its own row, at most 320 wide: in the Wrap a fixed width overflowed a phone at double text size.
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 320),
-          child: FileTile(
-            currentDocument: File(
-              title: entry.fileTitle,
-              additionalInfo: entry.fileAdditionalInfo,
-              baseDir: entry.fileBaseDir,
-            ),
-          ),
-        ),
-        if (entry.landingPageEntryImageCaptioning != null) ...<Widget>[
-          const SizedBox(height: 8),
-          Text(
-            entry.landingPageEntryImageCaptioning!,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-        ],
-      ],
-    );
-    return HoverCard(
-      padding: EdgeInsets.all(wide ? 28 : 16),
-      child: wide
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                SizedBox(width: 320, child: image),
-                const SizedBox(width: 40),
-                Expanded(child: details),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[image, const SizedBox(height: 16), details],
-            ),
-    );
-  }
-}
-
-/// A keyboard shortcut drawn as a key.

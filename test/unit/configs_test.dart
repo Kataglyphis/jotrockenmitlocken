@@ -287,7 +287,6 @@ void main() {
         'filePath': 'assets/documents/blog/myBlog.md',
         'imageDir': 'assets/images/myBlog',
         'githubRepo': 'myRepo',
-        'landingPageAlignment': 'left',
         'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
         'landingPageEntryImageCaptioning': 'Image caption',
         'lastModified': '01.01.2024',
@@ -311,7 +310,6 @@ void main() {
       expect(config.filePath, 'assets/documents/blog/myBlog.md');
       expect(config.imageDir, 'assets/images/myBlog');
       expect(config.githubRepo, 'myRepo');
-      expect(config.landingPageAlignment, 'left');
       expect(
         config.landingPageEntryImagePath,
         'assets/images/myBlog/entry.jpg',
@@ -335,7 +333,6 @@ void main() {
         'filePath': 'assets/documents/blog/myBlog.md',
         'imageDir': 'assets/images/myBlog',
         'githubRepo': 'myRepo',
-        'landingPageAlignment': 'left',
         'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
         'landingPageEntryImageCaptioning': 'Image caption',
         'lastModified': '01.01.2024',
@@ -358,7 +355,6 @@ void main() {
         'filePath': 'assets/documents/blog/myBlog.md',
         'imageDir': 'assets/images/myBlog',
         'githubRepo': 'myRepo',
-        'landingPageAlignment': 'left',
         'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
         'landingPageEntryImageCaptioning': 'Image caption',
         'lastModified': '01.01.2024',
@@ -394,7 +390,6 @@ void main() {
         'filePath': 'assets/documents/blog/myBlog.md',
         'imageDir': 'assets/images/myBlog',
         'githubRepo': 'myRepo',
-        'landingPageAlignment': 'left',
         'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
         'lastModified': '01.01.2024',
         'fileTitle': 'MyBlog.pdf',
@@ -417,7 +412,6 @@ void main() {
         'filePath': 'assets/documents/blog/myBlog.md',
         'imageDir': 'assets/images/myBlog',
         'githubRepo': 'myRepo',
-        'landingPageAlignment': 'left',
         'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
         'landingPageEntryImageCaptioning': 'My caption',
         'lastModified': '01.01.2024',

@@ -65,12 +65,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeDocuments => 'Lebenslauf und Dokumente';
 
   @override
-  String get homeEntriesHeading => 'Aus dem Blog';
-
-  @override
-  String get homeSourceCode => 'Quellcode';
-
-  @override
   String get homeSkyCaption =>
       'Der Himmel, wie ihn eine Wüstenameise der Gattung Cataglyphis liest: Die Striche zeigen, wie sein Licht polarisiert ist, und daran findet die Ameise nach Hause. Zeige oder tippe auf den Himmel, um die Sonne zu verschieben.';
 

@@ -26,8 +26,8 @@ platform folders. Most building blocks are ANThology's, the shared Flutter packa
 The home page lives in `lib/Pages/HomePage/`. It opens on the sky a *Cataglyphis* desert ant
 navigates by. `shaders/sky_compass.frag` draws the sky's polarization as a fisheye. The sun follows
 the pointer. `polarization.dart` holds the same model in Dart, for the tests and for engines without
-runtime shaders. The blog's entries follow in the order of `blog_settings.json`. Their
-`landingPageAlignment` no longer places them. Every page uses ANThology's `editorialTheme`, which `lib/main.dart`
+runtime shaders. The blog's entries follow in the order of `blog_settings.json`, as ANThology's
+`BlogEntries`. Every page uses ANThology's `editorialTheme`, which `lib/main.dart`
 hands to the shell as its `themeBuilder`. It keeps the shell's font and the colour chosen in the shell. The disc
 uses theme colours.
 
@@ -68,8 +68,9 @@ this for a skill. ANThology's `SkillTable` draws the card.
   `.antfrastructure-shared.manifest`. The lint gates' `shared-config` check fails an edit here: change
   them in the hub and run `sync-shared-config.sh --repo-root . --write`.
 - `web/.htaccess` is the hub's Apache template under this repo's header.
-- `web/index.html` keeps the shell's markup and script order (`test/unit/web_html_test.dart`). `main()`
-  removes the loading overlay with ANThology's `dismissBootOverlay()`.
+- `web/index.html` keeps the shell's markup and script order (`test/unit/web_html_test.dart`). ANThology's
+  app shell removes the start screen once it has drawn a page. The colours are DocumANTation's
+  (`web/css/brand.css`) and follow the browser's light or dark scheme.
 - The app icons are in `web/app-icons/`, never `web/icons/`: the production Apache maps `/icons/` to its
   own directory ([getting-started.md § App icons](getting-started.md#app-icons)).
 

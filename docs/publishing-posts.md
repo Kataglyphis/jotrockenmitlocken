@@ -64,7 +64,6 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 		"fileAdditionalInfo": "PDF version",
 		"fileBaseDir": "assets/documents/blog/",
 		"lastModified":"03.04.2024",
-		"landingPageAlignment":"left",
 		"landingPageEntryImagePath": "assets/images/ML_CV.jpeg",
 		"landingPageEntryImageCaptioning": "image source: https://pyimagesearch.com/2023/03/30/machine-learning-computer-vision/",
 		"docsDesc": [
