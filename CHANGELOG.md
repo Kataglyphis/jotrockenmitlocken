@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Power in the K3 post
+- The K3 post shows what the board draws at the wall. On the AI cores one detection takes less than half the energy. A
+  screenshot shows the smart plug, without its name.
 - The post quotes 7-Zip with all cores too, not only with one thread, and it names the board.
 
 ## [1.6.0] - 2026-12-22

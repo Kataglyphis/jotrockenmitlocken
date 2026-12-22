@@ -79,13 +79,23 @@ Only partly. Every board runs the same program, the same model and the same numb
 
 With equal threads the Pi 5 is 1.8 times as fast. With the best setting of each, the two boards are about level: the K3 is slightly ahead, but it needs almost all its X100 cores for that. On the Pi 5, four threads were no faster than two. The K3 values are new, so its 597 ms differ a little from the 592 ms above. I did not measure the Pi 5 again.
 
-Two things are still open. The software is not equally tuned: my RISC-V build of ONNX Runtime uses faster convolution code, and the same option for Arm is off by default. I have not tried it yet, so the Pi 5 may still get faster. I also did not compare power or price.
+Two things are still open. The software is not equally tuned: my RISC-V build of ONNX Runtime uses faster convolution code, and the same option for Arm is off by default. I have not tried it yet, so the Pi 5 may still get faster. I have not measured the Pi 5's power, and I did not compare prices.
 
 ### What the AI cores can do
 
 ![Bar chart of one model run with eight threads: X100 232 ms, A100 204 ms, A100 with 16-bit numbers 100 ms](ai-cores.webp)
 
 The A100 cores are 2.3 times as fast as the X100 cores, if the model uses 16-bit numbers. On my test photo it gives the same detections as before. This is a benchmark of the model alone, and it needs SpacemiT's own version of ONNX Runtime. My version runs on the A100 cores too, but it knows nothing about their AI instructions and needs 719 ms.
+
+### What it draws at the wall
+
+![Bar chart of the energy for one model run: X100 5.7 joules, A100 4.5, A100 with 16-bit numbers 2.2](energy.webp)
+
+My K3 hangs on a smart plug that measures power. While the camera waits, the plug shows about 13 W for the whole board. With the model running on all X100 cores it shows 25 W, and with the A100 cores and 16-bit numbers 22 W. The A100 cores also finish much sooner, so one detection takes them less than half the energy.
+
+![The plug's own page while the AI cores work, with its name replaced](smart-plug.webp)
+
+Please compare these values, but don't take them as exact. The plug shows 295 V, and a socket has about 230 V, so it was never calibrated. The comparison still holds, because every value has the same error.
 
 ### What waiting and watching cost
 
@@ -106,7 +116,7 @@ Waiting for a cat costs little. A viewer costs more, because the service encodes
 
 ## Sources
 
-The timings of my boards come from the OmniAccelerANT documentation. The Raspberry Pi values, the comparison of two models and the load of the service are from 14 October 2026. I measured the K3 with more threads and its AI cores on 22 December 2026.
+The timings of my boards come from the OmniAccelerANT documentation. The Raspberry Pi values, the comparison of two models and the load of the service are from 14 October 2026. I measured the K3 with more threads, its AI cores and its power on 22 December 2026.
 
 - [X100 core](https://www.spacemit.com/products/ai-compute-core/x100) and [K3 chip](https://www.spacemit.com/products/keystone/k3), SpacemiT
 - [K3 datasheet V1.12](https://github.com/spacemit-com/docs-chip/blob/main/en/key_stone/k3/k3_docs/k3_ds.md), SpacemiT
