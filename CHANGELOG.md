@@ -5,6 +5,9 @@
 ### A post about the SpacemiT K3
 - The blog lists "A cat camera on RISC-V" first. Its text, pictures and slides are in
   `assets/documents/blog/spacemitK3/`, the first post with a directory of its own.
+- The post compares the K3 and a Raspberry Pi 5 with equal threads and with the best setting of each. It also shows what
+  the K3's AI cores can do.
+- Git treats PDFs as binary files, and a test checks that every PDF the site offers is one.
 
 ### The hub versions the web build
 - `build/web` gets its file hashes from ANTfrastructure's `version-web-build.py`; the copy in `scripts/` is gone. The
