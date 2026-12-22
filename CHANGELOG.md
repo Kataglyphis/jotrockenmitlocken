@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### The generated localizations follow Flutter 3.50.2
+- `lib/l10n/app_localizations.dart` is the file Flutter 3.50.2 writes, and ANThology's pin moves to the commit with
+  its own. Before, `flutter pub get` on the next CI image changed both tracked files, and the image's acceptance
+  refuses a consumer that changes its own sources.
+
 ### Skills lead to their projects
 - A skill on the about-me page opens a card with up to three of my projects that use it. The card shows each project's
   picture, name and description, and a click opens it on GitHub. It opens under a resting mouse, on a tap and from the
