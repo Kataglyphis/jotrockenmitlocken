@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
 ### A post about the SpacemiT K3
 - The blog lists "A cat camera on RISC-V" first. Its text, pictures and slides are in
   `assets/documents/blog/spacemitK3/`, the first post with a directory of its own.
