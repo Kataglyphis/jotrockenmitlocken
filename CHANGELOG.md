@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### A post about the SpacemiT K3
+- The blog lists "A cat camera on RISC-V" first. Its text, pictures and slides are in
+  `assets/documents/blog/spacemitK3/`, the first post with a directory of its own.
+
 ### The hub versions the web build
 - `build/web` gets its file hashes from ANTfrastructure's `version-web-build.py`; the copy in `scripts/` is gone. The
   hub's tool carries the same `.htaccess` rules, `NOTICES` included, and the pin moves to the commit that has them.

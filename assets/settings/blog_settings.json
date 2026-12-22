@@ -1,5 +1,26 @@
 [
 	{
+		"routingName":"/spacemitK3",
+		"shortDescriptionEN":"A cat camera on RISC-V",
+		"shortDescriptionDE":"Eine Katzenkamera auf RISC-V",
+		"filePath":"assets/documents/blog/spacemitK3/spacemitK3.md",
+		"imageDir":"assets/documents/blog/spacemitK3",
+		"githubRepo":"OmniAccelerANT",
+		"fileTitle": "SpacemiT-K3-Slides.pdf",
+		"fileAdditionalInfo": "Slides, ~350KB English",
+		"fileBaseDir": "assets/documents/blog/spacemitK3/",
+		"lastModified":"22.12.2026",
+		"landingPageAlignment":"left",
+		"landingPageEntryImagePath": "assets/documents/blog/spacemitK3/title.webp",
+		"docsDesc": [
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"SpacemiT-K3-Slides.pdf",
+				"additionalInfo": "Slides, ~350KB English"
+			}
+		]
+	},
+	{
 		"routingName":"/aiBlog",
 		"shortDescriptionEN":"AI playground",
 		"shortDescriptionDE":"AI Spielwiese",

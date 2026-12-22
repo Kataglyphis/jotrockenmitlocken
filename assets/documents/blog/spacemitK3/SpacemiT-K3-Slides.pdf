@@ -1,0 +1,234 @@
+A CAT CAMERA ON
+RISC-V
+
+The SpacemiT K3 and its
+X100 cores in
+OmniAccelerANT
+
+Jonas Heinle
+
+December 2026
+TABLE OF CONTENTS
+
+• 1. The chip
+• 2. The software
+• 3. ObservANT on the K3
+• 4. What comes next
+
+Jonas Heinle  A cat camera on RISC-V  2 / 19
+1. THE CHIP
+1.1 THE K3 IS THE SOC, THE X100 ITS CPU CORE
+
+8 × X100                                                    8 × A100
+
+General-purpose cores: RVA23, four                          AI cores: 1024-bit vectors and SpacemiT’s
+instructions per cycle, out of order. Two                   own AI instructions, rated at 60 TOPS.
+clusters with 8 MB of L2 cache in total.
+
+Memory             Graphics                                 Video                   Links
+
+64-bit LPDDR5 at   Vulkan 1.3,                              4K at 180 fps           8 lanes of PCIe 3.0,
+6400 Mbps, up to   OpenCL 3.0 and                           decoding, 90 fps        four USB 3.0 ports,
+32 GB and 51 GB/s  OpenGL ES 3.2                            encoding                four Ethernet MACs
+
+      Source: SpacemiT K3 datasheet V1.12, 8 December 2026  A cat camera on RISC-V                                          4 / 19
+Jonas Heinle
+1.2 THE X100 RUNS ALL OF OUR CODE
+
+4                    12                                       256 bit            2 × 64 KB
+
+instructions issued  pipeline stages                          vector registers,  first-level cache per
+per cycle, out of                                             RVV 1.0            core
+order
+
+RVA23 profile                Virtualization                                      Open roots
+
+Vectors and virtualization   Covers the CPU, memory,                             A modified version of the
+are part of the profile, so  interrupts and I/O. SpacemiT                        open-source OpenC910
+Linux can rely on them.      calls it a first for RISC-V.                        core.
+
+Sources: spacemit.com, X100 product page; K3 datasheet V1.12
+
+Jonas Heinle                          A cat camera on RISC-V                                                5 / 19
+1.3 THE X100 AND THE A100 SPLIT THE WORK
+
+Made for              X100                                                          A100
+Vector length         General software                                              AI models
+L1 cache per core     256 bit                                                       1024 bit
+L2 cache per cluster  64 KB + 64 KB                                                 32 KB + 32 KB
+Hypervisor extension  4 MB                                                          1 MB, plus 1.5 MB scratchpad
+In OmniAccelerANT     Yes                                                           No
+                      Runs everything                                               Not used yet
+
+      Source: K3 datasheet V1.12, sections 2.1.1 and 2.1.2  A cat camera on RISC-V                                6 / 19
+Jonas Heinle
+1.4 THREE HEADLINE NUMBERS NEED A FOOTNOTE
+
+               7-Zip, one thread, MIPS (higher is better)                  Clock
+Raspberry Pi 5
+                                                                             2.5, 2.4 and 2.2 GHz all appear. The
+                                                                             newest datasheet says 2.2.
+
+                                                                 3136
+
+                                                                           60 TOPS
+
+                                                                             Counts INT4 with sparse weights, on the
+                                                                             A100 cores only.
+
+SpacemiT K3                                                2736  “Like a Cortex-A76”
+
+                                                                 7-Zip on one thread is 13 % slower than
+
+                                                                 a Pi 5, which has that core.
+
+Sources: spacemit.com; K3 datasheet V1.12; 7-Zip by CNX Software, 23 January 2026, on a K3 server at 2.4 GHz
+
+Jonas Heinle  A cat camera on RISC-V                                                                          7 / 19
+2. THE SOFTWARE
+2.1 ONE IMAGE TAG RUNS ON EVERY BOARD
+
+Cross-build     Publish            Pull on the K3                                      Build there
+
+An amd64 host   One tag, :latest,  The board picks                                     The Rust service
+compiles the    holds amd64,       its own                                             compiles in
+riscv64 image.  arm64 and          architecture.                                       minutes on 8
+                riscv64.                                                               cores.
+
+Media                       Inference                                                  Vision
+
+The image brings GStreamer  ONNX Runtime is built with                                 OpenCV uses its RISC-V
+with its WebRTC sink.       vector code.                                               vector layer.
+
+Sources: OmniAccelerANT, camera-webrtc.md; ANTfrastructure, riscv64-rva23-baseline.md
+
+Jonas Heinle                A cat camera on RISC-V                                                             9 / 19
+2.2 VECTOR CODE NEEDS MORE THAN A COMPILER FLAG
+
+The compiler default covers C and C++. These projects also have a switch of their own.
+
+Project         Switch for riscv64                 Without it
+GCC             --with-arch=rv64gcv…               Scalar code everywhere
+OpenCV          CPU_BASELINE=RVV, WITH_HAL_RVV=ON  Scalar kernels
+ONNX Runtime    onnxruntime_USE_RVV=ON             Scalar kernels
+Rust            target-feature=+v,+zvl128b         Scalar code
+gst-plugins-rs  A patch that keeps RUSTFLAGS       The Rust switch is lost
+
+Source: ANTfrastructure, riscv64-rva23-baseline.md. A smoke test reads the shipped libraries and fails without vectors.
+
+Jonas Heinle    A cat camera on RISC-V                                                                                   10 / 19
+3. OBSERVANT ON THE K3
+3.1 ONE BOARD TAKES THE PICTURE AND SERVES IT
+
+Webcam        GStreamer     ONNX                               WebRTC    Browser
+                            Runtime
+Logitech      reads the                                        encodes   shows the
+C270 on USB   camera        looks for cats                     once per  stream and
+              through V4L2  on the X100                        viewer    the visits
+                            cores
+
+One service                One model                           One log
+
+A Rust process serves the  DEIM-D-FINE-N reads a               Visits stay listed for 30 days.
+page, the stream and the   picture of 640 × 640 pixels.        The last five arrivals keep a
+API on port 8080.                                              picture and a 10 s video.
+
+Sources: OmniAccelerANT, observant.md and camera-streaming.md
+
+Jonas Heinle                A cat camera on RISC-V                                   12 / 19
+3.2 ONE DETECTION TAKES 0.6 SECONDS
+
+              One detection, seconds (lower is better)                          In between
+
+Raspberry Pi 5    0.3 s                                                         Faster than a Pi 4, half the speed
+                                                                                of a Pi 5.
+
+SpacemiT K3              0.6 s
+
+Raspberry Pi 4                  0.9 s                                           CPU only
+
+Raspberry Pi 3 B                                                           2 s  These boards run the model on
+                                                                                their general-purpose cores.
+Source: OmniAccelerANT, observant.md, as each board’s /healthz reports it
+                                                                                                                                                13 / 19
+Jonas Heinle                           A cat camera on RISC-V
+3.3 THE GAP TO THE PI 5 HOLDS FOR TWO MODELS
+
+              One model run in the service, ms (lower is better)            1.7 to 1.8 times
+
+                                                                  592 ms    the Pi 5’s time, whichever model
+                                                                            runs.
+
+DEIM-D-FINE-N                  332 ms
+
+              YOLO26n          404 ms                                       99 %
+
+                       233 ms                                               of a detection is the model, so
+                                                                            only a faster model run helps.
+
+                       Raspberry Pi 5 SpacemiT K3
+
+Source: OmniAccelerANT, camera-performance.md, baseline of 14 October 2026
+
+Jonas Heinle                           A cat camera on RISC-V                                                14 / 19
+3.4 WAITING IS CHEAP, A VIEWER IS NOT
+
+Load of the service          SpacemiT K3                                                         Raspberry Pi 5
+Idle, share of a core        1 %                                                                 3 to 4.5 %
+One viewer, share of a core  49 %                                                                18 to 19 %
+Memory when idle             245 MB                                                              180 to 190 MB
+A snapshot over the network  38 ms                                                               up to 19 ms
+
+Every viewer costs an encoder               The chip has a video unit
+
+WebRTC encodes once per viewer: about half  It encodes 4K at 90 fps in hardware, so this
+a K3 core each.                             work could move there.
+
+Sources: OmniAccelerANT, camera-performance.md, baseline of 14 October 2026; K3 datasheet V1.12
+
+Jonas Heinle                 A cat camera on RISC-V                                                              15 / 19
+3.5 THE BOARD ITSELF NEEDED LITTLE SETUP
+
+Camera rights                               Firewall
+
+An access rule on the video device, and a   Ubuntu’s UFW opens the web port and the
+udev rule that restores it when the webcam  UDP range that WebRTC uses.
+is plugged in again.
+
+No camera stack                             Package
+
+A USB webcam needs only V4L2, unlike the    The .deb is built on the board itself, in about
+Raspberry Pi cameras.                       8 minutes.
+
+Sources: OmniAccelerANT, camera-webrtc.md, observant-packaging.md and BACKLOG.md
+
+Jonas Heinle  A cat camera on RISC-V                                                         16 / 19
+4. WHAT COMES NEXT
+4.1 HALF OF THE CHIP IS STILL WAITING
+
+Use the A100 cores                             Use the video unit
+
+SpacemiT offers its own ONNX Runtime build     Hardware encoding would take the largest
+for them. Our images ship one ONNX Runtime,    cost of a viewer off the X100 cores.
+built from source, so the two must be brought
+together first.
+
+Fix 4-bit models                               Build in CI
+
+ONNX Runtime 1.31 crashes on them in its       GitHub has no riscv64 runner, so the package
+vector code. We saw it under QEMU, not yet on  for the K3 is still made by hand.
+the chip.
+
+Sources: SpacemiT Bianbu documentation, ONNX Runtime; OxidANT and OmniAccelerANT, BACKLOG.md
+
+Jonas Heinle  A cat camera on RISC-V                                                          18 / 19
+4.2 SOURCES
+
+• X100 core and K3 chip, SpacemiT
+• K3 datasheet V1.12, SpacemiT
+• K3 benchmarks, CNX Software
+• ONNX Runtime on SpacemiT, Bianbu
+• OmniAccelerANT, OxidANT and ANTfrastructure
+
+Jonas Heinle  A cat camera on RISC-V           19 / 19
+
