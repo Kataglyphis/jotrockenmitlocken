@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### The hub versions the web build
+- `build/web` gets its file hashes from ANTfrastructure's `version-web-build.py`; the copy in `scripts/` is gone. The
+  hub's tool carries the same `.htaccess` rules, `NOTICES` included, and the pin moves to the commit that has them.
+
 ### The nightly build
 - The nightly and release builds read the hub's mutation count through the hub's own loader again. They had failed at that step since the hub split its mutation manifest into one file per target, and a test now runs the script on every pull request.
 
