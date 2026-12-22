@@ -98,6 +98,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get paletteRepository => 'Repository auf GitHub';
+
+  @override
+  String get paletteLightMode => 'Zum hellen Design wechseln';
+
+  @override
+  String get paletteDarkMode => 'Zum dunklen Design wechseln';
+
+  @override
+  String get paletteLanguage => 'Sprache';
+
+  @override
   String get underTheHood => 'Unter der Haube';
 
   @override
@@ -165,6 +177,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get neuronsDrawHere => 'Hier eine Ziffer zeichnen';
 
   @override
+  String get neuronsUndo => 'Rückgängig';
+
+  @override
   String get neuronsClear => 'Löschen';
 
   @override
@@ -191,11 +206,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String colonyIntro(int count) {
-    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen.';
+    return '$count Ameisen suchen Futter. Keine kennt die Karte. Jede riecht drei Stellen vor sich und legt beim Laufen Duft: einen auf dem Hinweg, einen anderen auf dem Heimweg. Der Duft verfliegt, also bleiben nur Wege, die oft begangen werden. Tippe ins Feld, um Futter abzulegen, oder zeichne den Ameisen Wände in den Weg; der Radierer nimmt sie wieder weg.';
   }
 
   @override
-  String get colonyFieldLabel => 'Das Ameisenfeld. Tippen legt Futter ab.';
+  String get colonyFieldLabel =>
+      'Das Ameisenfeld. Tippen legt Futter ab oder, mit Wand gewählt, eine Wand; Ziehen zeichnet Wände.';
 
   @override
   String get colonyRun => 'Starten';
@@ -205,6 +221,85 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get colonyReset => 'Neu beginnen';
+
+  @override
+  String get colonyMaze => 'Mit Mauern beginnen';
+
+  @override
+  String get colonySpeed => 'Tempo';
+
+  @override
+  String get colonyAnts => 'Ameisen';
+
+  @override
+  String get colonyTool => 'Was das Feld ablegt';
+
+  @override
+  String get colonyToolFood => 'Futter';
+
+  @override
+  String get colonyToolWall => 'Wand';
+
+  @override
+  String get colonyToolErase => 'Radierer';
+
+  @override
+  String get colonySave => 'Bild speichern';
+
+  @override
+  String get colonyTrails => 'Spuren';
+
+  @override
+  String get colonyScent => 'Duft verfliegt';
+
+  @override
+  String get colonyScentFast => 'schnell';
+
+  @override
+  String get colonyScentNormal => 'normal';
+
+  @override
+  String get colonyScentSlow => 'langsam';
+
+  @override
+  String get colonyLegendNest => 'Nest';
+
+  @override
+  String get colonyLegendFood => 'Futter';
+
+  @override
+  String get colonyLegendAnt => 'Ameise';
+
+  @override
+  String get colonyLegendCarrying => 'Ameise mit Futter';
+
+  @override
+  String get colonyLegendHomeTrail => 'Spur nach Hause';
+
+  @override
+  String get colonyLegendFoodTrail => 'Spur zum Futter';
+
+  @override
+  String get colonyLegendWall => 'Wand';
+
+  @override
+  String colonyRate(int steps, int count) {
+    return 'Futter im Nest je $steps Schritte; zuletzt $count';
+  }
+
+  @override
+  String keyShortcut(String key) {
+    return 'Tastenkürzel: $key';
+  }
+
+  @override
+  String get keyDelete => 'Entf';
+
+  @override
+  String get keySpace => 'Leertaste';
+
+  @override
+  String get shortcutsTitle => 'Tastenkürzel';
 
   @override
   String colonyDelivered(int count) {
@@ -236,6 +331,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsDocs => 'Dokumentation';
 
   @override
+  String get projectsCopyClone => 'git-clone-Befehl kopieren';
+
+  @override
   String get projectsSource => 'Quellcode';
 
   @override
@@ -257,7 +355,71 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsMoreHeading => 'Weitere Repositorys';
+
+  @override
+  String get projectsMoreIntro =>
+      'Alles andere, was ich offen baue, das größte zuerst. Suche nach einem Wort oder wähle eine Sprache, um die Liste einzugrenzen.';
+
+  @override
+  String get projectsFilterAll => 'Alle';
+
+  @override
+  String get projectsFilterLabel => 'Hauptsprache';
+
+  @override
+  String get projectsSearch => 'Repositorys durchsuchen';
+
+  @override
+  String get projectsSearchClear => 'Suche leeren';
+
+  @override
+  String projectsMoreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Repositorys',
+      one: '1 Repository',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get neuronsSample => 'Beispiel zeichnen';
+
+  @override
+  String get neuronsChallenge => 'Spiel: Zeichne, was verlangt wird';
+
+  @override
+  String neuronsChallengeAsk(int digit) {
+    return 'Zeichne eine $digit';
+  }
+
+  @override
+  String neuronsChallengeHit(int digit) {
+    return 'Das Netz liest deine $digit!';
+  }
+
+  @override
+  String neuronsChallengeScore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erkannt',
+      one: '1 erkannt',
+      zero: 'Noch keine erkannt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neuronsChallengeNext => 'Nächste Ziffer';
+
+  @override
+  String get neuronsChallengeSkip => 'Überspringen';
+
+  @override
+  String get neuronsChallengeStop => 'Spiel beenden';
 
   @override
   String get neuronsNothingYet => 'Noch nichts gezeichnet.';

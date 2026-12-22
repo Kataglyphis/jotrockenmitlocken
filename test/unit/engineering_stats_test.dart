@@ -64,6 +64,28 @@ void main() {
     expect(stats.languageShares(other: 'Other').last.language, 'CMake');
   });
 
+  test('more lists the repositories not featured, the most code first', () {
+    final EngineeringStats three = EngineeringStats.fromJson(<String, dynamic>{
+      'generatedAt': '2026-12-14T20:00:00Z',
+      'hub': <String, int>{'mutations': 0, 'testSuites': 0},
+      'languages': <String, int>{},
+      'repositories': <Map<String, dynamic>>[
+        _repo('Small', <String, int>{'Dart': 2}, 0, 0),
+        _repo('Shown', <String, int>{'Rust': 900}, 0, 0),
+        _repo('Big', <String, int>{'C++': 40, 'Shell': 5}, 0, 0),
+        _repo('Empty', <String, int>{}, 0, 0),
+      ],
+      'featured': <Map<String, String>>[
+        <String, String>{'repo': 'Shown'},
+      ],
+    });
+    expect(three.more.map((RepoStats r) => r.name), <String>[
+      'Big',
+      'Small',
+      'Empty',
+    ]);
+  });
+
   test('no code gives no bars', () {
     final EngineeringStats empty = EngineeringStats.fromJson(<String, dynamic>{
       'generatedAt': '2026-12-14T20:00:00Z',
@@ -140,4 +162,12 @@ void main() {
       expect(data.lengthInBytes, greaterThan(0), reason: f.image);
     }
   }, testOn: 'vm');
+
+  test('byte sizes read in the page\'s language, one decimal at most', () {
+    expect(formatBytes(4660000, 'de'), '4,7 MB');
+    expect(formatBytes(4660000, 'en'), '4.7 MB');
+    expect(formatBytes(999, 'en'), '999 B');
+    expect(formatBytes(12000, 'fr'), '12 kB');
+    expect(formatBytes(2500000000, 'en'), '2.5 GB');
+  });
 }

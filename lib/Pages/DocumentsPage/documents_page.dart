@@ -6,6 +6,34 @@ import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
+/// The CV in two languages and both theses, for this page and the command palette.
+List<File> siteDocuments(AppLocalizations l10n) => <File>[
+  File(
+    baseDir: 'assets/documents/cv/',
+    title: 'CV_Jonas_Heinle_german.pdf',
+    label: l10n.cvGerman,
+    additionalInfo: 'PDF, 47 KB',
+  ),
+  File(
+    baseDir: 'assets/documents/cv/',
+    title: 'CV_Jonas_Heinle_english.pdf',
+    label: l10n.cvEnglish,
+    additionalInfo: 'PDF, 46 KB',
+  ),
+  File(
+    baseDir: 'assets/documents/thesis/',
+    title: 'Master_Thesis.pdf',
+    label: l10n.masterThesis,
+    additionalInfo: '${l10n.masterThesisTitle}\nPDF, 47 MB',
+  ),
+  File(
+    baseDir: 'assets/documents/thesis/',
+    title: 'Bachelor_Thesis.pdf',
+    label: l10n.bachelorThesis,
+    additionalInfo: '${l10n.bachelorThesisTitle}\nPDF, 33 MB',
+  ),
+];
+
 /// The CV in two languages and both theses, to open or download.
 class DocumentPage extends StatelessWidget {
   const DocumentPage({
@@ -25,34 +53,7 @@ class DocumentPage extends StatelessWidget {
       footer: footer,
       title: l10n.documents,
       intro: l10n.documentsIntro,
-      builder: (_, _) => FileTable(
-        docs: <File>[
-          File(
-            baseDir: 'assets/documents/cv/',
-            title: 'CV_Jonas_Heinle_german.pdf',
-            label: l10n.cvGerman,
-            additionalInfo: 'PDF, 47 KB',
-          ),
-          File(
-            baseDir: 'assets/documents/cv/',
-            title: 'CV_Jonas_Heinle_english.pdf',
-            label: l10n.cvEnglish,
-            additionalInfo: 'PDF, 46 KB',
-          ),
-          File(
-            baseDir: 'assets/documents/thesis/',
-            title: 'Master_Thesis.pdf',
-            label: l10n.masterThesis,
-            additionalInfo: '${l10n.masterThesisTitle}\nPDF, 47 MB',
-          ),
-          File(
-            baseDir: 'assets/documents/thesis/',
-            title: 'Bachelor_Thesis.pdf',
-            label: l10n.bachelorThesis,
-            additionalInfo: '${l10n.bachelorThesisTitle}\nPDF, 33 MB',
-          ),
-        ],
-      ),
+      builder: (_, _) => FileTable(docs: siteDocuments(l10n)),
     );
   }
 }

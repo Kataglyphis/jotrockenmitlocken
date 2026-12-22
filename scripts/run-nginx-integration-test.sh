@@ -16,6 +16,7 @@ if [ ! -f "${BUILD_DIR}/index.html" ]; then
   bash "${KATAGLYPHIS_REPO_ROOT}/scripts/setup-sqlite3-wasm.sh"
   (cd "${KATAGLYPHIS_REPO_ROOT}" && flutter_build_web --wasm --no-web-resources-cdn)
   python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/fetch-fallback-fonts.py)" --dest "${BUILD_DIR}/fallback-fonts"
+  python3 "${KATAGLYPHIS_REPO_ROOT}/scripts/subset-web-fonts.py" "${BUILD_DIR}" "${KATAGLYPHIS_REPO_ROOT}"
 fi
 
 # No CSP host to require; the shell, the local engine and the fallback fonts checked; the harness and its teardown are ANTfrastructure's.

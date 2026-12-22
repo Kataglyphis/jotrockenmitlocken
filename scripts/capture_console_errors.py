@@ -19,6 +19,7 @@ ROUTES = [
     "/games",
     "/blockEntries",
     "/sqliteTest",
+    "/spacemitK3",
     "/aiBlog",
     "/rendering",
     "/imprint",

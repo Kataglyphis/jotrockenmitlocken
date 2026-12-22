@@ -8,6 +8,7 @@ import 'package:anthology/Pages/Home/default_home_config.dart';
 import 'package:anthology/Pages/blog_dependent_screen_configurations.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_settings.dart';
+import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
@@ -19,12 +20,15 @@ import 'package:anthology/user_settings.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:jotrockenmitlocken/CommandPalette/site_commands.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
+import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configurations.dart';
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
 import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:anthology/kataglyphis_profile.dart';
 import 'package:jotrockenmitlocken/project_license.dart';
+import 'package:anthology/Theme/editorial_theme.dart';
 
 /// Everything read off the asset bundle before the first frame: the shared three and the media reviews.
 typedef SettingsLoadResult = (
@@ -73,31 +77,40 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
-      overlayBuilder: (BuildContext context, Widget child, GoRouter router) =>
-          CommandPalette(
-            commands: (BuildContext context) {
-              final attributes = AppAttributesScope.maybeOf(context);
-              final screens = attributes?.screenConfigurations;
-              return siteCommands(
-                context,
-                router: router,
-                blogEntries: screens is BlogDependentScreenConfigurations
-                    ? screens.getBlogPagesConfig()
-                    : const <BlogPageConfig>[],
-                socialLinks:
-                    attributes?.userSettings.socialMediaLinksConfig ??
-                    const <String, ExternalLinkConfig>{},
-              );
-            },
-            texts: (BuildContext context) {
-              final AppLocalizations l10n = AppLocalizations.of(context)!;
-              return PaletteTexts(
-                hint: l10n.paletteHint,
-                noMatch: l10n.paletteNoMatch,
-              );
-            },
-            child: child,
-          ),
+      themeBuilder: editorialTheme,
+      // The device's light or dark, like the loading screen before it (web/css), so the page does not flip.
+      initialThemeMode: ThemeMode.system,
+      overlayBuilder: (BuildContext context, Widget child, GoRouter router) {
+        // Read early, so the palette lists the repositories the first time it opens.
+        loadEngineeringStats().ignore();
+        return CommandPalette(
+          commands: (BuildContext context) {
+            final attributes = AppAttributesScope.maybeOf(context);
+            final screens = attributes?.screenConfigurations;
+            return siteCommands(
+              context,
+              router: router,
+              blogEntries: screens is BlogDependentScreenConfigurations
+                  ? screens.getBlogPagesConfig()
+                  : const <BlogPageConfig>[],
+              socialLinks:
+                  attributes?.userSettings.socialMediaLinksConfig ??
+                  const <String, ExternalLinkConfig>{},
+              repositories:
+                  loadedEngineeringStats?.repositories ?? const <RepoStats>[],
+              switches: _switches(attributes),
+            );
+          },
+          texts: (BuildContext context) {
+            final AppLocalizations l10n = AppLocalizations.of(context)!;
+            return PaletteTexts(
+              hint: l10n.paletteHint,
+              noMatch: l10n.paletteNoMatch,
+            );
+          },
+          child: child,
+        );
+      },
       appLocalizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
       ],
@@ -131,4 +144,19 @@ class App extends StatelessWidget {
           },
     );
   }
+}
+
+/// The shell's theme and language switches for the palette, once the shell has handed them over.
+PaletteSwitches? _switches(AppAttributes? attributes) {
+  final void Function(bool)? brightness = attributes?.handleBrightnessChange;
+  final void Function(int)? language = attributes?.handleLanguageSelect;
+  if (attributes == null || brightness == null || language == null) {
+    return null;
+  }
+  return (
+    useLightMode: attributes.useLightMode,
+    setLightMode: brightness,
+    languages: attributes.appSettings.supportedLocales ?? const <String>[],
+    setLanguage: language,
+  );
 }

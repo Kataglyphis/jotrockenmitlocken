@@ -10,3 +10,6 @@
 *.psm1  text eol=crlf
 *.cmd   text eol=crlf
 *.bat   text eol=crlf
+
+# Git for Windows writes a PDF into a patch as plain text, and the patched-in "PDF" is then no PDF.
+*.pdf   binary

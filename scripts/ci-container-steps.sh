@@ -44,9 +44,14 @@ fetch_fallback_fonts() {
   python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/fetch-fallback-fonts.py)"     --dest "${KATAGLYPHIS_REPO_ROOT}/build/web/fallback-fonts"
 }
 
+# Every declared font loads before the first frame; Roboto keeps only what the site can show (about 600 KB less).
+subset_web_fonts() {
+  python3 "${KATAGLYPHIS_REPO_ROOT}/scripts/subset-web-fonts.py" "${KATAGLYPHIS_REPO_ROOT}/build/web" "${KATAGLYPHIS_REPO_ROOT}"
+}
+
 # Browsers keep .js and .wasm for a year (web/.htaccess), so each build needs new addresses.
 version_web_build() {
-  python3 "${KATAGLYPHIS_REPO_ROOT}/scripts/version-web-build.py" "${KATAGLYPHIS_REPO_ROOT}/build/web"
+  python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/version-web-build.py)" "${KATAGLYPHIS_REPO_ROOT}/build/web"
 }
 
 phase_build_web_wasm() {
@@ -56,6 +61,7 @@ phase_build_web_wasm() {
   # Every engine file from this site, none from Google's CDN (owner, 2026-10-21).
   flutter_build_web --wasm --no-web-resources-cdn
   fetch_fallback_fonts
+  subset_web_fonts
   version_web_build
 }
 
@@ -66,6 +72,7 @@ phase_build_web_canvaskit() {
   fetch_sqlite3_wasm
   flutter_build_web --no-web-resources-cdn
   fetch_fallback_fonts
+  subset_web_fonts
   version_web_build
 }
 

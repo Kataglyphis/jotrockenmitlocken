@@ -97,14 +97,14 @@ Without Flutter on the host, run a step in the image:
 | What is behind | `bash scripts/renovate-local.sh` | host |
 
 - Turn on the hooks once per clone:
-  `git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks`.
+  `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"`.
 - After any code change, `bash scripts/run-dart-checks.sh` must pass with zero findings: CI runs it with
   zero tolerance, and a failure blocks the deploy.
 - Before a commit, the HTTP smoke test and the browser console test must both exit 0.
 - Program: `jotrockenmitlocken`, the web app.
 - Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `release.yml`, `lint-gates.yml`,
   `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`,
-  `submodule-pins.yml`, `renovate-entrypoint.yml`.
+  `submodule-pins.yml`, `renovate-entrypoint.yml`. Two run on a timer: `nightly.yml` and `codeql.yml`.
 
 ## 6. Docs owned by this repo
 

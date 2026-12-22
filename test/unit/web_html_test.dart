@@ -165,7 +165,7 @@ void main() {
     });
 
     test('the bootstrap has the line the versioning step extends', () async {
-      // scripts/version-web-build.py adds the versioned engine folder after it.
+      // The hub's version-web-build.py adds the versioned engine folder after it.
       expect(
         await File('web/flutter_bootstrap.js').readAsString(),
         contains('    fontFallbackBaseUrl: "fallback-fonts/",\n'),
