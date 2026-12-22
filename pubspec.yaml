@@ -65,6 +65,7 @@ flutter:
   assets:
     # Filled at build time by sync-webdav-content.sh; a .gitkeep keeps each empty declared dir from failing the gate.
     - assets/documents/
+    - assets/documents/blog/spacemitK3/
     - assets/documents/books/
     - assets/documents/games/
     - assets/documents/thesis/

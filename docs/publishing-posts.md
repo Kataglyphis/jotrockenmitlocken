@@ -26,8 +26,8 @@ PDF or to presentation slides.
 ## Content
 
 All source code is open source, free to use and ready to go. The website data is separate from its
-view (MVC best practice): this repo has only the dummy entries, not my blog posts, which are my
-intellectual property.
+view (MVC best practice): this repo has the dummy entries and the posts I publish here. My other
+content is my intellectual property and stays private.
 
 The `assets` directory holds every file the app includes (fonts and the shared images come from
 the ANThology package):
@@ -87,6 +87,9 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 	},
 ```
 
+- Give each post its own directory, `assets/documents/blog/<post>/`. List it in `pubspec.yaml`.
+- Commit its Markdown, pictures and downloads with the entry. Pull requests build without WebDAV, and
+  `test/bootstrap_settings_test.dart` fails when a listed post is missing.
 - Every file an entry names must be bundled with the app. Flutter bundles only the files directly
   in a directory listed under `flutter: assets:` in `pubspec.yaml`, and the example's
   `assets/documents/blog/` and `assets/images/aiBlog/` are no longer listed (they moved into
