@@ -203,18 +203,6 @@ abstract class AppLocalizations {
   /// **'CV and documents'**
   String get homeDocuments;
 
-  /// No description provided for @homeEntriesHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'From the blog'**
-  String get homeEntriesHeading;
-
-  /// No description provided for @homeSourceCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Source code'**
-  String get homeSourceCode;
-
   /// No description provided for @homeSkyCaption.
   ///
   /// In en, this message translates to:
