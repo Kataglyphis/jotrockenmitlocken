@@ -1,6 +1,6 @@
 # A cat camera on RISC-V
 
-My cat camera runs on a RISC-V chip, the SpacemiT K3. It reads a USB webcam, looks for cats with a neural network and streams the picture to a browser. One detection takes 0.6 seconds. That is faster than a Raspberry Pi 4 and half the speed of a Raspberry Pi 5, with half of the chip's cores still unused.
+My cat camera runs on a RISC-V chip, the SpacemiT K3. It reads a USB webcam, looks for cats with a neural network and streams the picture to a browser. One detection takes 0.6 seconds with my default setting, and 0.3 seconds with more threads. The faster setting is about as fast as a Raspberry Pi 5. The chip's AI cores could bring it down to 0.1 seconds, but the camera does not use them yet.
 
 The camera is called ObservANT. It is part of my open-source project [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT). This post shows what the chip offers, what the software needed and how fast it is.
 
@@ -17,7 +17,7 @@ Two names are easy to mix up. The K3 is the whole chip, and the [X100](https://w
 | L1 cache per core | 64 KB + 64 KB | 32 KB + 32 KB |
 | L2 cache per cluster | 4 MB | 1 MB, plus 1.5 MB scratchpad |
 | Hypervisor extension | Yes | No |
-| In OmniAccelerANT | Runs everything | Not used yet |
+| In OmniAccelerANT | Runs everything | Measured, not used yet |
 
 For software, the most important word in the datasheet is RVA23. It is a RISC-V profile, a fixed list of features that a chip must have, and vectors are on that list. A Linux distribution that targets RVA23 can rely on a vector unit.
 
@@ -57,9 +57,9 @@ The board needed little setup: access rights for the webcam, and open ports in t
 
 ![Bar chart of one detection: Raspberry Pi 5 0.3 s, SpacemiT K3 0.6 s, Raspberry Pi 4 0.9 s, Raspberry Pi 3 B 2 s](detection-time.webp)
 
-All of these boards run the model on their general-purpose cores. For a cat camera, 0.6 seconds is enough, because a cat usually stays longer than that.
+All of these boards run the model on their general-purpose cores, and each one gives it two threads. That is my default setting. For a cat camera, 0.6 seconds is enough, because a cat usually stays longer than that.
 
-I also compared two models inside the service. The Pi 5 is 1.7 to 1.8 times as fast with both:
+I also compared two models inside the service, again with two threads. The Pi 5 is 1.7 to 1.8 times as fast with both:
 
 | One model run | SpacemiT K3 | Raspberry Pi 5 |
 | --- | --- | --- |
@@ -68,7 +68,28 @@ I also compared two models inside the service. The Pi 5 is 1.7 to 1.8 times as f
 
 YOLO26n is faster, but it carries the AGPL licence. That is why I use DEIM-D-FINE-N.
 
-Waiting for a cat costs little. A viewer costs more, because the service encodes the video once for each viewer:
+### Is that a fair comparison?
+
+Only partly. Every board runs the same program, the same model and the same number of threads. But a Pi 5 has four cores, and the K3 has eight X100 cores. Two threads leave most of the K3 idle. So I also measured the K3 with more threads:
+
+| DEIM-D-FINE-N in the service | Two threads | Best setting |
+| --- | --- | --- |
+| SpacemiT K3 | 597 ms | 281 ms with seven threads |
+| Raspberry Pi 5 | 332 ms | 332 ms with two threads |
+
+With equal threads the Pi 5 is 1.8 times as fast. With the best setting of each, the two boards are about level: the K3 is slightly ahead, but it needs almost all its X100 cores for that. On the Pi 5, four threads were no faster than two. The K3 values are new, so its 597 ms differ a little from the 592 ms above. I did not measure the Pi 5 again.
+
+Two things are still open. The software is not equally tuned: my RISC-V build of ONNX Runtime uses faster convolution code, and the same option for Arm is off by default. I have not tried it yet, so the Pi 5 may still get faster. I also did not compare power or price.
+
+### What the AI cores can do
+
+![Bar chart of one model run with eight threads: X100 232 ms, A100 204 ms, A100 with 16-bit numbers 100 ms](ai-cores.webp)
+
+The A100 cores are 2.3 times as fast as the X100 cores, if the model uses 16-bit numbers. On my test photo it gives the same detections as before. This is a benchmark of the model alone, and it needs SpacemiT's own version of ONNX Runtime. My version runs on the A100 cores too, but it knows nothing about their AI instructions and needs 719 ms.
+
+### What waiting and watching cost
+
+Waiting for a cat costs little. A viewer costs more, because the service encodes the video once for each viewer. This table compares my setups, not only the chips: the K3 has a USB webcam, and the Pi 5 boards have Raspberry Pi cameras.
 
 | Load of the service | SpacemiT K3 | Raspberry Pi 5 |
 | --- | --- | --- |
@@ -78,14 +99,14 @@ Waiting for a cat costs little. A viewer costs more, because the service encodes
 
 ## What comes next
 
-- **Use the A100 cores.** The open question is how fast the same model runs on the AI cores, against 592 ms on the X100 cores. SpacemiT has its own ONNX Runtime build for them, and I still have to bring it together with mine.
+- **Use the A100 cores in the camera.** SpacemiT's software for them works only with its own ONNX Runtime build, and my images ship mine. That should change: SpacemiT [says in its source code](https://github.com/spacemit-com/onnxruntime/commit/ce7a3f633390fe1b852d897cb538fb813a2c59f1) that the next version loads into a normal ONNX Runtime 1.31.1 as a plug-in. My build is set to the same version. The cores also need a long test first, because another owner of this board [reports stalls](https://github.com/spacemit-com/linux-6.18/issues/17) under full load.
 - **Use the video unit.** The K3 can encode 4K video in hardware. That could take the largest cost of a viewer off the CPU.
 - **Fix 4-bit models.** ONNX Runtime 1.31 crashes on them in its vector code. I have seen this in the QEMU emulator, but not checked it on the chip yet.
 - **Build the package automatically.** GitHub offers no riscv64 runner, so I still build the package for the K3 by hand.
 
 ## Sources
 
-The timings of my boards come from the OmniAccelerANT documentation. The two tables under "How fast it is" were measured on 14 October 2026.
+The timings of my boards come from the OmniAccelerANT documentation. The Raspberry Pi values, the comparison of two models and the load of the service are from 14 October 2026. I measured the K3 with more threads and its AI cores on 22 December 2026.
 
 - [X100 core](https://www.spacemit.com/products/ai-compute-core/x100) and [K3 chip](https://www.spacemit.com/products/keystone/k3), SpacemiT
 - [K3 datasheet V1.12](https://github.com/spacemit-com/docs-chip/blob/main/en/key_stone/k3/k3_docs/k3_ds.md), SpacemiT
