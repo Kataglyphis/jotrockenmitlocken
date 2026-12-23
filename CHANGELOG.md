@@ -5,7 +5,8 @@
 ### The K3 post is about AI on RISC-V
 - The post about the SpacemiT K3 has a new title and starts with all key measurements of both jobs: computer vision and a
   language model as an agent. The camera is one chapter now, not the topic.
-- Two photos show the real board, its webcam and its box.
+- Two photos show the real board, its webcam and its box, and the preview picture shows the board too.
+- The post shows power in watts, no longer energy in joules, and the wait for the model's first word.
 - A new chapter shows what the chip's AI cores could reach, with SpacemiT's own results. It explains SpacemiT's new
   plugin for ONNX Runtime and shows how much faster it makes my detector, with a new CSV file. The slides have the same new start.
 

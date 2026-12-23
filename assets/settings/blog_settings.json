@@ -7,7 +7,7 @@
 		"imageDir":"assets/documents/blog/spacemitK3",
 		"githubRepo":"OmniAccelerANT",
 		"fileTitle": "SpacemiT-K3-Slides.pdf",
-		"fileAdditionalInfo": "Slides, ~1.5MB English",
+		"fileAdditionalInfo": "Slides, ~1.4MB English",
 		"fileBaseDir": "assets/documents/blog/spacemitK3/",
 		"lastModified":"22.12.2026",
 		"landingPageEntryImagePath": "assets/documents/blog/spacemitK3/title.webp",
@@ -15,7 +15,7 @@
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"SpacemiT-K3-Slides.pdf",
-				"additionalInfo": "Slides, ~1.5MB English"
+				"additionalInfo": "Slides, ~1.4MB English"
 			},
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
@@ -36,6 +36,11 @@
 				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"k3-llm-agent.csv",
 				"additionalInfo": "Language models: questions to my camera, with all answers"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-llm-agent-scratch-memory.csv",
+				"additionalInfo": "Language model: the same questions with and without the fast memory"
 			},
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",

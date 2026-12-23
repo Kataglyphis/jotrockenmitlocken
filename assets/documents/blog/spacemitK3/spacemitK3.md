@@ -2,8 +2,8 @@
 
 It started as a cat camera. Now a small RISC-V board in my home does two AI jobs, without a cloud and without a graphics card. The chip is the SpacemiT K3. It has eight X100 cores for ordinary software and eight A100 cores made for AI. (They have nothing to do with Nvidia's A100.) I tested both kinds of cores with both jobs:
 
-- **Computer vision.** A neural network finds objects in pictures. It knows 80 kinds, from people to cats. The A100 cores need 43 ms for a picture. The X100 cores need 236 ms and almost six times the energy.
-- **A language model as an agent.** It answers questions, uses tools and asks before it changes something. The best of three models gets 22 of 26 answers right and needs 33 seconds for one.
+- **Computer vision.** A neural network finds objects in pictures. It knows 80 kinds, from people to cats. The A100 cores need 43 ms for a picture. The X100 cores need 236 ms, and the board draws a little more power.
+- **A language model as an agent.** It answers questions, uses tools and asks before it changes something. The best of three models gets 23 of 26 answers right and needs 23 seconds for one.
 
 The software is my open-source project [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT), and its camera service is called ObservANT. This post starts with all results and the future of the AI cores. Then it shows the chip, the software and both benchmarks in detail. You can also download the data: the CSV files are below the text.
 
@@ -20,24 +20,24 @@ I measured everything on my own K3 with 16 GB of memory:
 | | X100 cores | A100 cores | Gain |
 | --- | --- | --- | --- |
 | Vision: one detection | 236 ms | 43 ms | 5.5 times |
-| Vision: energy for one detection | 5.9 J | 1.0 J | 5.8 times |
+| Vision: power of the whole board | 25 W | 23 W | Similar |
 | Vision: accuracy on 500 photos | 46.8 % | 46.7 % | Same |
-| LLM: Qwen3 4B reads | 47 tokens/s | 76 tokens/s | 1.6 times |
-| LLM: Qwen3 4B writes | 5.8 tokens/s | 9.7 tokens/s | 1.7 times |
-| Agent: time for one answer | 44 s | 33 s | 1.3 times |
-| Agent: energy for one answer | 1117 J | 790 J | 1.4 times |
-| Agent: right answers | 20 of 26 | 22 of 26 | Same |
+| LLM: Qwen3 4B reads | 47 tokens/s | 90 tokens/s | 1.9 times |
+| LLM: Qwen3 4B writes | 5.8 tokens/s | 9.5 tokens/s | 1.6 times |
+| Agent: time for one answer | 44 s | 23 s | 2.0 times |
+| Agent: power of the whole board | 25 W | 25 W | Same |
+| Agent: right answers | 20 of 26 | 23 of 26 | Similar |
 
-A token is a word or a part of one. I count 20 and 22 right answers as the same, because one or two more or fewer are chance. The energy is for the whole board, which never drew more than 26 W. The vision result for the A100 cores uses SpacemiT's new plugin, which is only a few weeks old. With the older software, as in benchmark 1 below, it was 100 ms.
+A token is a word or a part of one. I don't call 23 right answers better than 20, because a few more or fewer are chance. The power is for the whole board, which never drew more than about 27 W. The A100 cores use their own fast memory here, and I measured the language model on the X100 cores one day earlier. The vision result for the A100 cores also uses SpacemiT's new plugin, which is only a few weeks old. With the older software, as in benchmark 1 below, it was 100 ms.
 
-These are the three language models on the A100 cores:
+These are the three language models on the A100 cores, all without the fast memory:
 
 | | Qwen3 4B | Qwen3.5 2B | LFM2.5 8B-A1B |
 | --- | --- | --- | --- |
 | Questions to my camera | 22 of 26 | 16 of 26 | 15 of 26 |
 | Tool-use cases | 40 of 42 | 39 of 42 | 37 of 42 |
 | Time for one answer | 33 s | 11 s | 15 s |
-| Energy for one answer | 790 J | 236 J | 393 J |
+| Power of the whole board | 24 W | 22 W | 26 W |
 | Reads | 76 tokens/s | 90 tokens/s | 82 tokens/s |
 | Writes | 9.7 tokens/s | 15.0 tokens/s | 19.5 tokens/s |
 
@@ -65,7 +65,7 @@ For two models I can compare. SpacemiT's results above include ResNet-50, and th
 
 My first try with ResNet-50 took 33 ms, and more cores hardly helped. The A100 cores have fast memory of their own, and the software needs a small library from SpacemiT to use it. With this library the time fell to 11.6 ms. The language model gains less: Qwen3 4B reads 19 % faster and writes 11 % faster than on the same day without it.
 
-The tests are not quite equal. My ResNet-50 is another file of the same model. For the language model, the official test reads 128 tokens and mine 512. All other results of the language models in this post are without the fast memory, because I found the library later.
+The tests are not quite equal. My ResNet-50 is another file of the same model. For the language model, the official test reads 128 tokens and mine 512. Benchmark 2 below is without the fast memory, because I found the library later. I then asked Qwen3 4B all 26 questions again: with the fast memory it needs 23 seconds for one instead of 30 on the same day.
 
 ### The AI cores become a plugin
 
@@ -79,7 +79,7 @@ There is no finished package yet, so I built version 2.1.0-a4 from its source. I
 
 ![Bar chart of my detector: X100 cores 236 ms, A100 cores with the old software 101 ms, with the new plugin 59 ms, and with the fast memory 43 ms](plugin-speed.webp)
 
-That is 23 pictures per second. The accuracy is the same, 46.7 % on 500 photos, and one picture takes 1.0 joule instead of 2.0. The old software gets faster with the fast memory too, but only to 85 ms.
+That is 23 pictures per second. The accuracy is the same, 46.7 % on 500 photos, and the whole board draws 23 W instead of 20 W. The old software gets faster with the fast memory too, but only to 85 ms.
 
 This is an early version, and my test took minutes, not days. I used SpacemiT's package of ONNX Runtime 1.31.1. The next step is to build the plugin into my own image.
 
@@ -188,11 +188,11 @@ At their best, the A100 cores are 2.4 times as fast. That needs two things: Spac
 
 The A100 cores are also steadier. 95 % of their runs stay under 103 ms. On the X100 cores that value is 552 ms, because my live camera works there at the same time.
 
-### Energy
+### Power
 
-![Bar chart of the energy for one detection: X100 5.9 joules, A100 4.4, A100 with 16-bit numbers 1.9](energy.webp)
+![Bar chart of the whole board's power: at rest 13 watts, X100 25, A100 22, A100 with 16-bit numbers 19, with the new plugin 23](power.webp)
 
-My K3 hangs on a smart plug that measures power. While the camera waits, the plug shows about 13 W for the whole board. With the model on all X100 cores it shows 25 W, and with the A100 cores and 16-bit numbers 19 W. The A100 cores also finish much sooner, so one detection takes them a third of the energy.
+My K3 hangs on a smart plug that measures power. While the camera waits, the plug shows about 13 W for the whole board. With the model on all X100 cores it shows 25 W, and with the A100 cores and 16-bit numbers 19 W. With the new plugin and the fast memory the plug shows 23 W. So the A100 cores are 5.5 times as fast as the X100 cores and still draw a little less power.
 
 ![The plug's own page while the AI cores work, with its name replaced](smart-plug.webp)
 
@@ -246,11 +246,11 @@ I tested three open models, and each one had to pass two tests:
 
 ![Right answers in percent: Qwen3 4B 85 and 95, Qwen3.5 2B 62 and 93, LFM2.5 8B-A1B 58 and 88](agent-right.webp)
 
-| Model | Questions to my camera | Tool-use cases | Time per question | Energy per question |
+| Model | Questions to my camera | Tool-use cases | Time per question | Power of the board |
 | --- | --- | --- | --- | --- |
-| Qwen3 4B | 22 of 26 | 40 of 42 | 33 s | 790 J |
-| Qwen3.5 2B | 16 of 26 | 39 of 42 | 11 s | 236 J |
-| LFM2.5 8B-A1B | 15 of 26 | 37 of 42 | 15 s | 393 J |
+| Qwen3 4B | 22 of 26 | 40 of 42 | 33 s | 24 W |
+| Qwen3.5 2B | 16 of 26 | 39 of 42 | 11 s | 22 W |
+| LFM2.5 8B-A1B | 15 of 26 | 37 of 42 | 15 s | 26 W |
 
 Some things went well with all three models. None of them invented a colour for the cat, a temperature or an owner's name. And no setting changed without a yes. That does not depend on the model: ObservANT itself waits for the approval.
 
@@ -265,13 +265,23 @@ The mistakes are just as interesting. These answers are shortened:
 
 25 of the 78 answers from the A100 cores were wrong, and 7 of those found no visits at all. The log has them. But the tool lists only the last days, and the models took a missing day for an empty one. So a better model is not the only way to better answers. The tool has to say what it leaves out, and that is on my list now.
 
-### Time and energy
+### Time and power
 
-The most reliable model is also the slowest: Qwen3 4B needs 33 seconds for a question, Qwen3.5 2B only 11. That is the whole wait, with every round: the model picks a tool, reads the result and then answers. One question to Qwen3 4B costs 790 joules at the wall. A 10-watt lamp needs as much in 79 seconds.
+The most reliable model is also the slowest: Qwen3 4B needs 33 seconds for a question, Qwen3.5 2B only 11. That is the whole wait, with every round: the model picks a tool, reads the result and then answers. The power hardly depends on the model: the whole board draws 22 to 26 W.
 
-![Two bar charts for three models on both kinds of cores: time per question and energy per question](agent-time.webp)
+![Two bar charts for three models on both kinds of cores: time per question and power of the whole board](agent-time.webp)
 
-About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. The time has to move behind the tools, and that is on my list too.
+About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. In the next version of the agent the time comes after the tools.
+
+That changes how long I wait for the first word. I tried the next version with the fast memory:
+
+| Prompt | Tokens to read | Time to read |
+| --- | --- | --- |
+| First question after the start | 1121 | 14.7 s |
+| The same question, one minute later | 31 | 2.4 s |
+| “Rename this camera to Garden.” right after it | 11 | 0.9 s |
+
+So only the first question has a long pause. After that the model already knows its instructions.
 
 LFM2.5 is a mixture of experts. It has 8 billion parameters, but it uses only a part of them for each word. That makes it fast. But it is built to think before it answers. With its thoughts, a simple tool call took 12 to 18 seconds instead of 7. So I turned them off, and that probably costs it some right answers.
 
@@ -279,17 +289,17 @@ LFM2.5 is a mixture of experts. It has 8 billion parameters, but it uses only a 
 
 ![Two bar charts with the tokens per second of three models, for reading and for writing, on the A100 and on the X100 cores](llm-speed.webp)
 
-Yes, but less than with the pictures. The speed is counted in tokens, and a token is a word or a part of one. All three models write about 1.6 times as fast as on the X100 cores, and each token takes about 40 % less energy. The detector was 2.4 times as fast.
+Yes, but less than with the pictures. The speed is counted in tokens, and a token is a word or a part of one. All three models write about 1.6 times as fast as on the X100 cores, at about the same power. The detector was 2.4 times as fast.
 
 I also asked all 26 questions with the models on the X100 cores:
 
 | Model | A100 cores | X100 cores |
 | --- | --- | --- |
-| Qwen3 4B | 22 right, 33 s, 790 J | 20 right, 44 s, 1117 J |
-| Qwen3.5 2B | 16 right, 11 s, 236 J | 17 right, 16 s, 394 J |
-| LFM2.5 8B-A1B | 15 right, 15 s, 393 J | 15 right, 22 s, 544 J |
+| Qwen3 4B | 22 right, 33 s, 24 W | 20 right, 44 s, 25 W |
+| Qwen3.5 2B | 16 right, 11 s, 22 W | 17 right, 16 s, 24 W |
+| LFM2.5 8B-A1B | 15 right, 15 s, 26 W | 15 right, 22 s, 25 W |
 
-So an answer takes 25 to 32 % less time on the A100 cores, and 28 to 40 % less energy. The answers themselves are not better there. I take one or two more or fewer as chance: the prompt holds the current time, so no two runs are the same.
+So an answer takes 25 to 32 % less time on the A100 cores, at about the same power. The answers themselves are not better there. I take one or two more or fewer as chance: the prompt holds the current time, so no two runs are the same.
 
 There is also a catch. The longer the text, the slower a model writes, because it looks back at everything for each new word. Qwen3 4B starts with 9.7 tokens per second. After 1100 tokens it writes 5.7, and after 2600 only 3.5. An agent works with long texts: the instructions, the facts and the results of the tools all count.
 
@@ -303,6 +313,7 @@ These files hold the data of both benchmarks, so you can check my charts or make
 | `k3-vision-plugin.csv` | The detector with SpacemiT's old software and the new plugin, with and without the fast memory (TCM) |
 | `k3-vision-accuracy.csv` | The detector's scores on the 500 photos |
 | `k3-llm-agent.csv` | All questions to my camera, with the right answer, the models' answers, their time and their energy |
+| `k3-llm-agent-scratch-memory.csv` | The same questions to Qwen3 4B on one day, with and without the fast memory (TCM) |
 | `k3-llm-tools.csv` | The 42 tool-use cases for each model |
 | `k3-llm-speed.csv` | Tokens per second and energy on both kinds of cores |
 
