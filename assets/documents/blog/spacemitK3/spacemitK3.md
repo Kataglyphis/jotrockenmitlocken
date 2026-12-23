@@ -81,7 +81,7 @@ There is no finished package yet, so I built version 2.1.0-a4 from its source. I
 
 That is 23 pictures per second. The accuracy is the same, 46.7 % on 500 photos, and the whole board draws 23 W instead of 20 W. The old software gets faster with the fast memory too, but only to 85 ms.
 
-This is an early version, and my test took minutes, not days. I used SpacemiT's package of ONNX Runtime 1.31.1. The next step is to build the plugin into my own image.
+This is an early version, and my test took minutes, not days. I measured it with SpacemiT's package of ONNX Runtime 1.31.1. Then I tried the ONNX Runtime from my own image: it needs the same 42 ms and finds exactly the same boxes. The next step is to ship the plugin in this image.
 
 ### What this board could do next
 
@@ -323,11 +323,20 @@ The scripts are in [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerAN
 
 - **Bring the agent to my real camera.** It comes with the next release of OmniAccelerANT.
 - **Make the agent faster and better.** The current time has to stand after the tools, and the list of visits has to say which days it leaves out.
-- **Ship the plugin for the A100 cores.** It works on my board. Now my image needs it, and the cores need a long test. Then the camera can use them.
-- **Use the scratch memory of the A100 cores.** They have fast memory of their own. In a first speed test Qwen3 4B read 19 % faster with it. The agent has not used it yet, and it works with long texts.
-- **Use the video unit.** The K3 can encode 4K video in hardware. That could take the largest cost of a viewer off the CPU.
+- **Ship the plugin for the A100 cores.** It runs with the ONNX Runtime from my image. Now the image has to bring it along, and ObservANT needs a setting for it.
 - **Fix 4-bit models in ONNX Runtime.** Version 1.31 crashes on them in its vector code. I have seen this in the QEMU emulator, but not checked it on the chip yet. The language models in this post run in llama.cpp, so they are not affected.
 - **Build the package automatically.** GitHub offers no riscv64 runner, so I still build the package for the K3 by hand.
+
+## Future work: interesting to investigate
+
+My numbers are the best I have measured so far, not the maximum of this chip. I have measured none of these ideas yet:
+
+- **An 8-bit detector.** My detector uses 16-bit numbers on the A100 cores. Smaller ones could be faster than 43 ms, if the accuracy survives.
+- **16-bit numbers on the X100 cores.** ONNX Runtime has a switch for it, but it is off in my build.
+- **Both halves of the chip together.** The camera could stay on the X100 cores while the models run on the A100 cores.
+- **The video unit.** The K3 can encode 4K video in hardware. That could take the largest cost of a viewer off the CPU.
+- **Shorter texts for the agent.** The longer the text, the slower the model writes.
+- **A whole day at full load.** My tests took minutes. This one comes first, because a camera runs day and night.
 
 ## Sources
 
