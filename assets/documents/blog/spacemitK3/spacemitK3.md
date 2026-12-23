@@ -5,6 +5,8 @@ It started as a cat camera. Now a small RISC-V board in my home does two AI jobs
 - **Computer vision.** A neural network finds objects in pictures. It knows 80 kinds, from people to cats. The A100 cores need 43 ms for a picture. The X100 cores need 236 ms, and the board draws a little more power.
 - **A language model as an agent.** It answers questions, uses tools and asks before it changes something. The best of three models gets 23 of 26 answers right and needs 23 seconds for one.
 
+I do this project to show how much RISC-V can already do. PyTorch, ONNX Runtime, llama.cpp, NumPy, OpenCV, FFmpeg, GStreamer, Python, Rust, GCC and Clang all run on this board. I have used it for months, and it already works quite well. So this post shows that AI is possible on RISC-V with modern open-source tools. It does not show the best possible speed, because that can still grow.
+
 The software is my open-source project [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT), and its camera service is called ObservANT. This post starts with all results and the future of the AI cores. Then it shows the chip, the software and both benchmarks in detail. You can also download the data: the CSV files are below the text.
 
 This is my board. The K3 sits under the black cooler, and the webcam next to it is the one my camera uses:
@@ -106,6 +108,8 @@ Two names are easy to mix up. The K3 is the whole chip, and the [X100](https://w
 | L2 cache per cluster | 4 MB | 1 MB, plus 1.5 MB scratchpad |
 | Hypervisor extension | Yes | No |
 | In OmniAccelerANT | Runs everything | Both benchmarks, not yet the camera |
+
+The scratchpad is the fast memory that you will meet again in this post. It is small: 1.5 MB for each group of four A100 cores, so 3 MB in all. Think of a kitchen. The normal memory is the pantry, and the fast memory is the worktop: little space, but everything on it is at hand. My language model has 2.4 GB, so the software brings it piece by piece.
 
 For software, the most important word in the datasheet is RVA23. It is a RISC-V profile, a fixed list of features that a chip must have, and vectors are on that list. A Linux distribution that targets RVA23 can rely on a vector unit.
 
