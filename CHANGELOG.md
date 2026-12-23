@@ -9,6 +9,7 @@
 - The post shows power in watts, no longer energy in joules, and the wait for the model's first word.
 - A new chapter shows what the chip's AI cores could reach, with SpacemiT's own results. It explains SpacemiT's new
   plugin for ONNX Runtime and shows how much faster it makes my detector, with a new CSV file. The slides have the same new start.
+- The post thanks ArtCraft, whose video editor FilmCraft I use for my videos about the board.
 
 ### Two complete benchmarks in the K3 post
 - The K3 post shows computer vision and a language model as an agent, both measured on my board. Speed, energy and right
