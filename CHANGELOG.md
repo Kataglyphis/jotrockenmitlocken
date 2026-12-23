@@ -8,6 +8,8 @@
 - The data of both benchmarks is there as five CSV files, below the slides. A test checks that their rows have equal
   columns.
 
+## [1.7.0] - 2026-12-23
+
 ### The generated localizations follow Flutter 3.50.2
 - `lib/l10n/app_localizations.dart` is the file Flutter 3.50.2 writes, and ANThology's pin moves to the commit with
   its own. Before, `flutter pub get` on the next CI image changed both tracked files, and the image's acceptance
