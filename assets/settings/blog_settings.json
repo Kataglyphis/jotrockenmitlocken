@@ -1,13 +1,13 @@
 [
 	{
 		"routingName":"/spacemitK3",
-		"shortDescriptionEN":"A cat camera on RISC-V",
-		"shortDescriptionDE":"Eine Katzenkamera auf RISC-V",
+		"shortDescriptionEN":"AI on RISC-V: computer vision and an LLM agent",
+		"shortDescriptionDE":"KI auf RISC-V: Bilderkennung und ein LLM-Agent",
 		"filePath":"assets/documents/blog/spacemitK3/spacemitK3.md",
 		"imageDir":"assets/documents/blog/spacemitK3",
 		"githubRepo":"OmniAccelerANT",
 		"fileTitle": "SpacemiT-K3-Slides.pdf",
-		"fileAdditionalInfo": "Slides, ~400KB English",
+		"fileAdditionalInfo": "Slides, ~500KB English",
 		"fileBaseDir": "assets/documents/blog/spacemitK3/",
 		"lastModified":"22.12.2026",
 		"landingPageEntryImagePath": "assets/documents/blog/spacemitK3/title.webp",
@@ -15,12 +15,17 @@
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"SpacemiT-K3-Slides.pdf",
-				"additionalInfo": "Slides, ~400KB English"
+				"additionalInfo": "Slides, ~500KB English"
 			},
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"k3-vision-speed.csv",
 				"additionalInfo": "Detector: time, power, energy and heat"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-vision-plugin.csv",
+				"additionalInfo": "Detector: old and new software for the AI cores"
 			},
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
