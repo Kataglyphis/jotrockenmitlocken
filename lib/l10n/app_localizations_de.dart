@@ -79,29 +79,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homePalette => 'Seite durchsuchen';
 
   @override
-  String get paletteHint => 'Zu einer Seite springen oder ein Profil öffnen';
-
-  @override
-  String paletteNoMatch(String query) {
-    return 'Nichts passt zu „$query“.';
-  }
-
-  @override
-  String paletteOpenProfile(String name) {
-    return '$name öffnen';
-  }
-
-  @override
   String get paletteRepository => 'Repository auf GitHub';
-
-  @override
-  String get paletteLightMode => 'Zum hellen Design wechseln';
-
-  @override
-  String get paletteDarkMode => 'Zum dunklen Design wechseln';
-
-  @override
-  String get paletteLanguage => 'Sprache';
 
   @override
   String get underTheHood => 'Unter der Haube';

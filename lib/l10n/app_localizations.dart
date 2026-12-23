@@ -224,47 +224,11 @@ abstract class AppLocalizations {
   /// **'Search the site'**
   String get homePalette;
 
-  /// No description provided for @paletteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to a page or open a profile'**
-  String get paletteHint;
-
-  /// No description provided for @paletteNoMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing matches “{query}”.'**
-  String paletteNoMatch(String query);
-
-  /// No description provided for @paletteOpenProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {name}'**
-  String paletteOpenProfile(String name);
-
   /// No description provided for @paletteRepository.
   ///
   /// In en, this message translates to:
   /// **'Repository on GitHub'**
   String get paletteRepository;
-
-  /// Palette command that turns the light theme on.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to light mode'**
-  String get paletteLightMode;
-
-  /// Palette command that turns the dark theme on.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to dark mode'**
-  String get paletteDarkMode;
-
-  /// Second line under a palette command that switches to the named language.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get paletteLanguage;
 
   /// No description provided for @underTheHood.
   ///

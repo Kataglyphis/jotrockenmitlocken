@@ -15,6 +15,10 @@
 - The data of both benchmarks is there as five CSV files, below the slides. A test checks that their rows have equal
   columns.
 
+### The command palette is shared with OmniAccelerANT
+- The commands both apps have come from ANThology now. The palette also finds the cookie, accessibility and copyright
+  pages.
+
 ## [1.7.0] - 2026-12-23
 
 ### The generated localizations follow Flutter 3.50.2
