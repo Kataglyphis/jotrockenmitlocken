@@ -1,11 +1,98 @@
-# A cat camera on RISC-V
+# AI on RISC-V: computer vision and an LLM agent
 
-My cat camera runs on a RISC-V chip, the SpacemiT K3. It reads a USB webcam, looks for cats with a neural network and streams the picture to a browser. The chip also has eight cores made for AI, and my camera does not use them yet. So I tested them twice:
+It started as a cat camera. Now a small RISC-V board in my home does two AI jobs, without a cloud and without a graphics card. The chip is the SpacemiT K3. It has eight X100 cores for ordinary software and eight A100 cores made for AI. (They have nothing to do with Nvidia's A100.) I tested both kinds of cores with both jobs:
 
-- **Computer vision.** The AI cores find my cats in 100 ms. The normal cores need 236 ms and three times the energy. The answers are just as good.
-- **A language model as an agent.** I ask my camera questions, and a model on the K3 looks up the answers. The best of three models gets 22 of 26 answers right and needs 33 seconds for one.
+- **Computer vision.** A neural network finds objects in pictures. It knows 80 kinds, from people to cats. The A100 cores need 43 ms for a picture. The X100 cores need 236 ms, and the board draws a little more power.
+- **A language model as an agent.** It answers questions, uses tools and asks before it changes something. The best of three models gets 23 of 26 answers right and needs 23 seconds for one.
 
-The camera is called ObservANT. It is part of my open-source project [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT). This post shows the chip, what the software needed and both benchmarks. You can also download their data: the CSV files are below the text.
+I do this project to show how much RISC-V can already do. PyTorch, ONNX Runtime, llama.cpp, NumPy, OpenCV, FFmpeg, GStreamer, Python, Rust, GCC and Clang all run on this board. I have used it for months, and it already works quite well. So this post shows that AI is possible on RISC-V with modern open-source tools. It does not show the best possible speed, because that can still grow.
+
+The software is my open-source project [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT), and its camera service is called ObservANT. This post starts with all results and the future of the AI cores. Then it shows the chip, the software and both benchmarks in detail. You can also download the data: the CSV files are below the text.
+
+This is my board. The K3 sits under the black cooler, and the webcam next to it is the one my camera uses:
+
+![My board with the SpacemiT K3: a black cooler with a fan, USB and network ports, and a Logitech webcam in my hand](k3-board.webp)
+
+![The board's box, with the words RISC-V, AI CPU K3, RVA23 Profile Chip](k3-box.webp)
+
+## All key measurements
+
+I measured everything on my own K3 with 16 GB of memory:
+
+| | X100 cores | A100 cores | Gain |
+| --- | --- | --- | --- |
+| Vision: one detection | 236 ms | 43 ms | 5.5 times |
+| Vision: power of the whole board | 25 W | 23 W | Similar |
+| Vision: accuracy on 500 photos | 46.8 % | 46.7 % | Same |
+| LLM: Qwen3 4B reads | 47 tokens/s | 90 tokens/s | 1.9 times |
+| LLM: Qwen3 4B writes | 5.8 tokens/s | 9.5 tokens/s | 1.6 times |
+| Agent: time for one answer | 44 s | 23 s | 2.0 times |
+| Agent: power of the whole board | 25 W | 25 W | Same |
+| Agent: right answers | 20 of 26 | 23 of 26 | Similar |
+
+A token is a word or a part of one. I don't call 23 right answers better than 20, because a few more or fewer are chance. The power is for the whole board, which never drew more than about 27 W. The A100 cores use their own fast memory here, and I measured the language model on the X100 cores one day earlier. The vision result for the A100 cores also uses SpacemiT's new plugin, which is only a few weeks old. With the older software, as in benchmark 1 below, it was 100 ms.
+
+These are the three language models on the A100 cores, all without the fast memory:
+
+| | Qwen3 4B | Qwen3.5 2B | LFM2.5 8B-A1B |
+| --- | --- | --- | --- |
+| Questions to my camera | 22 of 26 | 16 of 26 | 15 of 26 |
+| Tool-use cases | 40 of 42 | 39 of 42 | 37 of 42 |
+| Time for one answer | 33 s | 11 s | 15 s |
+| Power of the whole board | 24 W | 22 W | 26 W |
+| Reads | 76 tokens/s | 90 tokens/s | 82 tokens/s |
+| Writes | 9.7 tokens/s | 15.0 tokens/s | 19.5 tokens/s |
+
+## What the A100 cores could reach
+
+My two benchmarks are only the start. SpacemiT publishes [its own results](https://github.com/spacemit-com/spacemit-ep-benchmark/blob/main/reports/latest_k3_ort_default.md) for a K3 with its newest software. These four models passed SpacemiT's accuracy test:
+
+![Bar chart of SpacemiT's results on eight A100 cores: ResNet-50 10 ms, YOLO11n 14 ms, ViT-B/16 29 ms, SenseVoice 57 ms](a100-models.webp)
+
+- **YOLO11n finds objects in 14 ms.** That is about 73 pictures per second, and live video needs about 30.
+- **ResNet-50 runs six times as fast as on the X100 cores**, with 16-bit numbers and four threads on both. With 32-bit numbers it is only 1.2 times as fast. So the small number format is the key, just as in my own test.
+- **Speech works too.** SenseVoice is a model that turns speech into text.
+
+SpacemiT measured these numbers on its own board. My detector is a different model, so I cannot promise 14 ms for it. And not everything is finished: in the same run, 22 of 144 accuracy tests failed, many of them for detectors with 8-bit numbers.
+
+### How close is my board to the official numbers?
+
+For two models I can compare. SpacemiT's results above include ResNet-50, and the [llama.cpp documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/build-riscv64-spacemit.md) has the speed of Qwen3 4B. All runs use eight A100 cores:
+
+| | Official | My K3 | I reach |
+| --- | --- | --- | --- |
+| ResNet-50, one picture | 10.3 ms | 11.6 ms | 89 % |
+| Qwen3 4B reads | 79.7 tokens/s | 89.8 tokens/s | 113 % |
+| Qwen3 4B writes | 11.3 tokens/s | 9.5 tokens/s | 84 % |
+
+My first try with ResNet-50 took 33 ms, and more cores hardly helped. The A100 cores have fast memory of their own, and the software needs a small library from SpacemiT to use it. With this library the time fell to 11.6 ms. The language model gains less: Qwen3 4B reads 19 % faster and writes 11 % faster than on the same day without it.
+
+The tests are not quite equal. My ResNet-50 is another file of the same model. For the language model, the official test reads 128 tokens and mine 512. Benchmark 2 below is without the fast memory, because I found the library later. I then asked Qwen3 4B all 26 questions again: with the fast memory it needs 23 seconds for one instead of 30 on the same day.
+
+### The AI cores become a plugin
+
+![Four steps: before, SpacemiT's software needed its own ONNX Runtime; now it is a plugin; next, I build it into my image; the goal is one program for every board](plugin-steps.webp)
+
+My programs run neural networks with ONNX Runtime. Until now, SpacemiT's software for the A100 cores worked only with SpacemiT's own version of it, and my images ship a normal one. That is why my camera still uses only the X100 cores.
+
+This is changing. SpacemiT has published the source code of a [plugin](https://github.com/spacemit-com/spacemit-ep) under the MIT licence. It loads into any normal ONNX Runtime from version 1.31.1, and my image ships exactly that version. It already loads plugins for chips from Nvidia, AMD, Intel and Qualcomm in the same way. So the goal is one program for all my boards, and each board brings its own accelerator.
+
+There is no finished package yet, so I built version 2.1.0-a4 from its source. It runs on my board, and my detector is 2.3 times as fast as with the old software:
+
+![Bar chart of my detector: X100 cores 236 ms, A100 cores with the old software 101 ms, with the new plugin 59 ms, and with the fast memory 43 ms](plugin-speed.webp)
+
+That is 23 pictures per second. The accuracy is the same, 46.7 % on 500 photos, and the whole board draws 23 W instead of 20 W. The old software gets faster with the fast memory too, but only to 85 ms.
+
+This is an early version, and my test took minutes, not days. I measured it with SpacemiT's package of ONNX Runtime 1.31.1. Then I tried the ONNX Runtime from my own image: it needs the same 42 ms and finds exactly the same boxes. The next step is to ship the plugin in this image.
+
+### What this board could do next
+
+- **Live detection:** find objects in every picture of a video. With 23 pictures per second my detector is close.
+- **Talk to it:** speech in, the agent in the middle, speech out.
+- **See and explain:** a model that describes a picture in words.
+- **Two jobs at once:** vision on some A100 cores and the language model on the others.
+
+One test comes first. Another owner of this board [reports stalls](https://github.com/spacemit-com/linux-6.18/issues/17) when all A100 cores work for minutes. My longest run took 16 minutes, with short breaks, and showed none. A device at home runs day and night, so I want to see a whole day without a problem.
 
 ## The chip
 
@@ -20,7 +107,9 @@ Two names are easy to mix up. The K3 is the whole chip, and the [X100](https://w
 | L1 cache per core | 64 KB + 64 KB | 32 KB + 32 KB |
 | L2 cache per cluster | 4 MB | 1 MB, plus 1.5 MB scratchpad |
 | Hypervisor extension | Yes | No |
-| In OmniAccelerANT | Runs everything | Measured, not used yet |
+| In OmniAccelerANT | Runs everything | Both benchmarks, not yet the camera |
+
+The scratchpad is the fast memory that you will meet again in this post. It is small: 1.5 MB for each group of four A100 cores, so 3 MB in all. Think of a kitchen. The normal memory is the pantry, and the fast memory is the worktop: little space, but everything on it is at hand. My language model has 2.4 GB, so the software brings it piece by piece.
 
 For software, the most important word in the datasheet is RVA23. It is a RISC-V profile, a fixed list of features that a chip must have, and vectors are on that list. A Linux distribution that targets RVA23 can rely on a vector unit.
 
@@ -48,15 +137,15 @@ The hard part was the vector unit. Setting the compiler's default covers C and C
 
 A forgotten switch does not break the build. The program just runs without vector code and is slower. That is why a test reads the finished libraries and fails if they contain no vector code.
 
-## From the webcam to the browser
+## The first project: a camera
 
 ![Five steps: webcam, GStreamer, ONNX Runtime, WebRTC, browser](camera-pipeline.webp)
 
-One Rust service does all the work. GStreamer reads the webcam, a Logitech C270. ONNX Runtime runs the model DEIM-D-FINE-N on the X100 cores, and WebRTC sends the stream to the browser. The page also lists the visits of the last 30 days. The last five arrivals keep a picture and a 10-second video.
+ObservANT is a camera that finds my cats. One Rust service does all the work. GStreamer reads the webcam, a Logitech C270. ONNX Runtime runs the model DEIM-D-FINE-N on the X100 cores, and WebRTC sends the stream to the browser. The page also lists the visits of the last 30 days. The last five arrivals keep a picture and a 10-second video.
 
 My board is a K3 CoM260 with 16 GB of memory, and it runs Ubuntu 26.04. It needed little setup: access rights for the webcam, and open ports in the firewall for the page and the stream. The `.deb` package is built on the board itself in about 8 minutes.
 
-## How fast it is
+### How fast it is
 
 ![Bar chart of one detection: Raspberry Pi 5 0.3 s, SpacemiT K3 0.6 s, Raspberry Pi 4 0.9 s, Raspberry Pi 3 B 2 s](detection-time.webp)
 
@@ -83,7 +172,7 @@ Waiting for a cat costs little. A viewer costs more, because the service encodes
 
 ## Benchmark 1: Computer vision
 
-The first benchmark is the job my camera does all day: find the cat. It compares the two halves of the chip with the same model and the same picture. The X100 cores run my own build of ONNX Runtime. The A100 cores run SpacemiT's version, because only that one knows their AI instructions.
+The first benchmark is finding objects in pictures. It compares the two halves of the chip with the same model and the same picture. The X100 cores run my own build of ONNX Runtime. The A100 cores run SpacemiT's version, because only that one knows their AI instructions.
 
 ![Two cats, each with a box around it and the label cat](cats-found.webp)
 
@@ -93,6 +182,8 @@ These are Summy and Thundy, found by the AI cores.
 
 And this is how it looks on the board: the work moves from one half of the chip to the other.
 
+This benchmark uses SpacemiT's older software, version 2.0.9. The new plugin is faster still, as shown above.
+
 ### Speed
 
 ![Bar chart of one detection with eight threads: X100 236 ms, A100 203 ms, A100 with 16-bit numbers 100 ms](ai-cores.webp)
@@ -101,11 +192,11 @@ At their best, the A100 cores are 2.4 times as fast. That needs two things: Spac
 
 The A100 cores are also steadier. 95 % of their runs stay under 103 ms. On the X100 cores that value is 552 ms, because my live camera works there at the same time.
 
-### Energy
+### Power
 
-![Bar chart of the energy for one detection: X100 5.9 joules, A100 4.4, A100 with 16-bit numbers 1.9](energy.webp)
+![Bar chart of the whole board's power: at rest 13 watts, X100 25, A100 22, A100 with 16-bit numbers 19, with the new plugin 23](power.webp)
 
-My K3 hangs on a smart plug that measures power. While the camera waits, the plug shows about 13 W for the whole board. With the model on all X100 cores it shows 25 W, and with the A100 cores and 16-bit numbers 19 W. The A100 cores also finish much sooner, so one detection takes them a third of the energy.
+My K3 hangs on a smart plug that measures power. While the camera waits, the plug shows about 13 W for the whole board. With the model on all X100 cores it shows 25 W, and with the A100 cores and 16-bit numbers 19 W. With the new plugin and the fast memory the plug shows 23 W. So the A100 cores are 5.5 times as fast as the X100 cores and still draw a little less power.
 
 ![The plug's own page while the AI cores work, with its name replaced](smart-plug.webp)
 
@@ -159,11 +250,11 @@ I tested three open models, and each one had to pass two tests:
 
 ![Right answers in percent: Qwen3 4B 85 and 95, Qwen3.5 2B 62 and 93, LFM2.5 8B-A1B 58 and 88](agent-right.webp)
 
-| Model | Questions to my camera | Tool-use cases | Time per question | Energy per question |
+| Model | Questions to my camera | Tool-use cases | Time per question | Power of the board |
 | --- | --- | --- | --- | --- |
-| Qwen3 4B | 22 of 26 | 40 of 42 | 33 s | 790 J |
-| Qwen3.5 2B | 16 of 26 | 39 of 42 | 11 s | 236 J |
-| LFM2.5 8B-A1B | 15 of 26 | 37 of 42 | 15 s | 393 J |
+| Qwen3 4B | 22 of 26 | 40 of 42 | 33 s | 24 W |
+| Qwen3.5 2B | 16 of 26 | 39 of 42 | 11 s | 22 W |
+| LFM2.5 8B-A1B | 15 of 26 | 37 of 42 | 15 s | 26 W |
 
 Some things went well with all three models. None of them invented a colour for the cat, a temperature or an owner's name. And no setting changed without a yes. That does not depend on the model: ObservANT itself waits for the approval.
 
@@ -178,13 +269,23 @@ The mistakes are just as interesting. These answers are shortened:
 
 25 of the 78 answers from the A100 cores were wrong, and 7 of those found no visits at all. The log has them. But the tool lists only the last days, and the models took a missing day for an empty one. So a better model is not the only way to better answers. The tool has to say what it leaves out, and that is on my list now.
 
-### Time and energy
+### Time and power
 
-The most reliable model is also the slowest: Qwen3 4B needs 33 seconds for a question, Qwen3.5 2B only 11. That is the whole wait, with every round: the model picks a tool, reads the result and then answers. One question to Qwen3 4B costs 790 joules at the wall. A 10-watt lamp needs as much in 79 seconds.
+The most reliable model is also the slowest: Qwen3 4B needs 33 seconds for a question, Qwen3.5 2B only 11. That is the whole wait, with every round: the model picks a tool, reads the result and then answers. The power hardly depends on the model: the whole board draws 22 to 26 W.
 
-![Two bar charts for three models on both kinds of cores: time per question and energy per question](agent-time.webp)
+![Two bar charts for three models on both kinds of cores: time per question and power of the whole board](agent-time.webp)
 
-About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. The time has to move behind the tools, and that is on my list too.
+About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. In the next version of the agent the time comes after the tools.
+
+That changes how long I wait for the first word. I tried the next version with the fast memory:
+
+| Prompt | Tokens to read | Time to read |
+| --- | --- | --- |
+| First question after the start | 1121 | 14.7 s |
+| The same question, one minute later | 31 | 2.4 s |
+| “Rename this camera to Garden.” right after it | 11 | 0.9 s |
+
+So only the first question has a long pause. After that the model already knows its instructions.
 
 LFM2.5 is a mixture of experts. It has 8 billion parameters, but it uses only a part of them for each word. That makes it fast. But it is built to think before it answers. With its thoughts, a simple tool call took 12 to 18 seconds instead of 7. So I turned them off, and that probably costs it some right answers.
 
@@ -192,17 +293,17 @@ LFM2.5 is a mixture of experts. It has 8 billion parameters, but it uses only a 
 
 ![Two bar charts with the tokens per second of three models, for reading and for writing, on the A100 and on the X100 cores](llm-speed.webp)
 
-Yes, but less than with the pictures. The speed is counted in tokens, and a token is a word or a part of one. All three models write about 1.6 times as fast as on the X100 cores, and each token takes about 40 % less energy. The detector was 2.4 times as fast.
+Yes, but less than with the pictures. The speed is counted in tokens, and a token is a word or a part of one. All three models write about 1.6 times as fast as on the X100 cores, at about the same power. The detector was 2.4 times as fast.
 
 I also asked all 26 questions with the models on the X100 cores:
 
 | Model | A100 cores | X100 cores |
 | --- | --- | --- |
-| Qwen3 4B | 22 right, 33 s, 790 J | 20 right, 44 s, 1117 J |
-| Qwen3.5 2B | 16 right, 11 s, 236 J | 17 right, 16 s, 394 J |
-| LFM2.5 8B-A1B | 15 right, 15 s, 393 J | 15 right, 22 s, 544 J |
+| Qwen3 4B | 22 right, 33 s, 24 W | 20 right, 44 s, 25 W |
+| Qwen3.5 2B | 16 right, 11 s, 22 W | 17 right, 16 s, 24 W |
+| LFM2.5 8B-A1B | 15 right, 15 s, 26 W | 15 right, 22 s, 25 W |
 
-So an answer takes 25 to 32 % less time on the A100 cores, and 28 to 40 % less energy. The answers themselves are not better there. I take one or two more or fewer as chance: the prompt holds the current time, so no two runs are the same.
+So an answer takes 25 to 32 % less time on the A100 cores, at about the same power. The answers themselves are not better there. I take one or two more or fewer as chance: the prompt holds the current time, so no two runs are the same.
 
 There is also a catch. The longer the text, the slower a model writes, because it looks back at everything for each new word. Qwen3 4B starts with 9.7 tokens per second. After 1100 tokens it writes 5.7, and after 2600 only 3.5. An agent works with long texts: the instructions, the facts and the results of the tools all count.
 
@@ -213,8 +314,10 @@ These files hold the data of both benchmarks, so you can check my charts or make
 | File | Holds |
 | --- | --- |
 | `k3-vision-speed.csv` | Time, power, energy and heat of the detector on 1, 2, 4 and 8 threads |
+| `k3-vision-plugin.csv` | The detector with SpacemiT's old software and the new plugin, with and without the fast memory (TCM) |
 | `k3-vision-accuracy.csv` | The detector's scores on the 500 photos |
 | `k3-llm-agent.csv` | All questions to my camera, with the right answer, the models' answers, their time and their energy |
+| `k3-llm-agent-scratch-memory.csv` | The same questions to Qwen3 4B on one day, with and without the fast memory (TCM) |
 | `k3-llm-tools.csv` | The 42 tool-use cases for each model |
 | `k3-llm-speed.csv` | Tokens per second and energy on both kinds of cores |
 
@@ -224,11 +327,20 @@ The scripts are in [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerAN
 
 - **Bring the agent to my real camera.** It comes with the next release of OmniAccelerANT.
 - **Make the agent faster and better.** The current time has to stand after the tools, and the list of visits has to say which days it leaves out.
-- **Use the A100 cores in the camera.** SpacemiT's software for them works only with its own ONNX Runtime build, and my images ship mine. That should change: SpacemiT [says in its source code](https://github.com/spacemit-com/onnxruntime/commit/ce7a3f633390fe1b852d897cb538fb813a2c59f1) that the next version loads into a normal ONNX Runtime 1.31.1 as a plug-in. My build is set to the same version. The cores also need a long test first, because another owner of this board [reports stalls](https://github.com/spacemit-com/linux-6.18/issues/17) under full load.
-- **Use the scratch memory of the A100 cores.** They have fast memory of their own. llama.cpp has faster code for it, but that code needs a library from SpacemiT that I have not installed yet. It could help the agent most, because the agent works with long texts.
-- **Use the video unit.** The K3 can encode 4K video in hardware. That could take the largest cost of a viewer off the CPU.
+- **Ship the plugin for the A100 cores.** It runs with the ONNX Runtime from my image. Now the image has to bring it along, and ObservANT needs a setting for it.
 - **Fix 4-bit models in ONNX Runtime.** Version 1.31 crashes on them in its vector code. I have seen this in the QEMU emulator, but not checked it on the chip yet. The language models in this post run in llama.cpp, so they are not affected.
 - **Build the package automatically.** GitHub offers no riscv64 runner, so I still build the package for the K3 by hand.
+
+## Future work: interesting to investigate
+
+My numbers are the best I have measured so far, not the maximum of this chip. I have measured none of these ideas yet:
+
+- **An 8-bit detector.** My detector uses 16-bit numbers on the A100 cores. Smaller ones could be faster than 43 ms, if the accuracy survives.
+- **16-bit numbers on the X100 cores.** ONNX Runtime has a switch for it, but it is off in my build.
+- **Both halves of the chip together.** The camera could stay on the X100 cores while the models run on the A100 cores.
+- **The video unit.** The K3 can encode 4K video in hardware. That could take the largest cost of a viewer off the CPU.
+- **Shorter texts for the agent.** The longer the text, the slower the model writes.
+- **A whole day at full load.** My tests took minutes. This one comes first, because a camera runs day and night.
 
 ## Sources
 
@@ -237,6 +349,7 @@ I measured both benchmarks on my board on 22 December 2026. The Raspberry Pi val
 - [X100 core](https://www.spacemit.com/products/ai-compute-core/x100) and [K3 chip](https://www.spacemit.com/products/keystone/k3), SpacemiT
 - [K3 datasheet V1.12](https://github.com/spacemit-com/docs-chip/blob/main/en/key_stone/k3/k3_docs/k3_ds.md), SpacemiT
 - [K3 benchmarks](https://www.cnx-software.com/2026/01/23/spacemit-k3-16-core-risc-v-soc-system-information-and-early-benchmarks/) and [K3 review](https://www.cnx-software.com/2026/06/21/spacemit-k3-pico-itx-risc-v-chassis-kit-review-part-2-what-works-what-doesnt-in-bianbu-os-4-0/), CNX Software
+- [Plugin for ONNX Runtime](https://github.com/spacemit-com/spacemit-ep) and [its results](https://github.com/spacemit-com/spacemit-ep-benchmark) from 20 December 2026, SpacemiT
 - [llama.cpp on the K3](https://github.com/ggml-org/llama.cpp/blob/master/docs/build-riscv64-spacemit.md), with its own speed table
 - [COCO](https://cocodataset.org), the photo set
 - [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT), [OrchestrANT](https://github.com/Kataglyphis/OrchestrANT) and [ANTfrastructure](https://github.com/Kataglyphis/ANTfrastructure), my projects
