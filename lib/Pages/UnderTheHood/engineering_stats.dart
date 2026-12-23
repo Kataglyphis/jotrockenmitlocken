@@ -68,6 +68,45 @@ class FeaturedProject {
   final String? demo;
 }
 
+/// A repository that shows a skill in use; [image] is a bundled asset, for a featured project only.
+typedef SkillReference = ({
+  String name,
+  String description,
+  String url,
+  String? image,
+});
+
+Map<String, List<SkillReference>> _skillReferences(Map<String, dynamic> json) {
+  List<Map<String, dynamic>> list(String key) =>
+      ((json[key] as List<dynamic>?) ?? const <dynamic>[])
+          .cast<Map<String, dynamic>>();
+  final Map<Object?, String?> images = <Object?, String?>{
+    for (final Map<String, dynamic> f in list('featured'))
+      f['repo']: f['image'] as String?,
+  };
+  final Map<Object?, SkillReference> repos = <Object?, SkillReference>{
+    // Archived projects have no page of their own, but they still show a skill.
+    for (final Map<String, dynamic> r in <Map<String, dynamic>>[
+      ...list('repositories'),
+      ...list('archived'),
+    ])
+      r['name']: (
+        name: r['name'] as String,
+        description: r['description'] as String,
+        url: r['url'] as String,
+        image: images[r['name']],
+      ),
+  };
+  return ((json['skills'] as Map<String, dynamic>?) ??
+          const <String, dynamic>{})
+      .map(
+        (String skill, dynamic names) =>
+            MapEntry<String, List<SkillReference>>(skill, <SkillReference>[
+              for (final Object? name in names as List<dynamic>) ?repos[name],
+            ]),
+      );
+}
+
 /// A language's share of all code, for the ranked bars.
 typedef LanguageShare = ({String language, int bytes, double share});
 
@@ -80,6 +119,7 @@ class EngineeringStats {
     required this.languages,
     required this.repositories,
     this.featured = const <FeaturedProject>[],
+    this.skills = const <String, List<SkillReference>>{},
   });
 
   factory EngineeringStats.fromJson(Map<String, dynamic> json) {
@@ -99,6 +139,7 @@ class EngineeringStats {
             (dynamic f) => FeaturedProject.fromJson(f as Map<String, dynamic>),
           )
           .toList(),
+      skills: _skillReferences(json),
     );
   }
 
@@ -108,6 +149,13 @@ class EngineeringStats {
   final Map<String, int> languages;
   final List<RepoStats> repositories;
   final List<FeaturedProject> featured;
+
+  /// The best projects behind a skill, by its name without the remark in brackets.
+  final Map<String, List<SkillReference>> skills;
+
+  /// The projects behind [skill] as the profile writes it: "Linux (mainly Debian)" is Linux.
+  List<SkillReference> behind(String skill) =>
+      skills[skill.split(' (').first] ?? const <SkillReference>[];
 
   /// The repositories not featured, the most code first, so the bigger projects lead.
   List<RepoStats> get more {

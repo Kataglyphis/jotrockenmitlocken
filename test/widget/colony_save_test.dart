@@ -31,7 +31,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
 
-    await tester.tap(find.byIcon(Icons.image_outlined));
+    final Finder button = find.byIcon(Icons.image_outlined);
+    await tester.ensureVisible(button);
+    await tester.pump();
+    await tester.tap(button);
     // The picture is drawn and encoded off the test's fake clock.
     for (int i = 0; i < 20 && actions.savedBytes.isEmpty; i++) {
       await tester.runAsync(

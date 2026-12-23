@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:anthology/Boot/boot_overlay.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
@@ -62,7 +61,6 @@ Future<SettingsLoadResult> loadAppSettings([SettingsLoader? loader]) async {
 }
 
 void main() {
-  dismissBootOverlay();
   registerFallbackFontLicenses();
   registerProjectLicense();
   registerMnistLicense();

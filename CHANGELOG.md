@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-23
+
+### The generated localizations follow Flutter 3.50.2
+- `lib/l10n/app_localizations.dart` is the file Flutter 3.50.2 writes, and ANThology's pin moves to the commit with
+  its own. Before, `flutter pub get` on the next CI image changed both tracked files, and the image's acceptance
+  refuses a consumer that changes its own sources.
+
+### Skills lead to their projects
+- A skill on the about-me page opens a card with up to three of my projects that use it. The card shows each project's
+  picture, name and description, and a click opens it on GitHub. It opens under a resting mouse, on a tap and from the
+  keyboard. An arrow marks the skills that have projects.
+- `collect_engineering_stats.py` finds the projects on every deploy, by their code and their GitHub topics. The
+  Kataglyphis profile lists what GitHub cannot tell, such as NumPy. Archived projects count as references too.
+
+### Power in the K3 post
+- The K3 post shows what the board draws at the wall. On the AI cores one detection takes less than half the energy. A
+  screenshot shows the smart plug, without its name.
+- The post quotes 7-Zip with all cores too, not only with one thread, and it names the board.
+
+### The start screen is the family's
+- While the site loads, a small sky compass turns: the polarised sky a desert ant steers by, as on the home page. It and
+  the cookie notice follow the browser's light or dark scheme. The notice is a card in the corner, no longer a bar.
+- Both come from ANTfrastructure's shared web parts, their colours from DocumANTation's brand sheet, so the page's own
+  style block and its two greens are gone.
+- The posts on the home page are ANThology's `BlogEntries` and the page "About me" its `AboutMeLayout`, which the
+  Kataglyphis Inference Engine shows too. The setting `landingPageAlignment` is gone, for it placed nothing any more.
+- The start screen stays until the first page is drawn, so no white page flashes in between.
+
 ## [1.6.0] - 2026-12-22
 
 ### A post about the SpacemiT K3

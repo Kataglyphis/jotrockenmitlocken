@@ -115,7 +115,10 @@ void main() {
       );
       await _frames(tester, 30);
       expect(find.byType(AlertDialog), findsNothing);
-      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      final Finder button = find.byIcon(Icons.keyboard_outlined);
+      await tester.ensureVisible(button);
+      await tester.pump();
+      await tester.tap(button);
       await _frames(tester, 30);
       expect(find.byType(AlertDialog), findsOneWidget);
       await tester.tap(

@@ -13,8 +13,9 @@ renovate-git-mode-sh   scripts/lib/renovate-git-mode.sh
 #
 # The Flutter web shell (shared/web/README.md), copied verbatim, and the Apache
 # template under this repo's own header; --write refreshes the exact rows.
+web-brand-css
+web-sky-js
 web-cookie-css
-web-loading-css
 web-cookies-js
 web-utils-js
 web-init-js
