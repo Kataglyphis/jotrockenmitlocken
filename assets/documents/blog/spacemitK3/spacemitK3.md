@@ -342,6 +342,10 @@ My numbers are the best I have measured so far, not the maximum of this chip. I 
 - **Shorter texts for the agent.** The longer the text, the slower the model writes.
 - **A whole day at full load.** My tests took minutes. This one comes first, because a camera runs day and night.
 
+## A shout-out to ArtCraft
+
+My videos about this board are edited with [FilmCraft](https://getartcraft.com/apps/filmcraft), the video editor from [ArtCraft](https://getartcraft.com/). It is very handy: free, open source and written in Rust. It also has a command line, so a script can put a whole film together. And it fits this post, because there is a ready package for Linux on RISC-V too. I have not tried that one on my K3 yet.
+
 ## Sources
 
 I measured both benchmarks on my board on 22 December 2026. The Raspberry Pi values, the comparison of two models and the load of the service are from 14 October 2026, out of the OmniAccelerANT documentation.
