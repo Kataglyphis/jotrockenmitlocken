@@ -15,6 +15,18 @@ This is my board. The K3 sits under the black cooler, and the webcam next to it 
 
 ![The board's box, with the words RISC-V, AI CPU K3, RVA23 Profile Chip](k3-box.webp)
 
+## Two short films
+
+Press the play button to start a film. It starts without sound, and you can turn the sound on in the player.
+
+[![My cat camera finds a cat at the feeding trough and lists the visit](film-cat-camera.webp)](K3-Cat-Camera.mp4)
+
+This is my cat camera. The film replays a real visit, but the times are invented. Everything except the cat is pixelated, because this is my home. This camera runs on a Raspberry Pi, with the same software as the K3.
+
+[![I ask my camera about the cat visits, and a language model answers and turns the picture after my yes](film-llm-agent.webp)](K3-LLM-Agent.webm)
+
+Here the language model Qwen3 4B answers on the AI cores of the K3. The recording runs in real time, without a cut. The visits are invented, and the camera picture is a photo of my cats with a new background. I added the sounds to both films later.
+
 ## All key measurements
 
 I measured everything on my own K3 with 16 GB of memory:
@@ -176,7 +188,7 @@ The first benchmark is finding objects in pictures. It compares the two halves o
 
 ![Two cats, each with a box around it and the label cat](cats-found.webp)
 
-These are Summy and Thundy, found by the AI cores.
+These are Summy and Thundy, found by the AI cores. I replaced the background of the photo, but the boxes are the real result.
 
 ![Load of the 16 cores: first the X100 cores are busy, then the A100 cores](cores-load.webp)
 
@@ -344,7 +356,7 @@ My numbers are the best I have measured so far, not the maximum of this chip. I 
 
 ## A shout-out to ArtCraft
 
-My videos about this board are edited with [FilmCraft](https://getartcraft.com/apps/filmcraft), the video editor from [ArtCraft](https://getartcraft.com/). It is very handy: free, open source and written in Rust. It also has a command line, so a script can put a whole film together. And it fits this post, because there is a ready package for Linux on RISC-V too. I have not tried that one on my K3 yet.
+My videos about this board are edited with [FilmCraft](https://getartcraft.com/apps/filmcraft), the video editor from [ArtCraft](https://getartcraft.com/), and its sister SoundCraft made the sounds. FilmCraft is very handy: free, open source and written in Rust. It also has a command line, so a script can put a whole film together. And it fits this post, because there is a ready package for Linux on RISC-V too. I have not tried that one on my K3 yet.
 
 ## Sources
 

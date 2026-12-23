@@ -89,6 +89,12 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 - Give each post its own directory, `assets/documents/blog/<post>/`. List it in `pubspec.yaml`.
 - Commit its Markdown, pictures and downloads with the entry. Pull requests build without WebDAV, and
   `test/bootstrap_settings_test.dart` fails when a listed post is missing.
+- Show a film as a still picture inside a link to the film, as the K3 post does. Both files go into the post's
+  directory, and the still is 16:9. The page draws a play button on it. The film loads only after a press. Without the
+  film in the build, the plain still remains.
+- Keep a film under the 500 KiB of the `large-files` gate. H.264 (`.mp4`) plays everywhere. VP9 (`.webm`) keeps small
+  text readable at that size. An iPhone needs iOS 17.4 for it. Put a larger film into the same directory on WebDAV. The
+  deploy bundles it.
 - Every file an entry names must be bundled with the app. Flutter bundles only the files directly
   in a directory listed under `flutter: assets:` in `pubspec.yaml`, and the example's
   `assets/documents/blog/` and `assets/images/aiBlog/` are no longer listed (they moved into
