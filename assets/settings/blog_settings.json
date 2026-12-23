@@ -16,6 +16,31 @@
 				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"SpacemiT-K3-Slides.pdf",
 				"additionalInfo": "Slides, ~400KB English"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-vision-speed.csv",
+				"additionalInfo": "Detector: time, power, energy and heat"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-vision-accuracy.csv",
+				"additionalInfo": "Detector: accuracy on 500 photos"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-llm-agent.csv",
+				"additionalInfo": "Language models: questions to my camera, with all answers"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-llm-tools.csv",
+				"additionalInfo": "Language models: 42 tool-use cases"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-llm-speed.csv",
+				"additionalInfo": "Language models: tokens per second and energy"
 			}
 		]
 	},

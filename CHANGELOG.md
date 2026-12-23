@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Two complete benchmarks in the K3 post
+- The K3 post shows computer vision and a language model as an agent, both measured on my board. Speed, energy and right
+  answers are compared, and real screenshots show the agent at work.
+- The data of both benchmarks is there as five CSV files, below the slides. A test checks that their rows have equal
+  columns.
+
 ## [1.7.0] - 2026-12-23
 
 ### The generated localizations follow Flutter 3.50.2
