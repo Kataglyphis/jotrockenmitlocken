@@ -20,36 +20,7 @@
   "homeSunNote": "The sun stands where it stands now; the place is a rough guess from your time zone.",
   "homeSunSlider": "Time of day for the sun",
   "homePalette": "Search the site",
-  "paletteHint": "Go to a page or open a profile",
-  "paletteNoMatch": "Nothing matches “{query}”.",
-  "@paletteNoMatch": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "paletteOpenProfile": "Open {name}",
-  "@paletteOpenProfile": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "paletteRepository": "Repository on GitHub",
-  "paletteLightMode": "Switch to light mode",
-  "@paletteLightMode": {
-    "description": "Palette command that turns the light theme on."
-  },
-  "paletteDarkMode": "Switch to dark mode",
-  "@paletteDarkMode": {
-    "description": "Palette command that turns the dark theme on."
-  },
-  "paletteLanguage": "Language",
-  "@paletteLanguage": {
-    "description": "Second line under a palette command that switches to the named language."
-  },
   "underTheHood": "Under the hood",
   "hoodIntro": "These numbers are collected on every deploy from GitHub and the shared tooling, not written into a CV.",
   "hoodAsOf": "As of {date}",

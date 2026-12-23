@@ -78,29 +78,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homePalette => 'Chercher sur le site';
 
   @override
-  String get paletteHint => 'Aller à une page ou ouvrir un profil';
-
-  @override
-  String paletteNoMatch(String query) {
-    return 'Rien ne correspond à « $query ».';
-  }
-
-  @override
-  String paletteOpenProfile(String name) {
-    return 'Ouvrir $name';
-  }
-
-  @override
   String get paletteRepository => 'Dépôt sur GitHub';
-
-  @override
-  String get paletteLightMode => 'Passer au thème clair';
-
-  @override
-  String get paletteDarkMode => 'Passer au thème sombre';
-
-  @override
-  String get paletteLanguage => 'Langue';
 
   @override
   String get underTheHood => 'Sous le capot';

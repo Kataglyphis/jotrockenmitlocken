@@ -35,7 +35,8 @@ The sun starts where it stands now. `solar_position.dart` computes it with NOAA'
 place is a guess from the time zone. The page asks for no location. A slider runs the day.
 
 Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
-the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`.
+the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`, and ANThology builds
+the commands that OmniAccelerANT has too.
 
 The page "Under the hood" (`/underTheHood`) shows real numbers about the work. On every deploy,
 `web.yml` runs `scripts/collect_engineering_stats.py`. It reads the public repositories from GitHub

@@ -7,7 +7,6 @@ import 'package:anthology/Pages/Home/default_home_config.dart';
 import 'package:anthology/Pages/blog_dependent_screen_configurations.dart';
 import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_settings.dart';
-import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
@@ -17,6 +16,7 @@ import 'package:anthology/settings_loader.dart';
 import 'package:anthology/user_settings.dart';
 
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:anthology/Widgets/CommandPalette/shared_commands.dart';
 import 'package:jotrockenmitlocken/CommandPalette/site_commands.dart';
 import 'package:jotrockenmitlocken/Pages/DigitPage/digit_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
@@ -96,16 +96,10 @@ class App extends StatelessWidget {
                   const <String, ExternalLinkConfig>{},
               repositories:
                   loadedEngineeringStats?.repositories ?? const <RepoStats>[],
-              switches: _switches(attributes),
+              switches: paletteSwitches(attributes),
             );
           },
-          texts: (BuildContext context) {
-            final AppLocalizations l10n = AppLocalizations.of(context)!;
-            return PaletteTexts(
-              hint: l10n.paletteHint,
-              noMatch: l10n.paletteNoMatch,
-            );
-          },
+          texts: sharedPaletteTexts,
           child: child,
         );
       },
@@ -142,19 +136,4 @@ class App extends StatelessWidget {
           },
     );
   }
-}
-
-/// The shell's theme and language switches for the palette, once the shell has handed them over.
-PaletteSwitches? _switches(AppAttributes? attributes) {
-  final void Function(bool)? brightness = attributes?.handleBrightnessChange;
-  final void Function(int)? language = attributes?.handleLanguageSelect;
-  if (attributes == null || brightness == null || language == null) {
-    return null;
-  }
-  return (
-    useLightMode: attributes.useLightMode,
-    setLightMode: brightness,
-    languages: attributes.appSettings.supportedLocales ?? const <String>[],
-    setLanguage: language,
-  );
 }
