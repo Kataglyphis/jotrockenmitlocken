@@ -22,6 +22,22 @@ void main() {
     }
   });
 
+  test('every picture and film the posts in this repository show is there', () {
+    final posts = Directory('assets/documents/blog')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.md'));
+    expect(posts, isNotEmpty);
+
+    final media = RegExp(r'\]\(([^)\s:]+\.(?:webp|png|jpe?g|gif|mp4|webm))\)');
+    for (final post in posts) {
+      for (final match in media.allMatches(post.readAsStringSync())) {
+        final file = File('${post.parent.path}/${match[1]}');
+        expect(file.existsSync(), isTrue, reason: file.path);
+      }
+    }
+  });
+
   test('every CSV file a post offers has the same columns in each row', () {
     final settings = File('assets/settings/blog_settings.json');
     final posts = jsonDecode(settings.readAsStringSync()) as List<dynamic>;

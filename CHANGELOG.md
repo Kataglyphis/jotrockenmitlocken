@@ -10,6 +10,9 @@
 - A new chapter shows what the chip's AI cores could reach, with SpacemiT's own results. It explains SpacemiT's new
   plugin for ONNX Runtime and shows how much faster it makes my detector, with a new CSV file. The slides have the same new start.
 - The post thanks ArtCraft, whose video editor FilmCraft I use for my videos about the board.
+- Two short films show the cat camera and the language model at work. A still picture with a play button stands in the
+  post; the film loads and plays in the page only after a press, silent at first, and it comes from this site.
+- The photo of the two cats has a calm dark background.
 
 ### Two complete benchmarks in the K3 post
 - The K3 post shows computer vision and a language model as an agent, both measured on my board. Speed, energy and right
