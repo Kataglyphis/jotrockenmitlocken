@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### The picture test checks the posts the site lists
+- The nightly deploy failed on two old copies of posts that WebDAV still holds and the site no longer shows. The test
+  that looks for every picture and film reads the posts from `blog_settings.json` now.
+
 ### The K3 post is about AI on RISC-V
 - The post about the SpacemiT K3 has a new title and starts with all key measurements of both jobs: computer vision and a
   language model as an agent. The camera is one chapter now, not the topic.
