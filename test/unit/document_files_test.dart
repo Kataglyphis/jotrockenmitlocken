@@ -22,16 +22,20 @@ void main() {
     }
   });
 
+  // Only listed posts: a deploy's WebDAV sync also brings old copies the site does not show.
   test('every picture and film the posts in this repository show is there', () {
-    final posts = Directory('assets/documents/blog')
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((file) => file.path.endsWith('.md'));
+    final settings = File('assets/settings/blog_settings.json');
+    final posts = (jsonDecode(settings.readAsStringSync()) as List<dynamic>)
+        .map((post) => (post as Map<String, dynamic>)['filePath'] as String)
+        .where((path) => path.startsWith('assets/'))
+        .map(File.new);
     expect(posts, isNotEmpty);
 
     final media = RegExp(r'\]\(([^)\s:]+\.(?:webp|png|jpe?g|gif|mp4|webm))\)');
     for (final post in posts) {
-      for (final match in media.allMatches(post.readAsStringSync())) {
+      final shown = media.allMatches(post.readAsStringSync());
+      expect(shown, isNotEmpty, reason: post.path);
+      for (final match in shown) {
         final file = File('${post.parent.path}/${match[1]}');
         expect(file.existsSync(), isTrue, reason: file.path);
       }
