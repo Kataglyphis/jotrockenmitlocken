@@ -55,7 +55,6 @@ class ColonyLegend extends StatelessWidget {
     Widget box(Color color) => DecoratedBox(
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(3),
         border: Border.all(color: colors.wall.withValues(alpha: 0.35)),
       ),
       child: const SizedBox(width: 14, height: 10),

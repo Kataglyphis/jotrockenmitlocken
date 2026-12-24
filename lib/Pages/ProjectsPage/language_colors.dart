@@ -65,8 +65,7 @@ class LanguageBar extends StatelessWidget {
     // Flex needs whole numbers; a thousandth keeps a tiny share visible.
     int flex(int bytes) => (bytes * 1000 / total).ceil();
     return ExcludeSemantics(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(3),
+      child: ClipRect(
         child: SizedBox(
           height: 6,
           child: Row(

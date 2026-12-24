@@ -124,8 +124,7 @@ class _ProjectRow extends StatelessWidget {
     final String? image = project.image;
     final Widget? picture = image == null
         ? null
-        : ClipRRect(
-            borderRadius: BorderRadius.circular(lead ? 16 : 14),
+        : ClipRect(
             child: lead
                 ? HoverZoom(
                     scale: 1.03,

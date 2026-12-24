@@ -27,7 +27,7 @@ import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:anthology/kataglyphis_profile.dart';
 import 'package:jotrockenmitlocken/project_license.dart';
-import 'package:anthology/Theme/editorial_theme.dart';
+import 'package:anthology/Theme/kataglyphis_theme.dart';
 
 /// Everything read off the asset bundle before the first frame: the shared three and the media reviews.
 typedef SettingsLoadResult = (
@@ -75,7 +75,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return KataglyphisAppShell<SettingsLoadResult>(
       loadBootstrapData: loadAppSettings,
-      themeBuilder: editorialTheme,
+      themeBuilder: kataglyphisTheme,
       // The device's light or dark, like the loading screen before it (web/css), so the page does not flip.
       initialThemeMode: ThemeMode.system,
       overlayBuilder: (BuildContext context, Widget child, GoRouter router) {

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### The site wears the kataglyphis-theme
+- The site has the look of my slides: the brand's own colours, square parts and large titles, from ANThology's
+  `kataglyphisTheme`. Pictures, the ant field, the drawing pad and the bars are square too, and a test keeps it that way.
+- The empty part of the digit and language bars shows on a light page.
+
 ### The picture test checks the posts the site lists
 - The nightly deploy failed on two old copies of posts that WebDAV still holds and the site no longer shows. The test
   that looks for every picture and film reads the posts from `blog_settings.json` now.
