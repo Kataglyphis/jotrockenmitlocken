@@ -44,6 +44,11 @@
 			},
 			{
 				"baseDir":"assets/documents/blog/spacemitK3/",
+				"title":"k3-llm-agent-lookup.csv",
+				"additionalInfo": "Language models: the same questions to the newest agent"
+			},
+			{
+				"baseDir":"assets/documents/blog/spacemitK3/",
 				"title":"k3-llm-tools.csv",
 				"additionalInfo": "Language models: 42 tool-use cases"
 			},

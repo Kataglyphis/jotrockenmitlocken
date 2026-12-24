@@ -3,7 +3,7 @@
 It started as a cat camera. Now a small RISC-V board in my home does two AI jobs, without a cloud and without a graphics card. The chip is the SpacemiT K3. It has eight X100 cores for ordinary software and eight A100 cores made for AI. (They have nothing to do with Nvidia's A100.) I tested both kinds of cores with both jobs:
 
 - **Computer vision.** A neural network finds objects in pictures. It knows 80 kinds, from people to cats. The A100 cores need 43 ms for a picture. The X100 cores need 236 ms, and the board draws a little more power.
-- **A language model as an agent.** It answers questions, uses tools and asks before it changes something. The best of three models gets 23 of 26 answers right and needs 23 seconds for one.
+- **A language model as an agent.** It answers questions, uses tools and asks before it changes something. With the newest version of my agent, the best of three models gets 26 of 26 answers right and needs about 16 seconds for one.
 
 I do this project to show how much RISC-V can already do. PyTorch, ONNX Runtime, llama.cpp, NumPy, OpenCV, FFmpeg, GStreamer, Python, Rust, GCC and Clang all run on this board. I have used it for months, and it already works quite well. So this post shows that AI is possible on RISC-V with modern open-source tools. It does not show the best possible speed, because that can still grow.
 
@@ -42,9 +42,11 @@ I measured everything on my own K3 with 16 GB of memory:
 | Agent: power of the whole board | 25 W | 25 W | Same |
 | Agent: right answers | 20 of 26 | 23 of 26 | Similar |
 
+The agent in this table is the first version, because I tested only that one on both kinds of cores. The newest version gets 26 of 26 on the A100 cores and needs about 16 seconds. More about it stands in benchmark 2.
+
 A token is a word or a part of one. I don't call 23 right answers better than 20, because a few more or fewer are chance. The power is for the whole board, which never drew more than about 27 W. The A100 cores use their own fast memory here, and I measured the language model on the X100 cores one day earlier. The vision result for the A100 cores also uses SpacemiT's new plugin, which is only a few weeks old. With the older software, as in benchmark 1 below, it was 100 ms.
 
-These are the three language models on the A100 cores, all without the fast memory:
+These are the three language models on the A100 cores, all without the fast memory and with the first version of the agent:
 
 | | Qwen3 4B | Qwen3.5 2B | LFM2.5 8B-A1B |
 | --- | --- | --- | --- |
@@ -279,7 +281,7 @@ The mistakes are just as interesting. These answers are shortened:
 | LFM2.5 | How many visits were there yesterday? | None. | 3 |
 | LFM2.5 | Turn the picture by 180 degrees. | No tool can do that. | One can. |
 
-25 of the 78 answers from the A100 cores were wrong, and 7 of those found no visits at all. The log has them. But the tool lists only the last days, and the models took a missing day for an empty one. So a better model is not the only way to better answers. The tool has to say what it leaves out, and that is on my list now.
+25 of the 78 answers from the A100 cores were wrong, and 7 of those found no visits at all. The log has them. But the tool lists only the last days, and the models took a missing day for an empty one. So a better model is not the only way to better answers, and I changed the agent. The result is below, under “The newest agent”.
 
 ### Time and power
 
@@ -287,9 +289,9 @@ The most reliable model is also the slowest: Qwen3 4B needs 33 seconds for a que
 
 ![Two bar charts for three models on both kinds of cores: time per question and power of the whole board](agent-time.webp)
 
-About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. In the next version of the agent the time comes after the tools.
+About 15 of the 33 seconds are my own fault. ObservANT writes the current time near the top of the instructions, and the list of tools comes after it. llama.cpp can keep a text only up to its first change. So for most questions, Qwen3 4B reads about 1000 tokens again. The data shows it: question 17 took 30 seconds. Question 18 came within the same minute and took 7. The newest version of the agent sends no time at all.
 
-That changes how long I wait for the first word. I tried the next version with the fast memory:
+That changes how long I wait for the first word. I tried an agent that sends the time after the tools, with the fast memory:
 
 | Prompt | Tokens to read | Time to read |
 | --- | --- | --- |
@@ -300,6 +302,28 @@ That changes how long I wait for the first word. I tried the next version with t
 So only the first question has a long pause. After that the model already knows its instructions.
 
 LFM2.5 is a mixture of experts. It has 8 billion parameters, but it uses only a part of them for each word. That makes it fast. But it is built to think before it answers. With its thoughts, a simple tool call took 12 to 18 seconds instead of 7. So I turned them off, and that probably costs it some right answers.
+
+### The newest agent: 26 of 26
+
+My first agent gave the model a summary of the last seven days with every question. That was meant to help, but it was the biggest mistake. The models took the summary for the whole log. Asked about an older day, they answered "no visits" and never looked.
+
+So the new agent tells the model almost nothing: the name of the camera and the dates of today and yesterday. For everything else the model has to look into the log. I changed three more things:
+
+- **An empty day says more.** The tool now names the latest visit before that day, so a model does not take an empty day for an empty log.
+- **Clear names.** The tool now says "first visit began" and "last visit began". Before, a model read the last visit as the first.
+- **Shorter lists.** A list ends at 50 visits, but the count covers all of them. Qwen3 4B once read a list of 178 visits for three minutes.
+
+These are the same 26 questions on the A100 cores with the fast memory:
+
+| Model | Right answers | Time per question | Power of the board |
+| --- | --- | --- | --- |
+| Qwen3 4B | 26 of 26 | 16 s | 26 W |
+| Qwen3.5 2B | 21 of 26 | 9 s | 25 W |
+| LFM2.5 8B-A1B | 13 of 26 | 12 s | 27 W |
+
+Qwen3 4B now gets every answer right. A little luck is part of it: in both questions that compare two days, the day I name first is the right one. So I also tried two other invented logs on my PC. Qwen3 4B got 52 of 52 right there, and my first agent only 42.
+
+LFM2.5 does not get better. It often calls one tool after the other until its turns are over, and then there is no answer. So the agent and the model have to fit together, and mine now fits Qwen3 4B best.
 
 ### Are the A100 cores faster here too?
 
@@ -330,6 +354,7 @@ These files hold the data of both benchmarks, so you can check my charts or make
 | `k3-vision-accuracy.csv` | The detector's scores on the 500 photos |
 | `k3-llm-agent.csv` | All questions to my camera, with the right answer, the models' answers, their time and their energy |
 | `k3-llm-agent-scratch-memory.csv` | The same questions to Qwen3 4B on one day, with and without the fast memory (TCM) |
+| `k3-llm-agent-lookup.csv` | The same questions to the newest agent, with all three models |
 | `k3-llm-tools.csv` | The 42 tool-use cases for each model |
 | `k3-llm-speed.csv` | Tokens per second and energy on both kinds of cores |
 
@@ -338,7 +363,7 @@ The scripts are in [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerAN
 ## What comes next
 
 - **Bring the agent to my real camera.** It comes with the next release of OmniAccelerANT.
-- **Make the agent faster and better.** The current time has to stand after the tools, and the list of visits has to say which days it leaves out.
+- **Ask harder questions.** Qwen3 4B gets all 26 right now, so the test needs new ones.
 - **Ship the plugin for the A100 cores.** It runs with the ONNX Runtime from my image. Now the image has to bring it along, and ObservANT needs a setting for it.
 - **Fix 4-bit models in ONNX Runtime.** Version 1.31 crashes on them in its vector code. I have seen this in the QEMU emulator, but not checked it on the chip yet. The language models in this post run in llama.cpp, so they are not affected.
 - **Build the package automatically.** GitHub offers no riscv64 runner, so I still build the package for the K3 by hand.
