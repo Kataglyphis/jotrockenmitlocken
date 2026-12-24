@@ -6,6 +6,8 @@
 - The site has the look of my slides: the brand's own colours, square parts and large titles, from ANThology's
   `kataglyphisTheme`. Pictures, the ant field, the drawing pad and the bars are square too, and a test keeps it that way.
 - The empty part of the digit and language bars shows on a light page.
+- The start screen's button and the cookie notice are square too, with ANTfrastructure's shared sheets. `sqlite3` moves to
+  3.9.4 with them.
 
 ### The picture test checks the posts the site lists
 - The nightly deploy failed on two old copies of posts that WebDAV still holds and the site no longer shows. The test
