@@ -27,7 +27,7 @@ The home page lives in `lib/Pages/HomePage/`. It opens on the sky a *Cataglyphis
 navigates by. `shaders/sky_compass.frag` draws the sky's polarization as a fisheye. The sun follows
 the pointer. `polarization.dart` holds the same model in Dart, for the tests and for engines without
 runtime shaders. The blog's entries follow in the order of `blog_settings.json`, as ANThology's
-`BlogEntries`. Every page uses ANThology's `editorialTheme`, which `lib/main.dart`
+`BlogEntries`. Every page uses ANThology's `kataglyphisTheme`, which `lib/main.dart`
 hands to the shell as its `themeBuilder`. It keeps the shell's font and the colour chosen in the shell. The disc
 uses theme colours.
 

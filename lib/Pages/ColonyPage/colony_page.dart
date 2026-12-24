@@ -384,8 +384,7 @@ class _ColonyPageState extends State<ColonyPage>
                           _wallTo(at);
                         }
                       },
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
+                      child: ClipRect(
                         child: RepaintBoundary(
                           key: _fieldKey,
                           child: CustomPaint(

@@ -262,8 +262,9 @@ class _LanguageBars extends StatelessWidget {
                             height: 12,
                             alignment: AlignmentDirectional.centerStart,
                             decoration: BoxDecoration(
-                              color: scheme.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(6),
+                              color: Theme.of(
+                                context,
+                              ).progressIndicatorTheme.linearTrackColor,
                             ),
                             child: GrowIn(
                               builder: (BuildContext context, double t) =>
@@ -273,7 +274,6 @@ class _LanguageBars extends StatelessWidget {
                                       color: s.language == other
                                           ? scheme.outline
                                           : languageColor(s.language, scheme),
-                                      borderRadius: BorderRadius.circular(6),
                                     ),
                                   ),
                             ),
@@ -323,7 +323,6 @@ class _RepoRow extends StatelessWidget {
               onTap: () => BrowserHelper.launchInBrowser(
                 ExternalLinkConfig(host: uri.host, path: uri.path),
               ),
-              borderRadius: BorderRadius.circular(8),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(

@@ -16,7 +16,6 @@ class KeyCap extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest,
         border: Border.all(color: scheme.outlineVariant),
-        borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         keys,

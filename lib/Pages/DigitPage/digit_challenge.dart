@@ -69,7 +69,6 @@ class ChallengeBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       decoration: BoxDecoration(
         color: solved ? scheme.primaryContainer : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(16),
       ),
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,

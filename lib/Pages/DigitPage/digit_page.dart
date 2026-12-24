@@ -363,7 +363,6 @@ class _DrawingPad extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: scheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: scheme.outlineVariant),
                     ),
                     child: CustomPaint(
@@ -596,8 +595,9 @@ class _ProbabilityRow extends StatelessWidget {
                 height: 10,
                 alignment: AlignmentDirectional.centerStart,
                 decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(5),
+                  color: Theme.of(
+                    context,
+                  ).progressIndicatorTheme.linearTrackColor,
                 ),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
@@ -605,7 +605,6 @@ class _ProbabilityRow extends StatelessWidget {
                   width: c.maxWidth * probability,
                   decoration: BoxDecoration(
                     color: best ? scheme.primary : scheme.outline,
-                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
               ),
