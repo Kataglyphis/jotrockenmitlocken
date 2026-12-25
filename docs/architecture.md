@@ -34,6 +34,9 @@ uses theme colours.
 The sun starts where it stands now. `solar_position.dart` computes it with NOAA's formulas. The
 place is a guess from the time zone. The page asks for no location. A slider runs the day.
 
+The lists of quotes, books, films and games are ANThology's `CsvCollectionPage`.
+`lib/Pages/DataPage/collections.dart` describes each one: its file, its texts, its columns and its order.
+
 Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
 the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`, and ANThology builds
 the commands that OmniAccelerANT has too.

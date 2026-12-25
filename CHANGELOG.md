@@ -5,6 +5,8 @@
 ### Less of its own code, the same pages
 - The licence text of the fallback fonts comes from ANThology. The licences page still lists it, and a test now starts the
   site and looks for every notice that no package brings along.
+- The quotes, books, films and games are ANThology's `CsvCollectionPage` now. One file describes the four lists, where
+  thirteen files each repeated a part of it. A new test holds their texts, columns, widths, order and review links.
 
 ### One script builds the site
 - `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the

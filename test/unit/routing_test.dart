@@ -8,8 +8,10 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/Footer/footer_config.dart';
 import 'package:anthology/Pages/Home/button_names.dart';
 import 'package:anthology/Pages/Home/home_config.dart';
+import 'package:anthology/Pages/csv_collection_page.dart';
 import 'package:anthology/Pages/generic_navbar_page_config.dart';
 import 'package:anthology/Url/external_link_config.dart';
+import 'package:anthology/Widgets/Motion/page_entrance.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_settings.dart';
 import 'package:anthology/constants.dart';
@@ -129,6 +131,23 @@ void main() {
 
         // 6 navbar + 7 footer + 0 blog + 8 data + 0 media + 1 error = 22
         expect(allPages.length, 22);
+
+        expect(
+          <String, String>{
+            for (final (page, config) in allPages)
+              if (page case PageEntrance(
+                child: CsvCollectionPage(:final collection),
+              ))
+                config.getRoutingName(): collection.dataFilePath,
+          },
+          <String, String>{
+            '/quotations': 'assets/data/Zitate.csv',
+            '/books': 'assets/data/Buecherliste_gelesen.csv',
+            '/films': 'assets/data/Filmliste_gesehen.csv',
+            '/games': 'assets/data/Spiele.csv',
+          },
+          reason: 'each collection on its own route',
+        );
       },
     );
 
