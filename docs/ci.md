@@ -12,7 +12,7 @@ the family's lanes run: the hub's
 | `web.yml` | Pull request; `nightly.yml` calls it on `develop`, `release.yml` on `main` | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
 | `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop`, then the `Nightly verdict` |
 | `codeql.yml` | Weekly, push to `main`, by hand | The hub's CodeQL workflow over Actions, JavaScript/TypeScript and Python |
-| `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates |
+| `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates, then the suites in `scripts/tests/` |
 | `python-static.yml` | Push and pull request, `main` and `develop` | The hub's Ruff and ty check |
 | `python-refactor.yml` | By hand | A refactor preview of one Python file; publishes nothing |
 | `code-quality-report.yml` | Push and pull request, `main` and `develop` | The hub's quality report |
@@ -31,13 +31,13 @@ for `main` and `develop` and cancels an older run of the same ref, but never one
 
 Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this order:
 
-1. `lint`: the hub's lint gates. `build` needs it, so a lint failure stops the deploy before it starts.
+1. `lint`: the same as `lint-gates.yml`. `build` needs it, so a failure stops the deploy before it starts.
 2. `build`: the WebDAV sync, then the Dart checks: format, analyze, VM tests with coverage, the `lib/`
    floor (`DART_COVERAGE_MIN` in `scripts/ci-container-steps.sh`), the suites again in Chrome and the
    hub's web artefacts gate.
-3. Still in `build`: `flutter build web --release --wasm --no-web-resources-cdn`, the fallback fonts
-   into `build/web/fallback-fonts/`, and the smoke test. The smoke test also checks the shared shell,
-   the local engine and the fallback fonts.
+3. Still in `build`: `scripts/build-web.sh`, and the smoke test. The script makes the release build in an
+   empty `build/web`, adds the fallback fonts, shrinks the fonts and gives each file a version. The smoke
+   test also checks the shared shell, the local engine and the fallback fonts.
 4. Still in `build`: the FTP deploy. `main` deploys WASM to the production domain; `develop` deploys
    WASM and CanvasKit to the dev domains.
 5. `perf` and `docs` run beside `build` and wait for neither.
@@ -73,20 +73,22 @@ wrapper.
 
 | Wrapper | Delegates to |
 | --- | --- |
-| `build-in-container.sh` | The hub's `run-in-ci-image.sh`, with the Flutter pin and prologue, or a `FLUTTER_VERSION` override |
-| `ci-container-steps.sh` | The phases `web.yml` runs in the image, over `flutter_lane_prepare_env` and `flutter_build_web` |
+| `build-web.sh` | The hub's `flutter_build_web`, `fetch-fallback-fonts.py` and `version-web-build.py`; CI, the container and the nginx test build with it |
+| `build-in-container.sh` | The hub's `run-in-ci-image.sh`, for CI's build phases; with `FLUTTER_VERSION` and `FLUTTER_SDK_SHA256` it installs that Flutter first |
+| `ci-container-steps.sh` | The phases `web.yml` runs in the image, over `flutter_lane_prepare_env` |
 | `run-dart-checks.sh` | The hub's Flutter gate, `flutter_checks.sh` |
 | `integration-smoke-test.sh` | The hub's Flutter-web smoke test |
-| `run-nginx-integration-test.sh` | The hub's `flutter-nginx-integration-test.sh`; builds only without `build/web`, sets the CSP hosts |
+| `run-nginx-integration-test.sh` | The hub's `flutter-nginx-integration-test.sh`; runs `build-web.sh` only without `build/web`, sets the CSP hosts |
 | `capture_console_errors.py` | The hub's console-error test over every route; a Google host fails it |
 | `check-live-site.py` | The hub's `check-live-site.js`, over the routes, posts, reviews and every file of `build/web` |
 | `run-lint-gates.sh` | The hub's `run-lint-gates.sh` |
+| `scripts/linux/pre-push-checks.sh` | The hub's `run-tests.sh`, over the suites in `scripts/tests/` |
 | `setup-sqlite3-wasm.sh` | The hub's SHA256-verified `sqlite3.wasm` fetcher |
 | `renovate-local.sh` | The hub's Renovate CLI over every manager; CI never applies upgrades |
 | `sync-webdav-content.sh` | The hub's `python_uv.sh` and `webdav-download.sh` at the `WEBDAVCLIENT_REF` pin |
 
-`scripts/` is flat because CI is Linux-only. The copied bootstrap and its Git-mode companion live in
-`scripts/lib/`, as `.antfrastructure-shared.manifest` declares.
+`scripts/` is flat because CI is Linux-only; only the push hook's file has to be in `scripts/linux/`. The copied
+bootstrap and its Git-mode companion live in `scripts/lib/`, as `.antfrastructure-shared.manifest` declares.
 
 ## End-to-end tests
 

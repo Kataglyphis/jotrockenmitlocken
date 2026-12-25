@@ -1,6 +1,6 @@
 name: Lint gates
 
-# The hub's lint gates on every push and pull request; web.yml runs them again to gate its deploys.
+# The hub's lint gates and the suites in scripts/tests/ on every push and pull request; web.yml runs them again to gate its deploys.
 
 on:
   push:
@@ -26,3 +26,4 @@ jobs:
       exclude: third_party
       ratchets: true
       agents-drift: true
+      script-suites: true

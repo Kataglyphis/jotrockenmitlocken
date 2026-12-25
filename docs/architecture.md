@@ -80,7 +80,7 @@ this for a skill. ANThology's `SkillTable` draws the card.
 - Every web build passes `--no-web-resources-cdn`, so the engine comes from `canvaskit/` on this site.
 - `pubspec.yaml` declares a `Roboto` family from ANThology's TTF, which the engine would otherwise fetch
   from fonts.gstatic.com.
-- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where both build phases put
+- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where `scripts/build-web.sh` puts
   the hub's locked Noto chunks
   ([hub README](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/linux/webserver/README.md#fallback-fonts-from-the-site)).
 - The CSP names no other host. The smoke test (`CHECK_LOCAL_ENGINE`, `CHECK_FALLBACK_FONTS`) and the

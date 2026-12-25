@@ -87,8 +87,10 @@ Without Flutter on the host, run a step in the image:
 | Dart gate | `bash scripts/run-dart-checks.sh` | CI image or host with Flutter |
 | CI's whole Dart phase: coverage floor, Chrome, artefacts | `bash scripts/ci-container-steps.sh dart-checks` | CI image |
 | Lint gates | `bash scripts/run-lint-gates.sh` | host |
+| Script suites | `bash scripts/linux/pre-push-checks.sh` | host |
 | Frame timings | `bash scripts/ci-container-steps.sh perf` | CI image |
-| Web release build | `flutter build web --release --wasm --no-web-resources-cdn` | CI image or host |
+| Web release build, as deployed | `bash scripts/build-web.sh` | CI image, or host with Flutter and fontTools |
+| The same build without Flutter on the host | `bash scripts/build-in-container.sh` | host with nerdctl, docker or wslc |
 | Local web server | `flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0` | host |
 | HTTP smoke test | `bash scripts/run-nginx-integration-test.sh` | host with nerdctl or docker |
 | Browser console test | `python3 scripts/capture_console_errors.py` | host ([prerequisites](docs/ci.md#end-to-end-tests)) |

@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### One script builds the site
+- `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the
+  fallback fonts, the smaller fonts and the file versions. CI, `build-in-container.sh` and the nginx test all run it.
+- The local container build had no fallback fonts, no smaller fonts and no file versions, and the nginx test had no file
+  versions. So a local test did not see what is deployed.
+- `build-in-container.sh` takes the image's Flutter, as CI does. `FLUTTER_VERSION` still installs another one first. The
+  script also starts on a Windows host with WSL containers, which refused its `--platform` flag.
+- A suite in `scripts/tests/` compares the steps of every path. The push hook and the lint workflow run it.
+
 ### The Android build asks for what the image ships
 - `android/build.gradle.kts` pinned an NDK that the family image no longer has, and a plugin with a CMake build asked for a
   CMake it never had. Both follow the image now, as in OmniAccelerANT. No CI lane builds the APK, so a test compares the

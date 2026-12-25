@@ -61,6 +61,8 @@ jobs:
       # The freeze files are committed, so CI grades as much as the dev box does.
       ratchets: true
       agents-drift: true
+      # They test the scripts that build the site.
+      script-suites: true
 
   build:
     name: 🚀 Deploy website on push
