@@ -5,6 +5,8 @@
 ### The site starts in your language
 - The site opened in German for everyone. Now it starts in the first of your browser's languages that it has: German,
   English or French. Without one of them it stays German.
+- The tab's title and the page's language attribute follow. The title is German or English, so a French visitor gets the
+  English one. Until the site has started, both are German.
 
 ### Less of its own code, the same pages
 - The licence text of the fallback fonts comes from ANThology. The licences page still lists it, and a test now starts the
