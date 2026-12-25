@@ -15,6 +15,7 @@
 - The first screen of every main page is now tested for tap targets, labels and contrast, in the light and the dark theme.
   ANThology measures a text's contrast with its own colour. It also fixes the two faults this found: the button for another
   quote was too small to tap, and three colours of code in the light AI post were too pale.
+- The documentation button on a project card takes 48 px taps; it took 40.
 - The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
   whole page.
 - The layout test shows the lists in `dummy_assets/data/`. So a pull request and the deploy check the same pages, and an

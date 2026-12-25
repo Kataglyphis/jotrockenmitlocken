@@ -271,7 +271,6 @@ class _RepoCard extends StatelessWidget {
                   // Its own target inside the card: the card opens the code, this the docs site.
                   TextButton.icon(
                     style: TextButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                     onPressed: () => openUrl(repo.homepage),
