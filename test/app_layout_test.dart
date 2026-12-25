@@ -1,56 +1,97 @@
 @TestOn('vm')
 library;
 
-import 'package:anthology/Media/Markdown/markdown_page.dart' show bundledAssets;
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:anthology/Media/DataTable/anthology_table.dart';
+import 'package:anthology/Media/DataTable/table_data.dart';
 import 'package:anthology_test_support/app_contracts.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_test/flutter_test.dart'
-    show TestOn, TestWidgetsFlutterBinding, setUp, setUpAll, tearDown;
-import 'package:material_ui/material_ui.dart' show Brightness, Locale, Size;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jotrockenmitlocken/main.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  const List<String> routes = <String>[
-    '/landingPage',
-    '/aboutMe',
-    '/data',
-    '/documents',
-    '/projects',
-    '/underTheHood',
-    '/neurons',
-    '/colony',
-    '/privacyPolicy',
-    '/openSourceLicenses',
-    '/aiBlog',
-    '/sqliteTest',
-    '/quotations',
-    '/books',
-    '/films',
-    '/games',
-    '/blockEntries',
-  ];
-  registerAppLayoutTests(app: () => const App(), routes: routes);
+  final TestWidgetsFlutterBinding binding =
+      TestWidgetsFlutterBinding.ensureInitialized();
+  final TestDefaultBinaryMessenger messenger = binding.defaultBinaryMessenger;
+  setUp(() {
+    // The app starts in the device's mode and language: dark shows the switch the contract taps, German has the longest words.
+    binding.platformDispatcher
+      ..platformBrightnessTestValue = Brightness.dark
+      ..localesTestValue = const <Locale>[Locale('de')];
+    // Only a deploy has the real lists in assets/data; with the samples it checks the same pages as a pull request.
+    messenger.allMessagesHandler =
+        (String channel, MessageHandler? handler, ByteData? message) {
+          if (channel == 'flutter/assets') {
+            final String key = utf8.decode(Uint8List.sublistView(message!));
+            if (key.startsWith('assets/data/')) {
+              return SynchronousFuture<ByteData?>(
+                ByteData.sublistView(File('dummy_$key').readAsBytesSync()),
+              );
+            }
+          }
+          return handler == null
+              ? messenger.delegate.send(channel, message)
+              : handler(message);
+        };
+  });
+  tearDown(() {
+    binding.platformDispatcher.clearAllTestValues();
+    messenger.allMessagesHandler = null;
+  });
+
+  // Without its file a page shows a short notice, which would pass every check below.
+  testWidgets('each list stands on its page', (WidgetTester tester) async {
+    rootBundle.clear();
+    await tester.runAsync(() async {
+      await tester.pumpWidget(const App());
+      await Future<void>.delayed(const Duration(seconds: 1));
+    });
+    await tester.pump();
+    for (final String route in const <String>[
+      '/quotations',
+      '/books',
+      '/films',
+      '/games',
+    ]) {
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(route);
+      await tester.pump();
+      await tester.pump();
+      expect(
+        find.bySubtype<AnthologyTable<TableData>>(),
+        findsOneWidget,
+        reason: route,
+      );
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
   registerAppLayoutTests(
     app: () => const App(),
-    // Without the skill "C": the contrast check takes the blurred edge of one thin letter for its colour.
-    routes: <String>[
-      for (final String route in routes)
-        if (route != '/aboutMe') route,
+    routes: const <String>[
+      '/landingPage',
+      '/aboutMe',
+      '/data',
+      '/documents',
+      '/projects',
+      '/underTheHood',
+      '/neurons',
+      '/colony',
+      '/privacyPolicy',
+      '/openSourceLicenses',
+      '/aiBlog',
+      '/sqliteTest',
+      '/quotations',
+      '/books',
+      '/films',
+      '/games',
+      '/blockEntries',
     ],
-    cases: const <(Size, double)>[],
     guidelines: true,
-  );
-  // A file read under an earlier test's clock never arrives in the next test, which would check a spinner.
-  setUpAll(bundledAssets);
-  setUp(rootBundle.clear);
-  // The app starts in the device's mode and language: dark shows the switch the contract taps, German has the longest words.
-  setUp(
-    () => TestWidgetsFlutterBinding.instance.platformDispatcher
-      ..platformBrightnessTestValue = Brightness.dark
-      ..localesTestValue = const <Locale>[Locale('de')],
-  );
-  tearDown(
-    TestWidgetsFlutterBinding.instance.platformDispatcher.clearAllTestValues,
   );
   registerAppNavigationContract(
     app: () => const App(),

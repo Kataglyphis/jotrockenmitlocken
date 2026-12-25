@@ -20,7 +20,7 @@ the settings JSON under `assets/settings/`.
 | `web/` | `index.html`, `manifest.json`, `flutter_bootstrap.js`, `app-icons/`; `css/` and `javascript/` are the hub's |
 | `integration_test/`, `test_driver/` | Frame timings for the `perf` job |
 | `scripts/` | Thin wrappers over hub scripts ([docs/ci.md § Scripts](docs/ci.md#scripts)) |
-| `dummy_assets/` | Samples that nothing bundles or reads |
+| `dummy_assets/` | Samples that nothing bundles; `test/app_layout_test.dart` reads the lists |
 | `third_party/ANThology/` | The shared Flutter package: app shell, settings, shared pages, Markdown, layout, routing, widgets |
 | `third_party/ANTfrastructure/` | The hub: every reusable script, container recipe and build doc |
 

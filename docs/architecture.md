@@ -19,8 +19,9 @@ platform folders. Most building blocks are ANThology's, the shared Flutter packa
 - File buttons use ANThology's `FileActions`: browser downloads, native open and save dialogs, and a
   localized message when an action fails.
 - `test/app_layout_test.dart` hands the routes and the app factory to ANThology's dev-only
-  `anthology_test_support`. OmniAccelerANT runs the same layout cases. In both themes, every page but `/aboutMe`
-  also meets the guidelines for tap targets, labels and contrast.
+  `anthology_test_support`. OmniAccelerANT runs the same layout cases. In both themes, the first screen of every
+  main page also meets the guidelines for tap targets, labels and contrast. The four lists come from
+  `dummy_assets/data/`, on a deploy too.
 
 ## The pages
 

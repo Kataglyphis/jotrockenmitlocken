@@ -12,10 +12,13 @@
 - The quotes, books, films and games are ANThology's `CsvCollectionPage` now. One file describes the four lists, where
   thirteen files each repeated a part of it. A new test holds their texts, columns, widths, order and review links.
 - The frame-time run, its driver and the test for square corners are ANThology's, with the same steps as before.
-- Sixteen main pages are now tested for tap targets, labels and contrast, in the light and the dark theme. `/aboutMe` is
-  the one left out: the contrast check misreads its one-letter label "C".
+- The first screen of every main page is now tested for tap targets, labels and contrast, in the light and the dark theme.
+  ANThology measures a text's contrast with its own colour. It also fixes the two faults this found: the button for another
+  quote was too small to tap, and three colours of code in the light AI post were too pale.
 - The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
   whole page.
+- The layout test shows the lists in `dummy_assets/data/`. So a pull request and the deploy check the same pages, and an
+  edit of a real list cannot stop a deploy.
 - ANThology reads the settings, the posts and the profile, as it does for OmniAccelerANT. The site names only its reviews.
 - The three posts that OmniAccelerANT shows too stand once, in ANThology. The archive they offer comes from there, and its
   line says "your own projects" now, not "you own projects".
