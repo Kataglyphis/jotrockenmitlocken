@@ -12,6 +12,7 @@
   the one left out: the contrast check misreads its one-letter label "C".
 - The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
   whole page.
+- ANThology reads the settings, the posts and the profile, as it does for OmniAccelerANT. The site names only its reviews.
 
 ### One script builds the site
 - `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the
