@@ -46,8 +46,8 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
 - For the newest code, run `bash third_party/ANTfrastructure/linux/scripts/git-sync-branches.sh` (`--dry-run`
   first) ([adopting § Putting every checkout on its branch](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#putting-every-checkout-on-its-branch)).
 - `third_party/ANThology` is a path dependency: a pin bump must keep `flutter pub get` resolving.
-- `go_router` is a dev dependency here, for `test/app_layout_test.dart`, at ANThology's and OmniAccelerANT's
-  range. Move all three together: disjoint ranges make pub refuse the bump.
+- `go_router` stands here at ANThology's and OmniAccelerANT's range. Move all three together: disjoint ranges
+  make pub refuse the bump.
 - `submodule-pins.yml` runs the hub's pin suite; it does not check the `go_router` coupling.
 - Workflows resolve the hub's actions at `@develop`: push a hub change before the change that needs it.
 

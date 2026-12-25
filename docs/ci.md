@@ -31,7 +31,8 @@ for `main` and `develop` and cancels an older run of the same ref, but never one
 
 Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this order:
 
-1. `lint`: the same as `lint-gates.yml`. `build` needs it, so a failure stops the deploy before it starts.
+1. `lint`: the same as `lint-gates.yml`. `build` needs it, so a failure stops the deploy before it starts. CI, the push
+   hook and a run by hand read the gates' switches in the `[lint-gates]` table of `quality-report.toml`.
 2. `build`: the WebDAV sync, then the Dart checks: format, analyze, VM tests with coverage, the `lib/`
    floor (`DART_COVERAGE_MIN` in `scripts/ci-container-steps.sh`), the suites again in Chrome and the
    hub's web artefacts gate.

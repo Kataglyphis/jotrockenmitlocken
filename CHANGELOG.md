@@ -20,7 +20,7 @@
 - The documentation button on a project card takes 48 px taps; it took 40.
 - The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
   whole page.
-- The layout test shows the lists in `dummy_assets/data/`. So a pull request and the deploy check the same pages, and an
+- The layout test shows the lists in `dummy_assets/data/`. So a pull request and the deploy check the same lists, and an
   edit of a real list cannot stop a deploy.
 - ANThology reads the settings, the posts and the profile, as it does for OmniAccelerANT. The site names only its reviews.
 - The three posts that OmniAccelerANT shows too stand once, in ANThology. The archive they offer comes from there, and its
@@ -49,6 +49,10 @@
 ### The pins check on develop always finishes
 - `submodule-pins.yml` stopped its running check at the next push, `develop` included, so a commit there could stay without
   a verdict. Only a branch or a pull request replaces its older run now.
+
+### The lint gates have one place for their switches
+- `quality-report.toml` holds them in its `[lint-gates]` table. CI, the push hook and a run by hand read them there.
+- The badge file names only the CodeQL row. The hub knows the labels of its own workflows.
 
 ### The site wears the kataglyphis-theme
 - The site has the look of my slides: the brand's own colours, square parts and large titles, from ANThology's

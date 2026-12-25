@@ -48,7 +48,7 @@ jobs:
           extra-args: --platform "linux/amd64"
           script: bash /workspace/scripts/ci-container-steps.sh smoke-test
 
-  # Gates `build` (live FTP deploys); must match scripts/run-lint-gates.sh; a `uses:` job may not set timeout-minutes.
+  # Gates `build` (live FTP deploys); a `uses:` job may not set timeout-minutes.
   lint:
     name: 🧹 lint gates
     # Tier 2 and release: the nightly run and release.yml's call (a push event on main); lint-gates.yml grades a pull request.
@@ -57,10 +57,6 @@ jobs:
     with:
       # Top-level only: every scope excludes third_party, so nested submodules would be checked out for nothing.
       submodules: 'true'
-      exclude: third_party
-      # The freeze files are committed, so CI grades as much as the dev box does.
-      ratchets: true
-      agents-drift: true
       # They test the scripts that build the site.
       script-suites: true
 
