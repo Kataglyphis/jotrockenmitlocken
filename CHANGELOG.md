@@ -40,7 +40,7 @@
 ### The Android build asks for what the image ships
 - `android/build.gradle.kts` pinned an NDK that the family image no longer has, and a plugin with a CMake build asked for a
   CMake it never had. Both follow the image now, as in OmniAccelerANT. No CI lane builds the APK, so a test compares the
-  numbers with the pinned hub.
+  numbers with the pinned hub and checks that every plugin gets them.
 
 ### Two copies less under `.github/`
 - `.github/actionlint.yaml` and `.github/FUNDING.yml` are gone. The hub's lint gate brings the runner labels, and the

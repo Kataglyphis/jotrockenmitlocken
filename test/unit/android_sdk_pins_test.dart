@@ -9,6 +9,8 @@ const String _versions =
     'third_party/ANTfrastructure/linux/scripts/01-core/versions.env';
 
 void main() {
+  final String gradle = File('android/build.gradle.kts').readAsStringSync();
+
   // No CI lane builds the APK, so a version that the image no longer ships shows only here.
   test('the Android build asks for the SDK parts that the image ships', () {
     final Map<String, String> image = <String, String>{
@@ -20,7 +22,7 @@ void main() {
       for (final RegExpMatch pin in RegExp(
         r'^extra\["(\w+)"\] = "?([\d.]+)"?\s*$',
         multiLine: true,
-      ).allMatches(File('android/build.gradle.kts').readAsStringSync()))
+      ).allMatches(gradle))
         pin[1]!: pin[2]!,
     };
     expect(asked, <String, String?>{
@@ -32,5 +34,29 @@ void main() {
       'kataglyphisNdk': image['ANDROID_NDK_VERSION'],
       'kataglyphisCmake': image['ANDROID_CMAKE_VERSION'],
     });
+  });
+
+  // Without its line here a plugin builds with a version of its own, which the image may lack.
+  test('every plugin gets each of these versions', () {
+    final String plugins = RegExp(
+      r'^    afterEvaluate \{$(.*?)^    \}$',
+      multiLine: true,
+      dotAll: true,
+    ).firstMatch(gradle)![1]!;
+    expect(
+      <String, String>{
+        for (final RegExpMatch line in RegExp(
+          r'^\s*android\.([\w.]+)(?: = |\()rootProject\.extra\["(\w+)"\]',
+          multiLine: true,
+        ).allMatches(plugins))
+          line[1]!: line[2]!,
+      },
+      <String, String>{
+        'compileSdkVersion': 'kataglyphisCompileSdk',
+        'buildToolsVersion': 'kataglyphisBuildTools',
+        'ndkVersion': 'kataglyphisNdk',
+        'externalNativeBuild.cmake.version': 'kataglyphisCmake',
+      },
+    );
   });
 }
