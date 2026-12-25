@@ -15,6 +15,7 @@
 - ANThology reads the settings, the posts and the profile, as it does for OmniAccelerANT. The site names only its reviews.
 - The three posts that OmniAccelerANT shows too stand once, in ANThology. The archive they offer comes from there, and its
   line says "your own projects" now, not "you own projects".
+- Opening a web address, the search by words and the load that may be repeated are ANThology's helpers.
 
 ### One script builds the site
 - `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the

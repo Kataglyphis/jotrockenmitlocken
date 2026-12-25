@@ -5,7 +5,6 @@ import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
-import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
@@ -16,12 +15,7 @@ import 'package:jotrockenmitlocken/Pages/ProjectsPage/repository_grid.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Opens a full `https://` URL through ANThology's browser helper.
-void openUrl(String url) {
-  final Uri uri = Uri.parse(url);
-  BrowserHelper.launchInBrowser(
-    ExternalLinkConfig(host: uri.host, path: uri.path),
-  );
-}
+void openUrl(String url) => BrowserHelper.open(Uri.parse(url));
 
 /// The featured projects from the Kataglyphis profile, the first one large with its live demo.
 class ProjectsPage extends StatefulWidget {
