@@ -75,9 +75,8 @@ doc/api/
 # scripts/setup-sqlite3-wasm.sh fetches it at the hub's pin and checks its SHA256.
 /web/sqlite3.wasm
 
-# Frame timings: written by test_driver/perf_driver.dart, restored by CI from earlier runs.
+# Frame timings, written by test_driver/perf_driver.dart.
 out/
-.perf-baseline/
 
 /logs/
 
