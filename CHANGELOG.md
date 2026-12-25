@@ -7,6 +7,11 @@
   site and looks for every notice that no package brings along.
 - The quotes, books, films and games are ANThology's `CsvCollectionPage` now. One file describes the four lists, where
   thirteen files each repeated a part of it. A new test holds their texts, columns, widths, order and review links.
+- The frame-time run, its driver and the test for square corners are ANThology's, with the same steps as before.
+- Sixteen main pages are now tested for tap targets, labels and contrast, in the light and the dark theme. `/aboutMe` is
+  the one left out: the contrast check misreads its one-letter label "C".
+- The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
+  whole page.
 
 ### One script builds the site
 - `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the
