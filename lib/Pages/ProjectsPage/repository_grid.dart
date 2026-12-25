@@ -1,5 +1,6 @@
 import 'package:anthology/Media/copy_text_button.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/word_search.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,18 +39,10 @@ class RepositoryGrid extends StatefulWidget {
   }
 
   /// Whether every word of [query] appears, in any case, in [repo]'s name, description or languages.
-  static bool matches(RepoStats repo, String query) {
-    final String haystack = <String>[
-      repo.name,
-      repo.description,
-      ...repo.languages.keys,
-    ].join(' ').toLowerCase();
-    return query
-        .toLowerCase()
-        .split(RegExp(r'\s+'))
-        .where((String word) => word.isNotEmpty)
-        .every(haystack.contains);
-  }
+  static bool matches(RepoStats repo, String query) => matchesWords(
+    query,
+    <String>[repo.name, repo.description, ...repo.languages.keys].join(' '),
+  );
 
   @override
   State<RepositoryGrid> createState() => _RepositoryGridState();
@@ -278,7 +271,6 @@ class _RepoCard extends StatelessWidget {
                   // Its own target inside the card: the card opens the code, this the docs site.
                   TextButton.icon(
                     style: TextButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                     onPressed: () => openUrl(repo.homepage),

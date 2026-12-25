@@ -8,8 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
-import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:anthology/retried_load.dart';
 import 'package:jotrockenmitlocken/Pages/ProjectsPage/language_colors.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
@@ -20,23 +20,15 @@ import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 /// The bundled numbers; `scripts/collect_engineering_stats.py` refreshes them on every deploy.
 const String engineeringStatsPath = 'assets/settings/engineering_stats.json';
 
-Future<EngineeringStats> loadEngineeringStats([AssetBundle? bundle]) {
-  if (bundle != null) return _readEngineeringStats(bundle);
-  // Read and parsed once for the whole app: the projects page, this page and the palette share it.
-  return _engineeringStats ??= _readEngineeringStats(rootBundle).then(
-    (EngineeringStats stats) => _loadedEngineeringStats = stats,
-    onError: (Object error, StackTrace stack) {
-      _engineeringStats = null; // A later visit tries again.
-      Error.throwWithStackTrace(error, stack);
-    },
-  );
-}
+Future<EngineeringStats> loadEngineeringStats([AssetBundle? bundle]) =>
+    bundle == null ? _engineeringStats() : _readEngineeringStats(bundle);
 
-Future<EngineeringStats>? _engineeringStats;
-EngineeringStats? _loadedEngineeringStats;
+// Read and parsed once for the whole app: the projects page, this page and the palette share it.
+final RetriedLoad<EngineeringStats> _engineeringStats =
+    RetriedLoad<EngineeringStats>((_) => _readEngineeringStats(rootBundle));
 
 /// The numbers once [loadEngineeringStats] has read them, else null; for code that cannot wait.
-EngineeringStats? get loadedEngineeringStats => _loadedEngineeringStats;
+EngineeringStats? get loadedEngineeringStats => _engineeringStats.value;
 
 Future<EngineeringStats> _readEngineeringStats(AssetBundle bundle) async {
   final String raw = await bundle.loadString(engineeringStatsPath);
@@ -310,7 +302,6 @@ class _RepoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
-    final Uri uri = Uri.parse(repo.url);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 18),
       child: Column(
@@ -320,9 +311,7 @@ class _RepoRow extends StatelessWidget {
           Semantics(
             link: true,
             child: InkWell(
-              onTap: () => BrowserHelper.launchInBrowser(
-                ExternalLinkConfig(host: uri.host, path: uri.path),
-              ),
+              onTap: () => BrowserHelper.open(Uri.parse(repo.url)),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(

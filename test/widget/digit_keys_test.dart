@@ -108,9 +108,12 @@ void main() {
       (WidgetTester tester) async {
         tester.view.physicalSize = Size(width, 1400);
         tester.view.devicePixelRatio = 1;
-        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        tester.platformDispatcher
+          ..textScaleFactorTestValue = textScale
+          // The language with the longest words.
+          ..localesTestValue = const <Locale>[Locale('de')];
         addTearDown(tester.view.reset);
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
         await tester.runAsync(() async {
           await tester.pumpWidget(const App());
           await Future<void>.delayed(const Duration(seconds: 1));

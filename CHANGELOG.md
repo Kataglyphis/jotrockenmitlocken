@@ -2,6 +2,58 @@
 
 ## [Unreleased]
 
+### The site starts in your language
+- The site opened in German for everyone. Now it starts in the first of your browser's languages that it has: German,
+  English or French. Without one of them it stays German.
+- The tab's title and the page's language attribute follow. The title is German or English, so a French visitor gets the
+  English one. Until the site has started, both are German.
+
+### Less of its own code, the same pages
+- The licence text of the fallback fonts comes from ANThology. The licences page still lists it, and a test now starts the
+  site and looks for every notice that no package brings along.
+- The quotes, books, films and games are ANThology's `CsvCollectionPage` now. One file describes the four lists, where
+  thirteen files each repeated a part of it. A new test holds their texts, columns, widths, order and review links.
+- The frame-time run, its driver and the test for square corners are ANThology's, with the same steps as before.
+- The first screen of every main page is now tested for tap targets, labels and contrast, in the light and the dark theme.
+  ANThology measures a text's contrast with its own colour. It also fixes the two faults this found: the button for another
+  quote was too small to tap, and three colours of code in the light AI post were too pale.
+- The documentation button on a project card takes 48 px taps; it took 40.
+- The layout test saw nine pages only while they were still loading, except in its first case. Now every case sees the
+  whole page.
+- The layout test shows the lists in `dummy_assets/data/`. So a pull request and the deploy check the same lists, and an
+  edit of a real list cannot stop a deploy.
+- ANThology reads the settings, the posts and the profile, as it does for OmniAccelerANT. The site names only its reviews.
+- The three posts that OmniAccelerANT shows too stand once, in ANThology. The archive they offer comes from there, and its
+  line says "your own projects" now, not "you own projects".
+- Opening a web address, the search by words and the load that may be repeated are ANThology's helpers.
+- The tests of ANThology's own classes run in ANThology only. The tests here are about this site.
+
+### One script builds the site
+- `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the
+  fallback fonts, the smaller fonts and the file versions. CI, `build-in-container.sh` and the nginx test all run it.
+- The local container build had no fallback fonts, no smaller fonts and no file versions, and the nginx test had no file
+  versions. So a local test did not see what is deployed.
+- `build-in-container.sh` takes the image's Flutter, as CI does. `FLUTTER_VERSION` still installs another one first. The
+  script also starts on a Windows host with WSL containers, which refused its `--platform` flag.
+- A suite in `scripts/tests/` compares the steps of every path. The push hook and the lint workflow run it.
+
+### The Android build asks for what the image ships
+- `android/build.gradle.kts` pinned an NDK that the family image no longer has, and a plugin with a CMake build asked for a
+  CMake it never had. Both follow the image now, as in OmniAccelerANT. No CI lane builds the APK, so a test compares the
+  numbers with the pinned hub and checks that every plugin gets them.
+
+### Two copies less under `.github/`
+- `.github/actionlint.yaml` and `.github/FUNDING.yml` are gone. The hub's lint gate brings the runner labels, and the
+  account's `.github` repository the sponsor link.
+
+### The pins check on develop always finishes
+- `submodule-pins.yml` stopped its running check at the next push, `develop` included, so a commit there could stay without
+  a verdict. Only a branch or a pull request replaces its older run now.
+
+### The lint gates have one place for their switches
+- `quality-report.toml` holds them in its `[lint-gates]` table. CI, the push hook and a run by hand read them there.
+- The badge file names only the CodeQL row. The hub knows the labels of its own workflows.
+
 ### The site wears the kataglyphis-theme
 - The site has the look of my slides: the brand's own colours, square parts and large titles, from ANThology's
   `kataglyphisTheme`. Pictures, the ant field, the drawing pad and the bars are square too, and a test keeps it that way.

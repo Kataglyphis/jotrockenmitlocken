@@ -168,6 +168,18 @@ void main() {
     );
   });
 
+  testWidgets('its buttons are large enough to tap', (
+    WidgetTester tester,
+  ) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_host());
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    handle.dispose();
+  });
+
   testWidgets(
     'only a repository with a docs site shows a documentation button',
     (WidgetTester tester) async {

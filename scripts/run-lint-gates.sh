@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run-lint-gates.sh - the hub lint aggregator over this repo, with the same arguments web.yml's lint job passes.
+# run-lint-gates.sh - the hub lint aggregator over this repo, with the switches of quality-report.toml's [lint-gates] table.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -14,11 +14,4 @@ if [ "$#" -gt 0 ]; then
   exit 2
 fi
 
-HUB_LINT_GATES_RELATIVE="linux/scripts/run-lint-gates.sh"
-
-# Both submodules are graded in their own repos; the freeze files for --ratchets are committed.
-antfrastructure_exec "${HUB_LINT_GATES_RELATIVE}" \
-  "${KATAGLYPHIS_REPO_ROOT}" \
-  --exclude third_party \
-  --ratchets \
-  --agents-drift
+antfrastructure_exec linux/scripts/run-lint-gates.sh "${KATAGLYPHIS_REPO_ROOT}"

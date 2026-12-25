@@ -7,6 +7,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/locale_helpers.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/Widgets/Motion/reveal.dart';
 import 'package:jotrockenmitlocken/Pages/HomePage/search_trail.dart';
@@ -152,7 +153,7 @@ class _HeroText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final bool german = Localizations.localeOf(context).languageCode == 'de';
+    final bool german = isGermanLocale(context);
     final String title = german
         ? appAttributes.appSettings.appTitleDe
         : appAttributes.appSettings.appTitleEn;

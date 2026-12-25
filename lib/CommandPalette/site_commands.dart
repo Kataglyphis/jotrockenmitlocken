@@ -111,12 +111,7 @@ List<PaletteCommand> siteCommands(
           ...repo.topLanguages(),
           repo.description,
         ],
-        run: () {
-          final Uri uri = Uri.parse(repo.url);
-          BrowserHelper.launchInBrowser(
-            ExternalLinkConfig(host: uri.host, path: uri.path),
-          );
-        },
+        run: () => BrowserHelper.open(Uri.parse(repo.url)),
       ),
     ...profileCommands(context, socialLinks),
   ];

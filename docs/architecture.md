@@ -19,7 +19,9 @@ platform folders. Most building blocks are ANThology's, the shared Flutter packa
 - File buttons use ANThology's `FileActions`: browser downloads, native open and save dialogs, and a
   localized message when an action fails.
 - `test/app_layout_test.dart` hands the routes and the app factory to ANThology's dev-only
-  `anthology_test_support`. OmniAccelerANT runs the same layout cases.
+  `anthology_test_support`. OmniAccelerANT runs the same layout cases. In both themes, the first screen of every
+  main page also meets the guidelines for tap targets, labels and contrast. The four lists come from
+  `dummy_assets/data/`, on a deploy too.
 
 ## The pages
 
@@ -33,6 +35,9 @@ uses theme colours.
 
 The sun starts where it stands now. `solar_position.dart` computes it with NOAA's formulas. The
 place is a guess from the time zone. The page asks for no location. A slider runs the day.
+
+The lists of quotes, books, films and games are ANThology's `CsvCollectionPage`.
+`lib/Pages/DataPage/collections.dart` describes each one: its file, its texts, its columns and its order.
 
 Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
 the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`, and ANThology builds
@@ -80,7 +85,7 @@ this for a skill. ANThology's `SkillTable` draws the card.
 - Every web build passes `--no-web-resources-cdn`, so the engine comes from `canvaskit/` on this site.
 - `pubspec.yaml` declares a `Roboto` family from ANThology's TTF, which the engine would otherwise fetch
   from fonts.gstatic.com.
-- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where both build phases put
+- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where `scripts/build-web.sh` puts
   the hub's locked Noto chunks
   ([hub README](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/linux/webserver/README.md#fallback-fonts-from-the-site)).
 - The CSP names no other host. The smoke test (`CHECK_LOCAL_ENGINE`, `CHECK_FALLBACK_FONTS`) and the
@@ -89,7 +94,7 @@ this for a skill. ANThology's `SkillTable` draws the card.
 ## Fonts and licences
 
 - Montserrat and Roboto come from the anthology package.
-- The licences page lists the fallback fonts' OFL notice (`lib/fallback_font_licenses.dart`), the app's
+- The licences page lists the fallback fonts' OFL notice (ANThology's `registerFallbackFontLicenses`), the app's
   `LICENSE` (`lib/project_license.dart`) and Roboto's text. A new bundled third-party file adds its text
   through ANThology's `registerAssetLicense`.
 
@@ -110,6 +115,7 @@ ARB files in `lib/l10n/` (template: `app_en.arb`) generate `app_localizations*.d
 - `ios/`, `macos/`, `android/`, `windows/` and `linux/` hold platform boilerplate.
 - Android follows OmniAccelerANT's setup: AGP's built-in Kotlin, with the KGP in
   `android/settings.gradle.kts` declared but never applied. The image's `/opt/android-sdk` is read-only,
-  so `android/build.gradle.kts` pins compileSdk, build-tools and the NDK to what it ships.
+  so `android/build.gradle.kts` pins compileSdk, build-tools, the NDK and CMake to what it ships. A test
+  compares the numbers with the pinned hub's `versions.env`.
 - No CI lane builds the APK; `flutter build apk --release` in the family image is the check. The Dart
   checks' artefacts gate still validates the Android manifest and launcher resources.

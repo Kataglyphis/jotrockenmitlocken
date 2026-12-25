@@ -20,7 +20,7 @@ the settings JSON under `assets/settings/`.
 | `web/` | `index.html`, `manifest.json`, `flutter_bootstrap.js`, `app-icons/`; `css/` and `javascript/` are the hub's |
 | `integration_test/`, `test_driver/` | Frame timings for the `perf` job |
 | `scripts/` | Thin wrappers over hub scripts ([docs/ci.md § Scripts](docs/ci.md#scripts)) |
-| `dummy_assets/` | Samples that nothing bundles or reads |
+| `dummy_assets/` | Samples that nothing bundles; `test/app_layout_test.dart` reads the lists |
 | `third_party/ANThology/` | The shared Flutter package: app shell, settings, shared pages, Markdown, layout, routing, widgets |
 | `third_party/ANTfrastructure/` | The hub: every reusable script, container recipe and build doc |
 
@@ -46,8 +46,8 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
 - For the newest code, run `bash third_party/ANTfrastructure/linux/scripts/git-sync-branches.sh` (`--dry-run`
   first) ([adopting § Putting every checkout on its branch](third_party/ANTfrastructure/docs/adopting-in-a-new-project.md#putting-every-checkout-on-its-branch)).
 - `third_party/ANThology` is a path dependency: a pin bump must keep `flutter pub get` resolving.
-- `go_router` is a dev dependency here, for `test/app_layout_test.dart`, at ANThology's and OmniAccelerANT's
-  range. Move all three together: disjoint ranges make pub refuse the bump.
+- `go_router` stands here at ANThology's and OmniAccelerANT's range. Move all three together: disjoint ranges
+  make pub refuse the bump.
 - `submodule-pins.yml` runs the hub's pin suite; it does not check the `go_router` coupling.
 - Workflows resolve the hub's actions at `@develop`: push a hub change before the change that needs it.
 
@@ -87,8 +87,10 @@ Without Flutter on the host, run a step in the image:
 | Dart gate | `bash scripts/run-dart-checks.sh` | CI image or host with Flutter |
 | CI's whole Dart phase: coverage floor, Chrome, artefacts | `bash scripts/ci-container-steps.sh dart-checks` | CI image |
 | Lint gates | `bash scripts/run-lint-gates.sh` | host |
+| Script suites | `bash scripts/linux/pre-push-checks.sh` | host |
 | Frame timings | `bash scripts/ci-container-steps.sh perf` | CI image |
-| Web release build | `flutter build web --release --wasm --no-web-resources-cdn` | CI image or host |
+| Web release build, as deployed | `bash scripts/build-web.sh` | CI image, or host with Flutter and fontTools |
+| The same build without Flutter on the host | `bash scripts/build-in-container.sh` | host with nerdctl, docker or wslc |
 | Local web server | `flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0` | host |
 | HTTP smoke test | `bash scripts/run-nginx-integration-test.sh` | host with nerdctl or docker |
 | Browser console test | `python3 scripts/capture_console_errors.py` | host ([prerequisites](docs/ci.md#end-to-end-tests)) |
