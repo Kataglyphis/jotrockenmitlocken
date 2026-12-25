@@ -110,6 +110,7 @@ ARB files in `lib/l10n/` (template: `app_en.arb`) generate `app_localizations*.d
 - `ios/`, `macos/`, `android/`, `windows/` and `linux/` hold platform boilerplate.
 - Android follows OmniAccelerANT's setup: AGP's built-in Kotlin, with the KGP in
   `android/settings.gradle.kts` declared but never applied. The image's `/opt/android-sdk` is read-only,
-  so `android/build.gradle.kts` pins compileSdk, build-tools and the NDK to what it ships.
+  so `android/build.gradle.kts` pins compileSdk, build-tools, the NDK and CMake to what it ships. A test
+  compares the numbers with the pinned hub's `versions.env`.
 - No CI lane builds the APK; `flutter build apk --release` in the family image is the check. The Dart
   checks' artefacts gate still validates the Android manifest and launcher resources.
