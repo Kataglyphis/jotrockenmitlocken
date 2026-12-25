@@ -12,7 +12,7 @@ antfrastructure_source linux/scripts/05-frameworks/flutter/lane-prologue.sh
 antfrastructure_source linux/scripts/01-core/http-readiness.sh
 
 usage() {
-  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf>" >&2
+  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf|build-apk|build-linux>" >&2
 }
 
 # The floor sits under the 76.1 % of lib/ measured on 2026-10-21 without the WebDAV content.
@@ -62,6 +62,18 @@ phase_perf() {
   xvfb-run -a flutter drive --profile -d linux     --driver=test_driver/perf_driver.dart --target=integration_test/performance_test.dart
 }
 
+phase_build_apk() {
+  # android-arm64 is Flutter's name for the hub's ANDROID_TARGET_ABI; a debug key signs.
+  flutter build apk --release --target-platform android-arm64
+}
+
+phase_build_linux() {
+  flutter build linux --release
+  # A wrong library order builds and starts, and aborts only at the first C++ exception.
+  bash "$(antfrastructure_path linux/scripts/05-frameworks/flutter/check-flutter-unwinder-order.sh)" \
+    "${KATAGLYPHIS_REPO_ROOT}"/build/linux/*/release/bundle/jotrockenmitlocken
+}
+
 if [ "$#" -ne 1 ]; then
   echo "Error: exactly one phase argument required (got: $#)." >&2
   usage
@@ -76,6 +88,8 @@ case "${PHASE}" in
   smoke-test) phase_smoke_test ;;
   build-web-canvaskit) bash "${KATAGLYPHIS_REPO_ROOT}/scripts/build-web.sh" --canvaskit ;;
   perf) phase_perf ;;
+  build-apk) phase_build_apk ;;
+  build-linux) phase_build_linux ;;
   *)
     echo "Error: unknown phase: ${PHASE}" >&2
     usage
