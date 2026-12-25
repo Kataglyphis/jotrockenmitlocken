@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### The pins check on develop always finishes
+- `submodule-pins.yml` stopped its running check at the next push, `develop` included, so a commit there could stay without
+  a verdict. Only a branch or a pull request replaces its older run now.
+
 ### The site wears the kataglyphis-theme
 - The site has the look of my slides: the brand's own colours, square parts and large titles, from ANThology's
   `kataglyphisTheme`. Pictures, the ant field, the drawing pad and the bars are square too, and a test keeps it that way.
