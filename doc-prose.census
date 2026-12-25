@@ -11,7 +11,7 @@ docs/getting-started.md | avg-sentence | 10.6
 docs/getting-started.md | long-share | 0.0
 docs/getting-started.md | ids-per-k | 0.0
 docs/getting-started.md | bold-per-k | 2.0
-docs/publishing-posts.md | avg-sentence | 11.6
-docs/publishing-posts.md | long-share | 1.8
+docs/publishing-posts.md | avg-sentence | 11.3
+docs/publishing-posts.md | long-share | 1.6
 docs/publishing-posts.md | ids-per-k | 1.0
 docs/publishing-posts.md | bold-per-k | 2.0

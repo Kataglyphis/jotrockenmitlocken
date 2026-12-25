@@ -47,6 +47,8 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
   - `["de","en"]` or `["en","de"]`: switch between English and German
   - `["de","en","fr"]` (the committed setting): switch between German, English and French
 
+  The site starts in the browser's first language that the list has. Without one it takes the list's first.
+
 ## Publish a new blog post
 
 - Open `assets/settings/blog_settings.json`.
@@ -86,9 +88,9 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 	},
 ```
 
-- A post that ANThology brings needs two fields: `{"routingName": "/aiBlog", "shared": true}`. The entry's own `docsDesc`
-  files come before the shared ones
-  ([ANThology's page](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md#pages-commands-settings-and-the-owners-profile)).
+- A post of ANThology needs two fields: `{"routingName": "/aiBlog", "shared": true}`. Files in the entry's own
+  `docsDesc` come first. The rules:
+  [ANThology's page](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md#pages-commands-settings-and-the-owners-profile).
 - Give each post its own directory, `assets/documents/blog/<post>/`. List it in `pubspec.yaml`.
 - Commit its Markdown, pictures and downloads with the entry. Pull requests build without WebDAV, and
   `test/bootstrap_settings_test.dart` fails when a listed post is missing.

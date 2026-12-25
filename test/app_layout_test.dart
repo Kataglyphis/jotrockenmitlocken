@@ -6,7 +6,7 @@ import 'package:anthology_test_support/app_contracts.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart'
     show TestOn, TestWidgetsFlutterBinding, setUp, setUpAll, tearDown;
-import 'package:material_ui/material_ui.dart' show Brightness, Size;
+import 'package:material_ui/material_ui.dart' show Brightness, Locale, Size;
 import 'package:jotrockenmitlocken/main.dart';
 
 void main() {
@@ -43,20 +43,14 @@ void main() {
   // A file read under an earlier test's clock never arrives in the next test, which would check a spinner.
   setUpAll(bundledAssets);
   setUp(rootBundle.clear);
-  // The app starts in the device's mode; the contract taps the switch a dark start shows.
+  // The app starts in the device's mode and language: dark shows the switch the contract taps, German has the longest words.
   setUp(
-    () =>
-        TestWidgetsFlutterBinding
-                .instance
-                .platformDispatcher
-                .platformBrightnessTestValue =
-            Brightness.dark,
+    () => TestWidgetsFlutterBinding.instance.platformDispatcher
+      ..platformBrightnessTestValue = Brightness.dark
+      ..localesTestValue = const <Locale>[Locale('de')],
   );
   tearDown(
-    TestWidgetsFlutterBinding
-        .instance
-        .platformDispatcher
-        .clearPlatformBrightnessTestValue,
+    TestWidgetsFlutterBinding.instance.platformDispatcher.clearAllTestValues,
   );
   registerAppNavigationContract(
     app: () => const App(),
