@@ -25,7 +25,8 @@ The Flutter app behind [jonasheinle.de](https://jonasheinle.de/): blog posts, bo
 reviews, data tables and downloadable documents. A post is a Markdown file and a page is a JSON
 entry, so new content needs no code. The content is private and fetched from WebDAV at build
 time. The code is open source; its reusable widgets live in
-[ANThology](https://github.com/Kataglyphis/ANThology). Targets: web, Linux, Windows, Android, iOS.
+[ANThology](https://github.com/Kataglyphis/ANThology). Only the website is released.
+The Linux and Android apps are built every night. The Windows and iOS apps are not checked.
 
 ## Highlights
 

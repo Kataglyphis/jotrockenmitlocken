@@ -35,10 +35,46 @@ jobs:
     uses: ./.github/workflows/web.yml
     secrets: inherit
 
+  # No release holds these apps, so only this build shows a fault in a platform folder or in a plugin's native code.
+  native:
+    name: Native app (${{ matrix.target }})
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      # One broken app must not hide the other's verdict.
+      fail-fast: false
+      matrix:
+        include:
+          # The Android SDK is in the image's add-on only (third_party/ANTfrastructure/docs/addon-images.md).
+          - target: Android
+            addon: android
+            phase: build-apk
+          - target: Linux
+            addon: ''
+            phase: build-linux
+    steps:
+      - name: 🚚 Prepare CI host
+        uses: Kataglyphis/ANTfrastructure/.github/actions/prepare-linux-ci-host@develop
+        with:
+          addon: ${{ matrix.addon }}
+          fetch-depth: '1'
+          submodules: recursive
+
+      - name: Build the release app
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        with:
+          addon: ${{ matrix.addon }}
+          extra-args: --platform "linux/amd64"
+          script: bash /workspace/scripts/ci-container-steps.sh ${{ matrix.phase }}
+
   # Never skipped: a skipped required check counts as passed.
   verdict:
     name: Nightly verdict
-    needs: [changed, web]
+    needs: [changed, web, native]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5

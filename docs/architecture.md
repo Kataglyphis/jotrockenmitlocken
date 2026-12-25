@@ -118,5 +118,7 @@ ARB files in `lib/l10n/` (template: `app_en.arb`) generate `app_localizations*.d
   so `android/build.gradle.kts` applies the hub's [`image-sdk.gradle`](../third_party/ANTfrastructure/docs/addon-images.md#an-app-builds-on-the-images-sdk-parts).
   It takes the compile SDK, build tools, NDK and CMake from the image. It stands above `evaluationDependsOn`,
   which evaluates `:app` at once.
-- No CI lane builds the APK; `flutter build apk --release` in the family image is the check. The Dart
-  checks' artefacts gate still validates the Android manifest and launcher resources.
+- The nightly run builds the Android and the Linux app ([ci.md § The native apps](ci.md#the-native-apps)).
+  Nothing builds `windows/`, `ios/` and `macos/`, so a fault there stays unseen.
+- A pull request builds no APK. The Dart checks' artefacts gate validates the Android manifest and launcher
+  resources there.

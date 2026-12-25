@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### The Android and the Linux app are built every night
+- `nightly.yml` builds both in release mode when `develop` moved, and a failed build turns the nightly verdict red. Until
+  now nothing built the APK, and only the frame-time run built the Linux app, in profile mode.
+- Nothing is uploaded or released, and the APK has a debug key. The README says now which targets are checked: nothing
+  builds the Windows and iOS apps.
+
 ### The site starts in your language
 - The site opened in German for everyone. Now it starts in the first of your browser's languages that it has: German,
   English or French. Without one of them it stays German.

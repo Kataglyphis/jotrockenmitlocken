@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test-web-build.sh: CI, the local container and the nginx test build the site by the same steps, over a recording flutter, python3 and container engine.
+# test-web-build.sh: CI, the local container and the nginx test build the site by the same steps, and the nightly run builds the native apps, over a recording flutter, python3 and container engine.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -27,6 +27,7 @@ done
 for program in setup-sqlite3-wasm.sh fetch-fallback-fonts.py version-web-build.py; do
   recorder "${hub}/scripts/05-frameworks/flutter/${program}"
 done
+recorder "${hub}/scripts/05-frameworks/flutter/check-flutter-unwinder-order.sh"
 recorder "${hub}/webserver/scripts/flutter-nginx-integration-test.sh"
 recorder "${site}/bin/python3"
 cat > "${site}/bin/flutter" <<EOF
@@ -37,6 +38,10 @@ case "\$*" in
     [ ! -e build/web/old.js ] || echo "flutter found an older build" >> "${log}"
     mkdir -p build/web
     : > build/web/index.html
+    ;;
+  "build linux "*)
+    mkdir -p build/linux/x64/release/bundle
+    : > build/linux/x64/release/bundle/jotrockenmitlocken
     ;;
 esac
 echo "flutter \$*" >> "${log}"
@@ -106,6 +111,16 @@ t_case "ENGINE reaches the runner"
 t_assert_eq "engine option --engine
 engine option docker
 $(build_steps --wasm)" "$(ENGINE=docker steps bash scripts/build-in-container.sh)"
+
+t_case "the nightly run builds the Android and the Linux app, and its verdict waits for both"
+nightly="${root}/.github/workflows/nightly.yml"
+t_assert_eq "build-apk
+build-linux" "$(sed -n 's/^ *phase: //p' "${nightly}" | tr -d '\r')"
+t_assert_eq "    needs: [changed, web, native]" "$(grep -F 'needs: [' "${nightly}" | tr -d '\r')"
+t_assert_eq "flutter build apk --release --target-platform android-arm64" "$(steps bash scripts/ci-container-steps.sh build-apk)"
+t_assert_eq "flutter build linux --release
+check-flutter-unwinder-order.sh build/linux/x64/release/bundle/jotrockenmitlocken" \
+  "$(steps bash scripts/ci-container-steps.sh build-linux)"
 
 t_case "an unknown option builds nothing"
 t_assert_eq "exit 2" "$(steps bash scripts/build-web.sh --wasm)"

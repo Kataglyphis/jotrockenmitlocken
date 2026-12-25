@@ -10,7 +10,7 @@ the family's lanes run: the hub's
 | --- | --- | --- |
 | `release.yml` | Push to `main` | The version check, `web.yml`, then the tag `v<version>` and its notes. Every merge into `main` needs a new version in `pubspec.yaml` and its CHANGELOG section |
 | `web.yml` | Pull request; `nightly.yml` calls it on `develop`, `release.yml` on `main` | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
-| `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop`, then the `Nightly verdict` |
+| `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop` and [the native apps](#the-native-apps), then the `Nightly verdict` |
 | `codeql.yml` | Weekly, push to `main`, by hand | The hub's CodeQL workflow over Actions, JavaScript/TypeScript and Python |
 | `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates, then the suites in `scripts/tests/` |
 | `python-static.yml` | Push and pull request, `main` and `develop` | The hub's Ruff and ty check |
@@ -67,6 +67,24 @@ Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this ord
   secrets on by name (`-e WEBDAV_PASSWORD`), so no value is on a command line. Outside the image the
   script stops with exit 2.
 
+## The native apps
+
+The `native` job of `nightly.yml` builds the Android and the Linux app in release mode, each on its own
+runner. A pull request and a release do not build them.
+
+| App | Phase of `ci-container-steps.sh` | Image | What it proves |
+| --- | --- | --- | --- |
+| Android | `build-apk` | The family image's `android` add-on | Gradle, the plugins and the Dart code build an arm64-v8a APK |
+| Linux | `build-linux` | The family image | The bundle builds and loads `libgcc_s` ahead of Flutter's engine |
+
+- A failed build turns the `Nightly verdict` red, like a failed website lane. One app's failure does not stop the other.
+- The job uploads nothing. It has no signing key, so Gradle signs the APK with a debug key. The build has no
+  WebDAV content.
+- It does not start the apps. The `perf` job starts the Linux app in profile mode.
+- The versions of the SDK parts come from the image ([architecture.md](architecture.md#platform-folders-and-android)).
+- To build them by hand: `gh workflow run nightly.yml --ref <branch> -f force=true`. The run also calls
+  `web.yml`, which deploys the dev domains only from `develop`.
+
 ## Scripts
 
 Every script under `scripts/` is a thin wrapper over the hub; fix behaviour in the hub, never in the
@@ -76,7 +94,7 @@ wrapper.
 | --- | --- |
 | `build-web.sh` | The hub's `flutter_build_web`, `fetch-fallback-fonts.py` and `version-web-build.py`; CI, the container and the nginx test build with it |
 | `build-in-container.sh` | The hub's `run-in-ci-image.sh`, for CI's build phases; with `FLUTTER_VERSION` and `FLUTTER_SDK_SHA256` it installs that Flutter first |
-| `ci-container-steps.sh` | The phases `web.yml` runs in the image, over `flutter_lane_prepare_env` |
+| `ci-container-steps.sh` | The phases `web.yml` and `nightly.yml` run in the image, over `flutter_lane_prepare_env` |
 | `run-dart-checks.sh` | The hub's Flutter gate, `flutter_checks.sh` |
 | `integration-smoke-test.sh` | The hub's Flutter-web smoke test |
 | `run-nginx-integration-test.sh` | The hub's `flutter-nginx-integration-test.sh`; runs `build-web.sh` only without `build/web`, sets the CSP hosts |

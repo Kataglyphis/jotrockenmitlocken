@@ -69,7 +69,7 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
   ([architecture.md § Pages and routing](docs/architecture.md#pages-and-routing)).
 - Add a bundled third-party file's licence through ANThology's `registerAssetLicense`.
 - Keep the shared Flutter artefact gate in the Dart checks: it validates the Android manifest and launcher
-  resources, though CI builds no APK.
+  resources. A pull request builds no APK.
 - Touch `ios/`, `macos/`, `android/`, `windows/` or `linux/` only when asked.
 - Expect no real content locally: without the WebDAV secrets the app shows ANThology's sample blog and
   empty tables.
@@ -89,6 +89,8 @@ Without Flutter on the host, run a step in the image:
 | Lint gates | `bash scripts/run-lint-gates.sh` | host |
 | Script suites | `bash scripts/linux/pre-push-checks.sh` | host |
 | Frame timings | `bash scripts/ci-container-steps.sh perf` | CI image |
+| The Linux app, as built nightly | `bash scripts/ci-container-steps.sh build-linux` | CI image |
+| The Android app, as built nightly | `bash scripts/ci-container-steps.sh build-apk` | CI image's [`android` add-on](third_party/ANTfrastructure/docs/addon-images.md#the-android-add-on-latest-android) |
 | Web release build, as deployed | `bash scripts/build-web.sh` | CI image, or host with Flutter and fontTools |
 | The same build without Flutter on the host | `bash scripts/build-in-container.sh` | host with nerdctl, docker or wslc |
 | Local web server | `flutter run -d web-server --profile --web-port 8080 --web-hostname 0.0.0.0` | host |
