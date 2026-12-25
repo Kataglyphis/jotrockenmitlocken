@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Two copies less under `.github/`
+- `.github/actionlint.yaml` and `.github/FUNDING.yml` are gone. The hub's lint gate brings the runner labels, and the
+  account's `.github` repository the sponsor link.
+
 ### The pins check on develop always finishes
 - `submodule-pins.yml` stopped its running check at the next push, `develop` included, so a commit there could stay without
   a verdict. Only a branch or a pull request replaces its older run now.
