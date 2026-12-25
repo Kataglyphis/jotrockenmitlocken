@@ -24,7 +24,7 @@ cp -R "${root}/scripts/lib" "${root}"/scripts/*.sh "${site}/scripts/"
 for library in 05-frameworks/flutter/lane-prologue.sh 01-core/http-readiness.sh; do
   printf 'source %q\n' "$(antfrastructure_path "linux/scripts/${library}")" > "${hub}/scripts/${library}"
 done
-for program in setup-sqlite3-wasm.sh setup-flutter.sh fetch-fallback-fonts.py version-web-build.py; do
+for program in setup-sqlite3-wasm.sh fetch-fallback-fonts.py version-web-build.py; do
   recorder "${hub}/scripts/05-frameworks/flutter/${program}"
 done
 recorder "${hub}/webserver/scripts/flutter-nginx-integration-test.sh"
@@ -41,7 +41,12 @@ case "\$*" in
 esac
 echo "flutter \$*" >> "${log}"
 EOF
-# The container is this shell at the fixture's root, where the image has /workspace.
+# The installer finds the checksum of its version in the environment.
+cat > "${hub}/scripts/05-frameworks/flutter/setup-flutter.sh" <<EOF
+#!/usr/bin/env bash
+echo "FLUTTER_SDK_SHA256=\${FLUTTER_SDK_SHA256:-} \${0##*/} \$*" >> "${log}"
+EOF
+# The container is this shell at the fixture's root, where the image has /workspace, without the host's variables.
 cat > "${hub}/scripts/run-in-ci-image.sh" <<EOF
 #!/usr/bin/env bash
 cd "\$1"
@@ -51,7 +56,7 @@ while [ "\$1" != -- ]; do
   shift
 done
 shift
-exec "\$@"
+exec env -u FLUTTER_VERSION -u FLUTTER_SDK_SHA256 "\$@"
 EOF
 chmod +x "${site}/bin/flutter"
 
@@ -93,9 +98,9 @@ t_case "the local container builds as CI does"
 t_assert_eq "$(build_steps --wasm)" "$(steps bash scripts/build-in-container.sh)"
 t_assert_eq "$(build_steps)" "$(steps bash scripts/build-in-container.sh --canvaskit)"
 
-t_case "FLUTTER_VERSION installs that Flutter before the build"
-t_assert_eq "setup-flutter.sh --arch x64 --version 3.49.1 --dir /opt
-$(build_steps --wasm)" "$(FLUTTER_VERSION=3.49.1 steps bash scripts/build-in-container.sh)"
+t_case "FLUTTER_VERSION installs that Flutter with its checksum before the build"
+t_assert_eq "FLUTTER_SDK_SHA256=5e1f setup-flutter.sh --arch x64 --version 3.49.1 --dir /opt
+$(build_steps --wasm)" "$(FLUTTER_VERSION=3.49.1 FLUTTER_SDK_SHA256=5e1f steps bash scripts/build-in-container.sh)"
 
 t_case "ENGINE reaches the runner"
 t_assert_eq "engine option --engine
