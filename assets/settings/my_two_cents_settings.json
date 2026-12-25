@@ -17,9 +17,9 @@
 				"additionalInfo": "~47KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},
@@ -49,9 +49,9 @@
 				"additionalInfo": "~47KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	}

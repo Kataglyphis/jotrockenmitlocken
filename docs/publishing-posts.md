@@ -78,14 +78,17 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 				"additionalInfo": "~47KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},
 ```
 
+- A post that ANThology brings needs two fields: `{"routingName": "/aiBlog", "shared": true}`. The entry's own `docsDesc`
+  files come before the shared ones
+  ([ANThology's page](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md#pages-commands-settings-and-the-owners-profile)).
 - Give each post its own directory, `assets/documents/blog/<post>/`. List it in `pubspec.yaml`.
 - Commit its Markdown, pictures and downloads with the entry. Pull requests build without WebDAV, and
   `test/bootstrap_settings_test.dart` fails when a listed post is missing.
@@ -125,9 +128,9 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 				"additionalInfo": "~47KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},

@@ -25,8 +25,10 @@ void main() {
   // Only listed posts: a deploy's WebDAV sync also brings old copies the site does not show.
   test('every picture and film the posts in this repository show is there', () {
     final settings = File('assets/settings/blog_settings.json');
+    // A post of ANThology names no file here; that package checks its own.
     final posts = (jsonDecode(settings.readAsStringSync()) as List<dynamic>)
-        .map((post) => (post as Map<String, dynamic>)['filePath'] as String)
+        .map((post) => (post as Map<String, dynamic>)['filePath'])
+        .whereType<String>()
         .where((path) => path.startsWith('assets/'))
         .map(File.new);
     expect(posts, isNotEmpty);
