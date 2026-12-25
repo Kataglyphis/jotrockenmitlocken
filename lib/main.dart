@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
 import 'package:anthology/Pages/Home/default_home_config.dart';
 import 'package:anthology/Pages/blog_dependent_screen_configurations.dart';
@@ -23,7 +24,6 @@ import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:jotrockenmitlocken/Pages/jotrockenmitlocken_screen_configurations.dart';
 import 'package:jotrockenmitlocken/Routing/jotrockenmitlocken_router.dart';
-import 'package:jotrockenmitlocken/fallback_font_licenses.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 import 'package:anthology/kataglyphis_profile.dart';
 import 'package:jotrockenmitlocken/project_license.dart';

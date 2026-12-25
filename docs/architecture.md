@@ -89,7 +89,7 @@ this for a skill. ANThology's `SkillTable` draws the card.
 ## Fonts and licences
 
 - Montserrat and Roboto come from the anthology package.
-- The licences page lists the fallback fonts' OFL notice (`lib/fallback_font_licenses.dart`), the app's
+- The licences page lists the fallback fonts' OFL notice (ANThology's `registerFallbackFontLicenses`), the app's
   `LICENSE` (`lib/project_license.dart`) and Roboto's text. A new bundled third-party file adds its text
   through ANThology's `registerAssetLicense`.
 

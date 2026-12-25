@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Less of its own code, the same pages
+- The licence text of the fallback fonts comes from ANThology. The licences page still lists it, and a test now starts the
+  site and looks for every notice that no package brings along.
+
 ### One script builds the site
 - `scripts/build-web.sh` is the whole web build: the pinned `sqlite3.wasm`, the release build in an empty `build/web`, the
   fallback fonts, the smaller fonts and the file versions. CI, `build-in-container.sh` and the nginx test all run it.
