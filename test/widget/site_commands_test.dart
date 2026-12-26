@@ -120,7 +120,7 @@ void main() {
       containsAll(<String>['CV, German', 'CV, English']),
     );
     final PaletteCommand cv = filterCommands(commands, 'cv german').single;
-    expect(cv.detail, 'PDF, 47 KB');
+    expect(cv.detail, 'PDF, 40 KB');
     expect(filterCommands(commands, 'master').single.detail, 'PDF, 47 MB');
     cv.run();
     await tester.pump();
