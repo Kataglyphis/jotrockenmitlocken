@@ -12,13 +12,13 @@ List<File> siteDocuments(AppLocalizations l10n) => <File>[
     baseDir: 'assets/documents/cv/',
     title: 'CV_Jonas_Heinle_german.pdf',
     label: l10n.cvGerman,
-    additionalInfo: 'PDF, 47 KB',
+    additionalInfo: 'PDF, 40 KB',
   ),
   File(
     baseDir: 'assets/documents/cv/',
     title: 'CV_Jonas_Heinle_english.pdf',
     label: l10n.cvEnglish,
-    additionalInfo: 'PDF, 46 KB',
+    additionalInfo: 'PDF, 39 KB',
   ),
   File(
     baseDir: 'assets/documents/thesis/',

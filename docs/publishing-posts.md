@@ -72,12 +72,12 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
 				"baseDir": "packages/anthology/assets/documents/blog/",
@@ -122,12 +122,12 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
 				"baseDir": "packages/anthology/assets/documents/blog/",
