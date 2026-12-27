@@ -1,5 +1,0 @@
-{
- "extra": [
-  {"path": "github-code-scanning/codeql", "label": "CodeQL"}
- ]
-}
