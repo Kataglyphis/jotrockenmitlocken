@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-27 — The same badges as every repository
+
+- The badges follow the hub's one set: the same names in the same order in every repository, and the rest behind
+  `All workflows`. A badge turns red only for a run on the default branch.
+
 ### The Android and the Linux app are built every night
 - `nightly.yml` builds both in release mode when `develop` moved, and a failed build turns the nightly verdict red. Until
   now nothing built the APK, and only the frame-time run built the Linux app, in profile mode.
