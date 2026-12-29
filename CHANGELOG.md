@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — The loading message and the cookie notice speak French
+
+- A French visitor read both in English. They come from ANTfrastructure's shared web scripts, which know French now.
+
 ### 2026-12-29 — A release is built once
 
 - `release.yml` with `candidate=true` builds the site on `develop`, shows it on the dev domain and keeps the files. `main`
