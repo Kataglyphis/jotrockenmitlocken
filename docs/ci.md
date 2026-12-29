@@ -8,8 +8,8 @@ the family's lanes run: the hub's
 
 | Workflow | When | What it runs |
 | --- | --- | --- |
-| `release.yml` | Push to `main` | The version check, `web.yml`, then the tag `v<version>` and its notes. Every merge into `main` needs a new version in `pubspec.yaml` and its CHANGELOG section |
-| `web.yml` | Pull request; `nightly.yml` calls it on `develop`, `release.yml` on `main` | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
+| `release.yml` | By hand on `develop`; push to `main` | [The release](#the-release) |
+| `web.yml` | Pull request; `nightly.yml` and `release.yml` call it | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
 | `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop` and [the native apps](#the-native-apps), then the `Nightly verdict` |
 | `codeql.yml` | Weekly, push to `main`, by hand | The hub's CodeQL workflow over Actions, JavaScript/TypeScript and Python |
 | `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates, then the suites in `scripts/tests/` |
@@ -39,8 +39,8 @@ Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this ord
 3. Still in `build`: `scripts/build-web.sh`, and the smoke test. The script makes the release build in an
    empty `build/web`, adds the fallback fonts, shrinks the fonts and gives each file a version. The smoke
    test also checks the shared shell, the local engine and the fallback fonts.
-4. Still in `build`: the FTP deploy. `main` deploys WASM to the production domain; `develop` deploys
-   WASM and CanvasKit to the dev domains.
+4. Still in `build`: the FTP deploy. `develop` deploys WASM and CanvasKit to the dev domains; `main` deploys WASM to
+   the production domain, but only [without a candidate](#the-release).
 5. `perf` and `docs` run beside `build` and wait for neither.
 
 - The live-site check runs after each upload: `scripts/check-live-site.py <url>` loads every route in
@@ -66,6 +66,20 @@ Called by `nightly.yml` or `release.yml`, `web.yml` runs these jobs, in this ord
 - The WebDAV sync runs in the image, on its pinned CPython. `run-in-linux-container` passes the four
   secrets on by name (`-e WEBDAV_PASSWORD`), so no value is on a command line. Outside the image the
   script stops with exit 2.
+
+## The release
+
+Every push to `main` is a release and needs a new version in `pubspec.yaml` with its CHANGELOG section. The site is
+[built once](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/release-build-once.md):
+
+1. `gh workflow run release.yml --ref develop -f candidate=true` runs `web.yml` on `develop`. It shows the site on the
+   dev domains and keeps the same files as the upload `main-site`.
+2. The owner looks at the dev domain and moves `main` to exactly that commit by fast-forward.
+3. `main` tags `v<version>`, uploads the kept files to the production domain and checks the live site.
+
+- The site has the WebDAV content of the candidate's run. A post that came later needs a new candidate.
+- When the upload fails, the tag stands already: rerun the failed job.
+- Without a candidate, `main` runs `web.yml` first and deploys what it builds.
 
 ## The native apps
 
