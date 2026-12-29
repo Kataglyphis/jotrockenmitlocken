@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
 ### 2026-12-29 — The loading message and the cookie notice speak French
 
 - A French visitor read both in English. They come from ANTfrastructure's shared web scripts, which know French now.
