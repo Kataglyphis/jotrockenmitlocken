@@ -5,6 +5,7 @@
 ### 2026-12-29 — The loading message and the cookie notice speak French
 
 - A French visitor read both in English. They come from ANTfrastructure's shared web scripts, which know French now.
+- The German cookie notice says "du" now, no longer "Sie".
 
 ### 2026-12-29 — A release is built once
 
