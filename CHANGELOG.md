@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### 2026-12-31 — sqlite3 3.9.5
+
+- `sqlite3` 3.9.5 with the hub's web build, and the hub at its develop of 31 December.
+
 ## [1.8.0] - 2026-12-29
 
 ### 2026-12-29 — The loading message and the cookie notice speak French
