@@ -2,22 +2,20 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Url/browser_helper.dart';
-import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/check_status.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/engineering_stats.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
+import 'package:anthology/Decoration/section_heading.dart';
+import 'package:anthology/Widgets/Motion/hover_zoom.dart';
+import 'package:jotrockenmitlocken/Pages/ProjectsPage/repository_grid.dart';
 import 'package:jotrockenmitlocken/l10n/app_localizations.dart';
 
 /// Opens a full `https://` URL through ANThology's browser helper.
-void openUrl(String url) {
-  final Uri uri = Uri.parse(url);
-  BrowserHelper.launchInBrowser(
-    ExternalLinkConfig(host: uri.host, path: uri.path),
-  );
-}
+void openUrl(String url) => BrowserHelper.open(Uri.parse(url));
 
 /// The featured projects from the Kataglyphis profile, the first one large with its live demo.
 class ProjectsPage extends StatefulWidget {
@@ -42,6 +40,8 @@ class _ProjectsPageState extends State<ProjectsPage> {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     return FutureBuilder<EngineeringStats>(
       future: _stats,
+      // Usually read already (the palette starts it): then the page opens with its data, not a spinner.
+      initialData: loadedEngineeringStats,
       builder: (BuildContext context, AsyncSnapshot<EngineeringStats> snap) {
         return ContentPage(
           appAttributes: widget.appAttributes,
@@ -63,6 +63,20 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   ),
                 ],
                 const Divider(height: 1),
+                if (snap.requireData.more.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 64),
+                  SectionHeading(l10n.projectsMoreHeading),
+                  const SizedBox(height: 12),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: Text(
+                      l10n.projectsMoreIntro,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  RepositoryGrid(repositories: snap.requireData.more),
+                ],
               ];
             } else if (snap.hasError) {
               body = <Widget>[
@@ -104,18 +118,20 @@ class _ProjectRow extends StatelessWidget {
     final String? image = project.image;
     final Widget? picture = image == null
         ? null
-        : ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+        : ClipRect(
             child: lead
-                ? Image.asset(
-                    image,
-                    fit: BoxFit.cover,
-                    semanticLabel: l10n.projectsScreenshot(repo.name),
+                ? HoverZoom(
+                    scale: 1.03,
+                    child: SizedAssetImage(
+                      image,
+                      fit: BoxFit.cover,
+                      semanticLabel: l10n.projectsScreenshot(repo.name),
+                    ),
                   )
                 : ColoredBox(
                     color: scheme.surfaceContainerHigh,
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       child: Image.asset(
                         image,
                         width: 72,
@@ -200,7 +216,8 @@ class _ProjectRow extends StatelessWidget {
           Expanded(flex: 5, child: details),
         ],
       );
-    } else if (lead) {
+    } else if (lead || !wide) {
+      // On a phone the text gets the whole width; beside a logo it would wrap every few words.
       layout = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[picture, const SizedBox(height: 20), details],

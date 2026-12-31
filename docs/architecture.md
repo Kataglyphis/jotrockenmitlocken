@@ -19,22 +19,29 @@ platform folders. Most building blocks are ANThology's, the shared Flutter packa
 - File buttons use ANThology's `FileActions`: browser downloads, native open and save dialogs, and a
   localized message when an action fails.
 - `test/app_layout_test.dart` hands the routes and the app factory to ANThology's dev-only
-  `anthology_test_support`. OmniAccelerANT runs the same layout cases.
+  `anthology_test_support`. OmniAccelerANT runs the same layout cases. In both themes, the first screen of every
+  main page also meets the guidelines for tap targets, labels and contrast. The four lists come from
+  `dummy_assets/data/`, on a deploy too.
 
 ## The pages
 
 The home page lives in `lib/Pages/HomePage/`. It opens on the sky a *Cataglyphis* desert ant
 navigates by. `shaders/sky_compass.frag` draws the sky's polarization as a fisheye. The sun follows
 the pointer. `polarization.dart` holds the same model in Dart, for the tests and for engines without
-runtime shaders. The blog's entries follow in the order of `blog_settings.json`. Their
-`landingPageAlignment` no longer places them. Every page uses the Kataglyphis theme from ANThology's
-shell. The site sets no theme, font or colour of its own. The disc uses theme colours.
+runtime shaders. The blog's entries follow in the order of `blog_settings.json`, as ANThology's
+`BlogEntries`. Every page uses ANThology's `kataglyphisTheme`, which `lib/main.dart`
+hands to the shell as its `themeBuilder`. It keeps the shell's font and the colour chosen in the shell. The disc
+uses theme colours.
 
 The sun starts where it stands now. `solar_position.dart` computes it with NOAA's formulas. The
 place is a guess from the time zone. The page asks for no location. A slider runs the day.
 
+The lists of quotes, books, films and games are ANThology's `CsvCollectionPage`.
+`lib/Pages/DataPage/collections.dart` describes each one: its file, its texts, its columns and its order.
+
 Ctrl+K or Cmd+K opens a command palette over every page (`lib/CommandPalette/`). It lists the pages,
-the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`.
+the blog entries and the profiles. ANThology's shell adds it through `overlayBuilder`, and ANThology builds
+the commands that OmniAccelerANT has too.
 
 The page "Under the hood" (`/underTheHood`) shows real numbers about the work. On every deploy,
 `web.yml` runs `scripts/collect_engineering_stats.py`. It reads the public repositories from GitHub
@@ -56,14 +63,20 @@ The page "Projects" (`/projects`) shows the featured projects. The Kataglyphis p
 in `third_party/Kataglyphis/profile/projects.json`. The collector fetches each image into `assets/projects/`. Names,
 descriptions, docs links and checks come from GitHub. OmniAccelerANT links to its live web app.
 
+The skills on the page "About me" lead to projects. The collector writes up to three repositories per
+skill into the same file. A repository matches by a GitHub topic, or by at least 10 % or 100 KB of code
+in the language. Archived repositories come last. `skills` in the profile's `projects.json` overrides
+this for a skill. ANThology's `SkillTable` draws the card.
+
 ## The web shell
 
 - `web/css/` and `web/javascript/` are copies of the hub's `shared/web/`, declared in
   `.antfrastructure-shared.manifest`. The lint gates' `shared-config` check fails an edit here: change
   them in the hub and run `sync-shared-config.sh --repo-root . --write`.
 - `web/.htaccess` is the hub's Apache template under this repo's header.
-- `web/index.html` keeps the shell's markup and script order (`test/unit/web_html_test.dart`). `main()`
-  removes the loading overlay with ANThology's `dismissBootOverlay()`.
+- `web/index.html` keeps the shell's markup and script order (`test/unit/web_html_test.dart`). ANThology's
+  app shell removes the start screen once it has drawn a page. The colours are DocumANTation's
+  (`web/css/brand.css`) and follow the browser's light or dark scheme.
 - The app icons are in `web/app-icons/`, never `web/icons/`: the production Apache maps `/icons/` to its
   own directory ([getting-started.md § App icons](getting-started.md#app-icons)).
 
@@ -72,7 +85,7 @@ descriptions, docs links and checks come from GitHub. OmniAccelerANT links to it
 - Every web build passes `--no-web-resources-cdn`, so the engine comes from `canvaskit/` on this site.
 - `pubspec.yaml` declares a `Roboto` family from ANThology's TTF, which the engine would otherwise fetch
   from fonts.gstatic.com.
-- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where both build phases put
+- `web/flutter_bootstrap.js` sets `fontFallbackBaseUrl: "fallback-fonts/"`, where `scripts/build-web.sh` puts
   the hub's locked Noto chunks
   ([hub README](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/linux/webserver/README.md#fallback-fonts-from-the-site)).
 - The CSP names no other host. The smoke test (`CHECK_LOCAL_ENGINE`, `CHECK_FALLBACK_FONTS`) and the
@@ -81,7 +94,7 @@ descriptions, docs links and checks come from GitHub. OmniAccelerANT links to it
 ## Fonts and licences
 
 - Montserrat and Roboto come from the anthology package.
-- The licences page lists the fallback fonts' OFL notice (`lib/fallback_font_licenses.dart`), the app's
+- The licences page lists the fallback fonts' OFL notice (ANThology's `registerFallbackFontLicenses`), the app's
   `LICENSE` (`lib/project_license.dart`) and Roboto's text. A new bundled third-party file adds its text
   through ANThology's `registerAssetLicense`.
 
@@ -102,6 +115,10 @@ ARB files in `lib/l10n/` (template: `app_en.arb`) generate `app_localizations*.d
 - `ios/`, `macos/`, `android/`, `windows/` and `linux/` hold platform boilerplate.
 - Android follows OmniAccelerANT's setup: AGP's built-in Kotlin, with the KGP in
   `android/settings.gradle.kts` declared but never applied. The image's `/opt/android-sdk` is read-only,
-  so `android/build.gradle.kts` pins compileSdk, build-tools and the NDK to what it ships.
-- No CI lane builds the APK; `flutter build apk --release` in the family image is the check. The Dart
-  checks' artefacts gate still validates the Android manifest and launcher resources.
+  so `android/build.gradle.kts` applies the hub's [`image-sdk.gradle`](../third_party/ANTfrastructure/docs/addon-images.md#an-app-builds-on-the-images-sdk-parts).
+  It takes the compile SDK, build tools, NDK and CMake from the image. It stands above `evaluationDependsOn`,
+  which evaluates `:app` at once.
+- The nightly run builds the Android and the Linux app ([ci.md § The native apps](ci.md#the-native-apps)).
+  Nothing builds `windows/`, `ios/` and `macos/`, so a fault there stays unseen.
+- A pull request builds no APK. The Dart checks' artefacts gate validates the Android manifest and launcher
+  resources there.

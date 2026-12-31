@@ -26,8 +26,8 @@ PDF or to presentation slides.
 ## Content
 
 All source code is open source, free to use and ready to go. The website data is separate from its
-view (MVC best practice): this repo has only the dummy entries, not my blog posts, which are my
-intellectual property.
+view (MVC best practice): this repo has the dummy entries and the posts I publish here. My other
+content is my intellectual property and stays private.
 
 The `assets` directory holds every file the app includes (fonts and the shared images come from
 the ANThology package):
@@ -47,6 +47,8 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
   - `["de","en"]` or `["en","de"]`: switch between English and German
   - `["de","en","fr"]` (the committed setting): switch between German, English and French
 
+  The site starts in the browser's first language that the list has. Without one it takes the list's first.
+
 ## Publish a new blog post
 
 - Open `assets/settings/blog_settings.json`.
@@ -64,29 +66,40 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 		"fileAdditionalInfo": "PDF version",
 		"fileBaseDir": "assets/documents/blog/",
 		"lastModified":"03.04.2024",
-		"landingPageAlignment":"left",
 		"landingPageEntryImagePath": "assets/images/ML_CV.jpeg",
 		"landingPageEntryImageCaptioning": "image source: https://pyimagesearch.com/2023/03/30/machine-learning-computer-vision/",
 		"docsDesc": [
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},
 ```
 
+- A post of ANThology needs two fields: `{"routingName": "/aiBlog", "shared": true}`. Files in the entry's own
+  `docsDesc` come first. The rules:
+  [ANThology's page](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md#pages-commands-settings-and-the-owners-profile).
+- Give each post its own directory, `assets/documents/blog/<post>/`. List it in `pubspec.yaml`.
+- Commit its Markdown, pictures and downloads with the entry. Pull requests build without WebDAV, and
+  `test/bootstrap_settings_test.dart` fails when a listed post is missing.
+- Show a film as a still picture inside a link to the film, as the K3 post does. Both files go into the post's
+  directory, and the still is 16:9. The page draws a play button on it. The film loads only after a press. Without the
+  film in the build, the plain still remains.
+- Keep a film under the 500 KiB of the `large-files` gate. H.264 (`.mp4`) plays everywhere. VP9 (`.webm`) keeps small
+  text readable at that size. An iPhone needs iOS 17.4 for it. Put a larger film into the same directory on WebDAV. The
+  deploy bundles it.
 - Every file an entry names must be bundled with the app. Flutter bundles only the files directly
   in a directory listed under `flutter: assets:` in `pubspec.yaml`, and the example's
   `assets/documents/blog/` and `assets/images/aiBlog/` are no longer listed (they moved into
@@ -109,17 +122,17 @@ Kataglyphis repository, mounted at `third_party/Kataglyphis`. ANThology reads it
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},

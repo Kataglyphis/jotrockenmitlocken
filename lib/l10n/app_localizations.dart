@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -80,8 +80,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -89,9 +88,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -203,18 +200,6 @@ abstract class AppLocalizations {
   /// **'CV and documents'**
   String get homeDocuments;
 
-  /// No description provided for @homeEntriesHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'From the blog'**
-  String get homeEntriesHeading;
-
-  /// No description provided for @homeSourceCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Source code'**
-  String get homeSourceCode;
-
   /// No description provided for @homeSkyCaption.
   ///
   /// In en, this message translates to:
@@ -239,23 +224,11 @@ abstract class AppLocalizations {
   /// **'Search the site'**
   String get homePalette;
 
-  /// No description provided for @paletteHint.
+  /// No description provided for @paletteRepository.
   ///
   /// In en, this message translates to:
-  /// **'Go to a page or open a profile'**
-  String get paletteHint;
-
-  /// No description provided for @paletteNoMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing matches “{query}”.'**
-  String paletteNoMatch(String query);
-
-  /// No description provided for @paletteOpenProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {name}'**
-  String paletteOpenProfile(String name);
+  /// **'Repository on GitHub'**
+  String get paletteRepository;
 
   /// No description provided for @underTheHood.
   ///
@@ -365,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Draw a digit here'**
   String get neuronsDrawHere;
 
+  /// No description provided for @neuronsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get neuronsUndo;
+
   /// No description provided for @neuronsClear.
   ///
   /// In en, this message translates to:
@@ -410,13 +389,13 @@ abstract class AppLocalizations {
   /// No description provided for @colonyIntro.
   ///
   /// In en, this message translates to:
-  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food.'**
+  /// **'{count} ants search for food. None of them knows the map. Each one smells three spots ahead and lays scent as it walks: one scent on the way out, another on the way home. Scent fades, so only paths that ants keep using survive. Tap the field to put down food, or draw walls in the ants\' way; the eraser takes them away again.'**
   String colonyIntro(int count);
 
   /// No description provided for @colonyFieldLabel.
   ///
   /// In en, this message translates to:
-  /// **'The ant field. Tap to put down food.'**
+  /// **'The ant field. A tap puts down food or, with Wall picked, a wall; a drag draws walls.'**
   String get colonyFieldLabel;
 
   /// No description provided for @colonyRun.
@@ -436,6 +415,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start over'**
   String get colonyReset;
+
+  /// Button that starts the colony anew with two walls between the nest and the food.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with walls'**
+  String get colonyMaze;
+
+  /// No description provided for @colonySpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get colonySpeed;
+
+  /// Label of the choice of colony size on the colony page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ants'**
+  String get colonyAnts;
+
+  /// Label of the choice between putting down food and drawing walls on the colony field.
+  ///
+  /// In en, this message translates to:
+  /// **'What the field puts down'**
+  String get colonyTool;
+
+  /// No description provided for @colonyToolFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get colonyToolFood;
+
+  /// No description provided for @colonyToolWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall'**
+  String get colonyToolWall;
+
+  /// Tool that rubs out walls on the colony field.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get colonyToolErase;
+
+  /// Button that saves the colony field as a PNG picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Save picture'**
+  String get colonySave;
+
+  /// Switch that shows or hides the scent trails on the colony field.
+  ///
+  /// In en, this message translates to:
+  /// **'Trails'**
+  String get colonyTrails;
+
+  /// Label of the choice how fast the colony's scent trails fade.
+  ///
+  /// In en, this message translates to:
+  /// **'Scent fades'**
+  String get colonyScent;
+
+  /// Scent fades fast.
+  ///
+  /// In en, this message translates to:
+  /// **'fast'**
+  String get colonyScentFast;
+
+  /// Scent fades at the usual rate.
+  ///
+  /// In en, this message translates to:
+  /// **'normal'**
+  String get colonyScentNormal;
+
+  /// Scent fades slowly.
+  ///
+  /// In en, this message translates to:
+  /// **'slowly'**
+  String get colonyScentSlow;
+
+  /// Legend under the colony field: what each colour means.
+  ///
+  /// In en, this message translates to:
+  /// **'Nest'**
+  String get colonyLegendNest;
+
+  /// No description provided for @colonyLegendFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get colonyLegendFood;
+
+  /// No description provided for @colonyLegendAnt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ant'**
+  String get colonyLegendAnt;
+
+  /// No description provided for @colonyLegendCarrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Ant carrying food'**
+  String get colonyLegendCarrying;
+
+  /// No description provided for @colonyLegendHomeTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail home'**
+  String get colonyLegendHomeTrail;
+
+  /// No description provided for @colonyLegendFoodTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail to food'**
+  String get colonyLegendFoodTrail;
+
+  /// No description provided for @colonyLegendWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall'**
+  String get colonyLegendWall;
+
+  /// Label of the sparkline of food delivered over time on the colony page.
+  ///
+  /// In en, this message translates to:
+  /// **'Food brought home per {steps} steps; latest {count}'**
+  String colonyRate(int steps, int count);
+
+  /// Tooltip naming a control's keyboard shortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut: {key}'**
+  String keyShortcut(String key);
+
+  /// The Delete key's name as printed on this language's keyboards.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get keyDelete;
+
+  /// The space bar's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get keySpace;
+
+  /// Title of the dialog listing a page's keyboard shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
 
   /// No description provided for @colonyDelivered.
   ///
@@ -473,6 +602,12 @@ abstract class AppLocalizations {
   /// **'Documentation'**
   String get projectsDocs;
 
+  /// Tooltip of the button on a repository card that copies its git clone command.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the git clone command'**
+  String get projectsCopyClone;
+
   /// No description provided for @projectsSource.
   ///
   /// In en, this message translates to:
@@ -503,11 +638,95 @@ abstract class AppLocalizations {
   /// **'The projects could not be loaded: {error}'**
   String projectsLoadError(String error);
 
+  /// No description provided for @projectsMoreHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'More repositories'**
+  String get projectsMoreHeading;
+
+  /// No description provided for @projectsMoreIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else I build in the open, the biggest first. Search for a word or pick a language to narrow it down.'**
+  String get projectsMoreIntro;
+
+  /// No description provided for @projectsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get projectsFilterAll;
+
+  /// No description provided for @projectsFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Main language'**
+  String get projectsFilterLabel;
+
+  /// Hint of the search field above the projects page's repository cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Search repositories'**
+  String get projectsSearch;
+
+  /// Tooltip of the button that empties that search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get projectsSearchClear;
+
+  /// No description provided for @projectsMoreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 repository} other{{count} repositories}}'**
+  String projectsMoreCount(int count);
+
   /// No description provided for @neuronsSample.
   ///
   /// In en, this message translates to:
   /// **'Draw an example'**
   String get neuronsSample;
+
+  /// Button that starts the digit game.
+  ///
+  /// In en, this message translates to:
+  /// **'Play: draw what is asked'**
+  String get neuronsChallenge;
+
+  /// The digit the game asks for.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a {digit}'**
+  String neuronsChallengeAsk(int digit);
+
+  /// Said when the net reads the asked digit sure enough.
+  ///
+  /// In en, this message translates to:
+  /// **'The net reads your {digit}!'**
+  String neuronsChallengeHit(int digit);
+
+  /// How many asked digits were read.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None read yet} =1{1 read} other{{count} read}}'**
+  String neuronsChallengeScore(int count);
+
+  /// Button for the next asked digit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next digit'**
+  String get neuronsChallengeNext;
+
+  /// Button that skips the asked digit.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get neuronsChallengeSkip;
+
+  /// Tooltip of the button that ends the game.
+  ///
+  /// In en, this message translates to:
+  /// **'End the game'**
+  String get neuronsChallengeStop;
 
   /// No description provided for @neuronsNothingYet.
   ///

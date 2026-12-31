@@ -12,7 +12,7 @@ antfrastructure_source linux/scripts/05-frameworks/flutter/lane-prologue.sh
 antfrastructure_source linux/scripts/01-core/http-readiness.sh
 
 usage() {
-  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf>" >&2
+  echo "Usage: $0 <dart-checks|build-web-wasm|smoke-test|build-web-canvaskit|perf|build-apk|build-linux>" >&2
 }
 
 # The floor sits under the 76.1 % of lib/ measured on 2026-10-21 without the WebDAV content.
@@ -24,49 +24,15 @@ container_prologue() {
   cd "${KATAGLYPHIS_REPO_ROOT}"
 }
 
-# web/sqlite3.wasm is untracked, so every phase that tests or builds the web app fetches the pinned, checked copy.
-fetch_sqlite3_wasm() {
-  bash "${KATAGLYPHIS_REPO_ROOT}/scripts/setup-sqlite3-wasm.sh"
-}
-
 phase_dart_checks() {
-  fetch_sqlite3_wasm
+  # web/sqlite3.wasm is untracked, so the phase that tests the web app fetches the pinned, checked copy.
+  bash "${KATAGLYPHIS_REPO_ROOT}/scripts/setup-sqlite3-wasm.sh"
   bash "${KATAGLYPHIS_REPO_ROOT}/scripts/run-dart-checks.sh"
   bash "$(antfrastructure_path linux/scripts/05-frameworks/flutter/check-dart-coverage.sh)"     --min "${DART_COVERAGE_MIN}" --lcov "${KATAGLYPHIS_REPO_ROOT}/build/coverage/lcov.info"     --repo-root "${KATAGLYPHIS_REPO_ROOT}"
   # Again in the image's Chrome, where the site runs; the @TestOn('vm') files read the checkout and sit out.
   flutter test --platform chrome
   # The icons sit in web/app-icons/: Apache's default Alias /icons/ hides a site's own icons/.
   python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/check-web-artefacts.py)"     --repo-root "${KATAGLYPHIS_REPO_ROOT}" --icons-dir app-icons
-}
-
-# The engine's emoji and symbol fonts, where web/flutter_bootstrap.js's fontFallbackBaseUrl points.
-fetch_fallback_fonts() {
-  python3 "$(antfrastructure_path linux/scripts/05-frameworks/flutter/fetch-fallback-fonts.py)"     --dest "${KATAGLYPHIS_REPO_ROOT}/build/web/fallback-fonts"
-}
-
-# Browsers keep .js and .wasm for a year (web/.htaccess), so each build needs new addresses.
-version_web_build() {
-  python3 "${KATAGLYPHIS_REPO_ROOT}/scripts/version-web-build.py" "${KATAGLYPHIS_REPO_ROOT}/build/web"
-}
-
-phase_build_web_wasm() {
-  # Per-user config, so per-container: enable web in the container that builds.
-  flutter config --enable-web
-  fetch_sqlite3_wasm
-  # Every engine file from this site, none from Google's CDN (owner, 2026-10-21).
-  flutter_build_web --wasm --no-web-resources-cdn
-  fetch_fallback_fonts
-  version_web_build
-}
-
-phase_build_web_canvaskit() {
-  flutter config --enable-web
-  # Drop the WASM output so the bundles never mix; no -f, since a missing build/web means the WASM build never ran.
-  rm -r "${KATAGLYPHIS_REPO_ROOT}/build/web/"
-  fetch_sqlite3_wasm
-  flutter_build_web --no-web-resources-cdn
-  fetch_fallback_fonts
-  version_web_build
 }
 
 SERVER_PID=""
@@ -96,6 +62,18 @@ phase_perf() {
   xvfb-run -a flutter drive --profile -d linux     --driver=test_driver/perf_driver.dart --target=integration_test/performance_test.dart
 }
 
+phase_build_apk() {
+  # android-arm64 is Flutter's name for the hub's ANDROID_TARGET_ABI; a debug key signs.
+  flutter build apk --release --target-platform android-arm64
+}
+
+phase_build_linux() {
+  flutter build linux --release
+  # A wrong library order builds and starts, and aborts only at the first C++ exception.
+  bash "$(antfrastructure_path linux/scripts/05-frameworks/flutter/check-flutter-unwinder-order.sh)" \
+    "${KATAGLYPHIS_REPO_ROOT}"/build/linux/*/release/bundle/jotrockenmitlocken
+}
+
 if [ "$#" -ne 1 ]; then
   echo "Error: exactly one phase argument required (got: $#)." >&2
   usage
@@ -106,10 +84,12 @@ PHASE="$1"
 container_prologue
 case "${PHASE}" in
   dart-checks) phase_dart_checks ;;
-  build-web-wasm) phase_build_web_wasm ;;
+  build-web-wasm) bash "${KATAGLYPHIS_REPO_ROOT}/scripts/build-web.sh" ;;
   smoke-test) phase_smoke_test ;;
-  build-web-canvaskit) phase_build_web_canvaskit ;;
+  build-web-canvaskit) bash "${KATAGLYPHIS_REPO_ROOT}/scripts/build-web.sh" --canvaskit ;;
   perf) phase_perf ;;
+  build-apk) phase_build_apk ;;
+  build-linux) phase_build_linux ;;
   *)
     echo "Error: unknown phase: ${PHASE}" >&2
     usage

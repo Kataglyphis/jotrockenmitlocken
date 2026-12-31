@@ -1,8 +1,14 @@
+// Reads the checkout and the bundle; a browser test serves no files.
+@TestOn('vm')
+library;
+
 import 'dart:io';
 
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jotrockenmitlocken/main.dart' as site;
 import 'package:jotrockenmitlocken/project_license.dart';
 
 void main() {
@@ -15,8 +21,6 @@ void main() {
       expect(bundled, File('LICENSE').readAsStringSync());
       expect(bundled, contains('MIT License'));
     },
-    // Reads the checkout; a browser test serves no files.
-    testOn: 'vm',
   );
 
   test('registerProjectLicense lists the app under its own licence', () async {
@@ -28,5 +32,26 @@ void main() {
         )
         .timeout(const Duration(seconds: 10));
     expect(entry.paragraphs.first.text, contains('MIT License'));
-  }, testOn: 'vm');
+  });
+
+  testWidgets('the site lists every notice that no package brings along', (
+    WidgetTester tester,
+  ) async {
+    addTearDown(LicenseRegistry.reset);
+    site.main();
+    final Set<String> missing = <String>{
+      projectLicensePackage,
+      'MNIST (digit net weights)',
+      ...fallbackFontFamilies,
+    };
+    await tester.runAsync(
+      () => LicenseRegistry.licenses
+          .firstWhere((LicenseEntry entry) {
+            missing.removeAll(entry.packages);
+            return missing.isEmpty;
+          })
+          .timeout(const Duration(seconds: 10)),
+    );
+    expect(missing, isEmpty);
+  });
 }

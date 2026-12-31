@@ -9,17 +9,17 @@
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	},
@@ -41,17 +41,17 @@
 			{
 				"baseDir":"assets/documents/cv/",
 				"title":"CV_Jonas_Heinle_english.pdf",
-				"additionalInfo": "~46KB English"
+				"additionalInfo": "~39KB English"
 			},
 			{
 				"baseDir": "assets/documents/cv/",
 				"title": "CV_Jonas_Heinle_german.pdf",
-				"additionalInfo": "~47KB German"
+				"additionalInfo": "~40KB German"
 			},
 			{
-				"baseDir": "assets/data/",
+				"baseDir": "packages/anthology/assets/documents/blog/",
 				"title": "WorleyNoiseTextures.zip",
-				"additionalInfo": "Use it for you own projects."
+				"additionalInfo": "Use it for your own projects."
 			}
 		]
 	}

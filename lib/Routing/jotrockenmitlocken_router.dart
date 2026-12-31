@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:jotrockenmitlocken/Pages/AboutMePage/about_me_page.dart';
 import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_overview_page.dart';
-import 'package:jotrockenmitlocken/Pages/DataPage/BooksPage/books_page.dart';
-import 'package:jotrockenmitlocken/Pages/DataPage/FilmsPage/films_page.dart';
-import 'package:jotrockenmitlocken/Pages/DataPage/GamesPage/games_page.dart';
+import 'package:jotrockenmitlocken/Pages/DataPage/collections.dart';
 import 'package:jotrockenmitlocken/Pages/DataPage/data_page.dart';
 import 'package:jotrockenmitlocken/Pages/DocumentsPage/documents_page.dart';
 import 'package:jotrockenmitlocken/Pages/ColonyPage/colony_page.dart';
@@ -13,12 +11,14 @@ import 'package:jotrockenmitlocken/Pages/ProjectsPage/projects_page.dart';
 import 'package:jotrockenmitlocken/Pages/UnderTheHood/under_the_hood_page.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 
-import 'package:jotrockenmitlocken/Pages/DataPage/QuotesPage/quotes_page.dart';
+import 'package:anthology/Media/DataTable/csv_collection.dart';
 import 'package:anthology/Pages/Sqlite/sqlite_test_page.dart';
+import 'package:anthology/Pages/csv_collection_page.dart';
 import 'package:anthology/Routing/router_creater.dart';
 
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/Pages/stateful_branch_info_provider.dart';
+import 'package:anthology/Widgets/Motion/page_entrance.dart';
 
 /// Every jotrockenmitlocken route, each paired with its [StatefulBranchInfoProvider]; the navigation bar's pages first.
 class JotrockenMitLockenRoutes extends RoutesCreator {
@@ -32,7 +32,7 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
   ) {
     final screens =
         blogDependentAppAttributes.blogDependentScreenConfigurations;
-    return [
+    final List<(Widget, StatefulBranchInfoProvider)> pages = [
       ..._getNavBarPagesAndConfigs(appAttributes),
       ...footerPagesWithConfigs(appAttributes),
       ...blogPagesWithConfigs(appAttributes, screens.getBlogPagesConfig()),
@@ -43,31 +43,29 @@ class JotrockenMitLockenRoutes extends RoutesCreator {
       ),
       ...errorPagesWithConfigs(appAttributes),
     ];
+    return <(Widget, StatefulBranchInfoProvider)>[
+      for (final (Widget page, StatefulBranchInfoProvider config) in pages)
+        (PageEntrance(child: page), config),
+    ];
   }
 
   List<(Widget, StatefulBranchInfoProvider)> _getDataPagesAndConfigs(
     AppAttributes appAttributes,
   ) {
+    final reviews = blogDependentAppAttributes.twoCentsConfigs;
     return pairPagesWithConfigs(
       [
-        QuotesPage(
-          footer: getFooter(appAttributes),
-          appAttributes: appAttributes,
-        ),
-        BooksPage(
-          footer: getFooter(appAttributes),
-          appAttributes: appAttributes,
-          blogDependentAppAttributes: blogDependentAppAttributes,
-        ),
-        FilmsPage(
-          footer: getFooter(appAttributes),
-          appAttributes: appAttributes,
-        ),
-        GamesPage(
-          footer: getFooter(appAttributes),
-          appAttributes: appAttributes,
-          blogDependentAppAttributes: blogDependentAppAttributes,
-        ),
+        for (final CsvCollection collection in <CsvCollection>[
+          quotesCollection,
+          booksCollection(reviews),
+          filmsCollection,
+          gamesCollection(reviews),
+        ])
+          CsvCollectionPage(
+            footer: getFooter(appAttributes),
+            appAttributes: appAttributes,
+            collection: collection,
+          ),
         BlockOverviewPage(
           footer: getFooter(appAttributes),
           appAttributes: appAttributes,

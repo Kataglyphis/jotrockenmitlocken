@@ -18,14 +18,12 @@ on:
 permissions:
   contents: read
 
+# A newer push or PR update replaces this run; develop's runs always finish.
 concurrency:
-  group: submodule-pins-${{ github.ref }}
-  cancel-in-progress: true
+  group: submodule-pins-${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
 
 jobs:
   pins:
     name: 📌 Submodule pins sit at their recorded commits
     uses: Kataglyphis/ANTfrastructure/.github/workflows/submodule-pins.yml@develop
-    with:
-      # Pinned so a hub default change cannot move the lane: the pin suite runs under the image's Pester.
-      pester-version: '6.2.0'

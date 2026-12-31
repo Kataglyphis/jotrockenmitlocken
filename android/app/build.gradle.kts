@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.jotrockenmitlocken"
-    // compileSdk, buildToolsVersion and ndkVersion come from android/build.gradle.kts, which pins what the image ships.
+    // compileSdk, buildToolsVersion and ndkVersion come from android/build.gradle.kts, which takes what the image ships.
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

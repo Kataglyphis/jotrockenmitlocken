@@ -1,14 +1,18 @@
-# Every push to main is a release: the checks and the deploy on that commit, then v<version> when they are green (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
+# Every push to main is a release: the checks and the deploy on that commit, unless develop finished a candidate of it, then v<version> when they are green (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/branch-and-release-strategy.md).
 name: Release · deploy, then v<version>
 
 on:
   push:
     branches: ["main"]
-  # On main: the release again, when the pushed run can no longer be rerun. Elsewhere: a dry run.
+  # On main: the release again, when the pushed run can no longer be rerun. Elsewhere: a dry run, or on develop a candidate.
   workflow_dispatch:
     inputs:
       dry-run:
         description: Run web.yml on this branch (on develop it deploys the dev sites), but tag and publish nothing
+        type: boolean
+        default: false
+      candidate:
+        description: On develop, finish the release and keep its files; main then publishes them without building again
         type: boolean
         default: false
 
@@ -20,9 +24,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # A minute, so a merge without a new version stops before the checks; elsewhere only a dry run runs.
+  # A minute, so a merge without a new version stops before the checks; elsewhere only a dry run or a candidate runs.
   version:
-    if: github.ref == 'refs/heads/main' || inputs.dry-run
+    if: github.ref == 'refs/heads/main' || inputs.dry-run || inputs.candidate
     # The grant covers the publish job of the same file; the check job itself takes contents: read.
     permissions:
       contents: write
@@ -32,13 +36,71 @@ jobs:
       name: jotrockenmitlocken
       version-file: pubspec.yaml
       dry-run: ${{ inputs.dry-run == true }}
+      candidate: ${{ inputs.candidate == true }}
+
+  # On main, publishes a finished candidate of this commit; run then names it, and nothing below builds.
+  finished:
+    needs: version
+    permissions:
+      contents: write
+      actions: read
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/release-finished.yml@develop
+    with:
+      name: jotrockenmitlocken
+      version-file: pubspec.yaml
+      source-only: true
+      # Else a dry run on main would publish the candidate.
+      dry-run: ${{ inputs.dry-run == true }}
 
   web:
-    needs: version
+    needs: finished
+    if: needs.finished.outputs.run == ''
     permissions:
       contents: read
     uses: ./.github/workflows/web.yml
+    with:
+      keep-site: ${{ inputs.candidate == true }}
     secrets: inherit
+
+  # Deploys the site that the candidate built and showed on the dev domain; without a candidate web.yml deploys.
+  deploy:
+    name: 🚀 Deploy the candidate's site
+    needs: finished
+    if: needs.finished.outputs.run != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: 🚚 Prepare CI host
+        uses: Kataglyphis/ANTfrastructure/.github/actions/prepare-linux-ci-host@develop
+        with:
+          submodules: 'true'
+
+      - name: Take the candidate's site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: main-site
+          run-id: ${{ needs.finished.outputs.run }}
+          github-token: ${{ github.token }}
+          path: build/web
+          digest-mismatch: error
+
+      - name: 📂 Sync files to main domain
+        uses: Kataglyphis/ANTfrastructure/.github/actions/deploy-over-ftp@develop
+        with:
+          server: ${{ secrets.SERVER }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PW }}
+          local-dir: "./build/web/"
+
+      # As in web.yml: the upload cannot be undone, so red here means the live site is broken now.
+      - name: 🔎 Live site check (main domain)
+        uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
+        with:
+          extra-args: --platform "linux/amd64"
+          script: python3 /workspace/scripts/check-live-site.py https://jonasheinle.de
 
   # The site itself is deployed, so the release is the tag and its notes.
   release:
@@ -52,3 +114,4 @@ jobs:
       version-file: pubspec.yaml
       source-only: true
       dry-run: ${{ inputs.dry-run == true }}
+      candidate: ${{ inputs.candidate == true }}
