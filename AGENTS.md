@@ -48,7 +48,8 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
 - `third_party/ANThology` is a path dependency: a pin bump must keep `flutter pub get` resolving.
 - `go_router` stands here at ANThology's and OmniAccelerANT's range. Move all three together: disjoint ranges
   make pub refuse the bump.
-- `submodule-pins.yml` runs the hub's pin suite; it does not check the `go_router` coupling.
+- `lint-gates.yml` runs the hub's pin suite; it does not check the `go_router` coupling.
+- A change adds a file to `changelog.d/` and leaves `CHANGELOG.md` alone ([how](third_party/ANTfrastructure/docs/changelog-entries.md)).
 - Workflows resolve the hub's actions at `@develop`: push a hub change before the change that needs it.
 
 ## 4. Pitfalls specific to this project
@@ -107,8 +108,8 @@ Without Flutter on the host, run a step in the image:
 - Before a commit, the HTTP smoke test and the browser console test must both exit 0.
 - Program: `jotrockenmitlocken`, the web app.
 - Workflows, each described in [docs/ci.md](docs/ci.md#workflows): `web.yml`, `release.yml`, `lint-gates.yml`,
-  `python-static.yml`, `python-refactor.yml`, `code-quality-report.yml`, `security-audit.yml`,
-  `submodule-pins.yml`, `renovate-entrypoint.yml`. Two run on a timer: `nightly.yml` and `codeql.yml`.
+  `python-refactor.yml`, `code-quality-report.yml`. Three run on a timer: `nightly.yml`, `codeql.yml`
+  and `security-audit.yml`.
 
 ## 6. Docs owned by this repo
 

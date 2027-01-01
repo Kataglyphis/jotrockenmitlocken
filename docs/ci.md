@@ -12,13 +12,10 @@ the family's lanes run: the hub's
 | `web.yml` | Pull request; `nightly.yml` and `release.yml` call it | On a pull request: the Dart checks, one WASM build and its smoke test. Called: lint gates, Dart checks, the web build and its FTP deploy, the live-site check, frame timings, the docs site |
 | `nightly.yml` | Nightly, when `develop` moved; by hand | `web.yml` on `develop` and [the native apps](#the-native-apps), then the `Nightly verdict` |
 | `codeql.yml` | Weekly, push to `main`, by hand | The hub's CodeQL workflow over Actions, JavaScript/TypeScript and Python |
-| `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates, then the suites in `scripts/tests/` |
-| `python-static.yml` | Push and pull request, `main` and `develop` | The hub's Ruff and ty check |
+| `lint-gates.yml` | Push and pull request, `main` and `develop` | The hub's lint gates, then the suites in `scripts/tests/`. [The same job](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/one-lint-job.md) runs Ruff and ty, the lockfile audit, the Renovate check and the submodule pins |
 | `python-refactor.yml` | By hand | A refactor preview of one Python file; publishes nothing |
 | `code-quality-report.yml` | Push and pull request, `main` and `develop` | The hub's quality report |
-| `security-audit.yml` | Push and pull request on `main` and `develop`, weekly | The hub's lockfile audit |
-| `submodule-pins.yml` | A change under `third_party/` or `.gitmodules` | The hub's pin suite |
-| `renovate-entrypoint.yml` | Push and pull request, `main` and `develop` | The hub's check of the Renovate wrapper and config; no upgrade |
+| `security-audit.yml` | Weekly, by hand | The hub's lockfile audit with every finding |
 
 ## The web workflow
 
