@@ -60,6 +60,7 @@ local run: [docs/getting-started.md](https://github.com/Kataglyphis/jotrockenmit
 | Workflows, the deploy and its checks | [ci.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/docs/ci.md) |
 | Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/BACKLOG.md) |
+| What it does with your data | [PRIVACY.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/PRIVACY.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/jotrockenmitlocken/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
