@@ -1,0 +1,30 @@
+# The facts behind PRIVACY.md and PRIVACY.de.md: https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/privacy-facts.md
+name = "jotrockenmitlocken"
+url = "https://github.com/Kataglyphis/jotrockenmitlocken"
+changed = 2027-01-02
+scope = { en = "For the program behind jonasheinle.de. The [policy of the website](https://jonasheinle.de/#/privacyPolicy) says what its host logs.", de = "Für das Programm hinter jonasheinle.de. Was der Webhoster protokolliert, steht in der [Erklärung der Webseite](https://jonasheinle.de/#/privacyPolicy)." }
+summary = { en = "The pages load everything from their own site, and send nothing.", de = "Die Seiten laden alles von ihrer eigenen Seite und senden nichts." }
+deleting = { en = "Delete the site's data in your browser's settings.", de = "Lösche die Daten der Seite in den Einstellungen deines Browsers." }
+
+[[section]]
+title = { en = "What it works with", de = "Womit es arbeitet" }
+
+[[section.row]]
+data = { en = "A cookie", de = "Ein Cookie" }
+what = { en = "`cookie-consent` holds the word `true` for 400 days, once you close the cookie notice.", de = "`cookie-consent` enthält 400 Tage lang das Wort `true`, sobald du den Cookie-Hinweis schließt." }
+
+[[section.row]]
+data = { en = "Digits you draw", de = "Ziffern, die du malst" }
+what = { en = "Your browser recognises them. They are neither sent nor saved.", de = "Dein Browser erkennt sie. Sie werden weder gesendet noch gespeichert." }
+
+[[section.row]]
+data = { en = "The database of the SQLite self test", de = "Die Datenbank des SQLite-Selbsttests" }
+what = { en = "A few numbers in your browser. Nothing about you.", de = "Ein paar Zahlen in deinem Browser. Nichts über dich." }
+
+[[quiet]]
+hosts = ["github.com", "beschleunigerballette.jonasheinle.de", "containerization.jonasheinle.de", "hardwareacceleratedai.jonasheinle.de", "holdmydocs.jonasheinle.de", "jonasheinle.de", "kataglyphis.github.io", "kataglyphisinferenceengine.jonasheinle.de", "omnifronteer.jonasheinle.de", "orchestr-ant-ion.jonasheinle.de", "rust.jonasheinle.de", "webdavclient.jonasheinle.de"]
+why = "links to the projects; they open on a click"
+
+[[quiet]]
+hosts = ["developer.android.com", "developer.apple.com", "developer.mozilla.org", "docs.microsoft.com"]
+why = "sources in comments of the code"
